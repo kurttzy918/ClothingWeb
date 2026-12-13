@@ -34,7 +34,7 @@
   }
   .logo{font-weight:900;letter-spacing:.18em;font-size:15px;white-space:nowrap}
   header nav.main-nav{display:flex;gap:26px;font-size:13px;font-weight:600}
-  header nav.main-nav a{color:inherit;text-decoration:none;opacity:.75}
+  header nav.main-nav a{color:inherit;text-decoration:none;opacity:.75;cursor:pointer}
   header nav.main-nav a:hover{opacity:1}
   .menu-theme{display:none}
   .head-actions{display:flex;align-items:center;gap:8px}
@@ -49,19 +49,24 @@
   body.menu-open .menu-btn span::before{transform:translateY(5px) rotate(45deg)}
   body.menu-open .menu-btn span::after{transform:translateY(-5px) rotate(-45deg)}
 
-  /* ---------- Shop: hero, tabs, hanger marquee ---------- */
+  /* ---------- Hero ---------- */
   .hero{position:relative;overflow:hidden;padding:clamp(32px,5vw,64px) clamp(16px,4vw,48px) 0}
   .hero > *{position:relative;z-index:1}
-  .hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
-  .hero-bg.photo{background-size:cover;background-position:center;opacity:.16}
-  .hero-bg.empty{margin:14px;border:1px dashed currentColor;opacity:.3;display:flex;align-items:flex-start;justify-content:flex-end;font-size:11px;letter-spacing:.12em;text-transform:uppercase;text-align:center;padding:12px}
+  .hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none;background-size:cover;background-position:center;opacity:.16}
   .eyebrow{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
   .hero h1{font-size:clamp(38px,6.5vw,80px);line-height:.95;letter-spacing:-.035em;font-weight:900;margin-top:12px}
-  .hero p{color:var(--muted);margin-top:14px;max-width:520px;line-height:1.6}
-  .tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:clamp(28px,4vw,44px) 16px 0}
+  .tagline{position:relative;height:40px;margin-top:18px;font-size:clamp(18px,2.6vw,26px);font-weight:800;letter-spacing:-.01em}
+  .tl{position:absolute;left:0;top:0;white-space:nowrap;opacity:0;transition:opacity 1.2s ease}
+  .tl.on{opacity:1}
+  .hero p{color:var(--muted);margin-top:8px;max-width:520px;line-height:1.6}
+
+  /* ---------- Filters ---------- */
+  .filters{display:grid;gap:10px;justify-items:center;margin:clamp(28px,4vw,44px) 16px 0}
+  .tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
   .tab{padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;flex:0 0 auto}
   .tab[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 
+  /* ---------- Hanger marquee ---------- */
   .marquee{
     overflow:hidden;position:relative;padding:clamp(20px,3vw,36px) 0 12px;
     -webkit-mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent);
@@ -70,7 +75,6 @@
   .track{display:flex;width:max-content;animation:marquee var(--dur,60s) linear infinite}
   .marquee:hover .track,.marquee:focus-within .track{animation-play-state:paused}
   @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-
   .hitem{position:relative;flex:0 0 clamp(150px,16vw,220px);text-align:center;padding:0 6px;cursor:pointer;display:block}
   .hitem::before{
     content:"";position:absolute;left:0;right:0;top:0;height:6px;border-radius:4px;
@@ -89,6 +93,50 @@
     .marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
   }
 
+  /* ---------- Home sections ---------- */
+  .block{padding:clamp(44px,6vw,84px) clamp(16px,4vw,48px) 0}
+  .block-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:26px;flex-wrap:wrap}
+  .block h2{font-size:clamp(28px,4vw,46px);font-weight:900;letter-spacing:-.03em;line-height:1;margin-top:10px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px}
+  .gcard{position:relative;text-align:left;display:block}
+  .imgbox{position:relative;display:grid;place-items:center;aspect-ratio:4/5;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;overflow:hidden}
+  .imgbox img{width:100%;height:100%;object-fit:contain}
+  .imgbox .ph{width:100%;height:100%;aspect-ratio:auto}
+  .gcard:hover .imgbox img{transform:scale(1.04)}
+  .gcard .imgbox img{transition:transform .4s ease}
+  .gname{display:block;font-weight:700;font-size:14px;margin-top:12px}
+  .gprice{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+  .gprice s{opacity:.6;margin-right:6px}
+  .badge{position:absolute;top:12px;left:12px;z-index:2;background:var(--ink);color:var(--bg);font-size:11px;font-weight:800;letter-spacing:.06em;padding:5px 10px;border-radius:999px}
+  .badge.sale{background:var(--accent);color:#fff}
+  .badge.new{background:var(--cta);color:#161616}
+  .empty-msg{font-size:14px;color:var(--muted)}
+
+  .cats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .cat{position:relative;min-height:260px;border-radius:24px;padding:28px;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;color:#f3efe8;background:linear-gradient(160deg,#2b2b2b,#0c0c0d);overflow:hidden}
+  .cat.men{background:linear-gradient(160deg,#3b4a40,#101210)}
+  .cat.women{background:linear-gradient(160deg,#7a4a3c,#1a1412)}
+  .cat span{font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+  .cat strong{font-size:clamp(30px,4.5vw,50px);font-weight:900;letter-spacing:-.03em;line-height:1;margin-top:8px}
+  .cat em{font-style:normal;font-size:13px;margin-top:12px;text-decoration:underline;text-underline-offset:4px}
+
+  .feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+  .feat{border:1px solid var(--line);border-radius:20px;padding:22px;background:var(--card)}
+  .feat b{display:block;font-size:15px}
+  .feat p{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.5}
+
+  .band{background:var(--ink);color:var(--bg);border-radius:28px;padding:clamp(24px,4vw,48px);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  .band h3{font-size:clamp(24px,3.4vw,38px);font-weight:900;letter-spacing:-.03em;line-height:1.05}
+  .band p{opacity:.75;margin-top:10px;max-width:460px;line-height:1.6;font-size:14px}
+  .band .light-btn{height:52px;padding:0 26px;border-radius:999px;background:var(--cta);color:#161616;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+
+  .news{border:1px solid var(--line);border-radius:28px;padding:clamp(24px,4vw,44px);background:var(--card);display:grid;gap:18px}
+  .news h3{font-size:clamp(24px,3.4vw,36px);font-weight:900;letter-spacing:-.03em}
+  .news p{color:var(--muted);font-size:14px;line-height:1.6}
+  .news form{display:flex;gap:10px;flex-wrap:wrap}
+  .news input{flex:1;min-width:220px;height:52px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 20px;font:inherit;font-size:14px}
+  .news button{height:52px;padding:0 26px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+
   .ph{display:grid;place-items:center;text-align:center;padding:16px;aspect-ratio:1;border:2px dashed color-mix(in srgb,currentColor 30%,transparent);border-radius:18px;font-size:12px;font-weight:600;opacity:.7;background:color-mix(in srgb,currentColor 4%,transparent)}
   .ph-stage{aspect-ratio:2/3;font-size:14px;width:100%}
 
@@ -105,7 +153,6 @@
     .pdp-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px}
     .stage-wrap{position:sticky;top:96px}
   }
-
   .stage-wrap{position:relative}
   .canvas{position:relative;width:min(100%,520px);margin:0 auto;animation:fadeIn .7s ease}
   .canvas > img{display:block;width:100%;height:auto;border-radius:24px}
@@ -116,13 +163,11 @@
   @keyframes wear{from{opacity:0;transform:translate(-50%,-10px)}to{opacity:1;transform:translate(-50%,0)}}
   @keyframes fadeIn{from{opacity:0}to{opacity:1}}
   @keyframes rise{from{opacity:0;transform:translateY(30px) scale(.94)}to{opacity:1;transform:none}}
-
   .intro-stage{position:relative;width:min(100%,520px);min-height:520px;margin:0 auto;border-radius:24px;display:grid;place-items:center;
     background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--pfg) 18%,transparent),transparent 62%)}
   .spot{width:78%;animation:rise .9s cubic-bezier(.2,.8,.2,1)}
   .spot img{display:block;width:100%;height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35))}
   .intro-stage .caption{bottom:auto;top:14px;left:50%;transform:translateX(-50%)}
-
   .stage-view{width:min(100%,520px);margin:0 auto;border-radius:24px;padding:clamp(20px,4vw,40px);background:color-mix(in srgb,var(--pfg) 6%,transparent)}
   .hb-wrap{width:min(100%,380px);margin:0 auto}
   .hb-wrap svg.hanger{display:block;width:100%;height:auto;overflow:visible}
@@ -133,7 +178,6 @@
   table{width:100%;border-collapse:collapse;font-size:14px;margin-top:22px}
   th,td{padding:10px 8px;text-align:center;border-bottom:1px solid color-mix(in srgb,currentColor 20%,transparent)}
   th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
-
   .panel{border:1px solid color-mix(in srgb,currentColor 22%,transparent);background:color-mix(in srgb,var(--pfg) 6%,transparent);border-radius:24px;padding:clamp(18px,3vw,28px)}
   .chips{display:flex;flex-wrap:wrap;gap:8px}
   .chips + .chips{margin-top:8px}
@@ -142,6 +186,7 @@
   .chip[aria-pressed="true"]{background:var(--pfg);color:var(--pbg);border-color:var(--pfg)}
   .panel h2{font-size:clamp(28px,3.4vw,40px);font-weight:900;letter-spacing:-.02em;line-height:1.05;margin-top:18px}
   .pprice{font-size:20px;font-weight:700;margin-top:8px}
+  .pprice s{opacity:.55;font-size:16px;margin-right:6px}
   .pdesc{opacity:.8;line-height:1.6;margin-top:12px;font-size:14px}
   .row-label{display:flex;justify-content:space-between;align-items:center;margin-top:22px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
   .link{text-decoration:underline;text-underline-offset:3px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:700}
@@ -164,6 +209,16 @@
   .fit-box input[type=range]{width:100%;accent-color:var(--cta)}
   .fit-box code{display:block;font-size:11px;background:color-mix(in srgb,var(--pfg) 10%,transparent);padding:10px;border-radius:10px;word-break:break-all;user-select:all}
   .fit-box .row{display:flex;gap:8px;flex-wrap:wrap}
+  .next-row{display:flex;justify-content:center;padding:0 clamp(16px,4vw,48px) 40px;position:relative;z-index:1}
+  .next-btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;background:var(--cta);color:#161616;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;transition:transform .15s}
+  .next-btn:hover{transform:translateY(-2px)}
+  .car-wrap{width:min(100%,520px);margin:0 auto}
+  .car-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+  .car-nav{height:40px;padding:0 16px;border-radius:999px;border:1px solid color-mix(in srgb,currentColor 35%,transparent);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;transition:border-color .2s}
+  .car-nav:hover{border-color:currentColor}
+  .car-dots{display:flex;gap:8px;align-items:center}
+  .car-dot{width:10px;height:10px;border-radius:50%;background:color-mix(in srgb,currentColor 30%,transparent);transition:all .3s}
+  .car-dot[aria-pressed="true"]{background:var(--pfg);transform:scale(1.3)}
 
   /* ---------- Bag drawer ---------- */
   .scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .3s;z-index:55}
@@ -178,27 +233,23 @@
   .cart-item .thumb img{width:72px;height:72px;object-fit:contain;display:block}
   .cart-item .thumb .ph{width:72px;height:72px;padding:4px;font-size:9px;aspect-ratio:auto}
   .cart-item .link{color:var(--ink)}
+  .chip.drawer-close{font-size:11px}
+
+  /* ---------- Add-to-bag animation ---------- */
+  .fly-img{position:fixed;z-index:80;pointer-events:none;object-fit:contain;border-radius:16px;background:var(--card);box-shadow:0 14px 30px rgba(0,0,0,.25)}
+  @keyframes bagBump{0%,100%{transform:scale(1)}40%{transform:scale(1.5)}}
+  .bag-count.bump{animation:bagBump .5s ease}
 
   /* ---------- Footer & toast ---------- */
-  footer{border-top:1px solid var(--line);padding:24px clamp(16px,4vw,48px);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px 8px}
+  footer{margin-top:clamp(56px,7vw,96px);border-top:1px solid var(--line);padding:24px clamp(16px,4vw,48px);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px 8px}
   .socials{display:flex;gap:10px;width:100%;justify-content:center;order:-1}
   .social{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--card);color:var(--ink);transition:transform .2s,background .2s,color .2s}
   .social svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   .social:hover,.social:focus-visible{transform:translateY(-3px);background:var(--cta);color:#161616;border-color:var(--cta)}
-  .next-row{display:flex;justify-content:center;padding:0 clamp(16px,4vw,48px) 40px;position:relative;z-index:1}
-  .next-btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;background:var(--cta);color:#161616;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;transition:transform .15s}
-  .next-btn:hover{transform:translateY(-2px)}
-  .car-wrap{width:min(100%,520px);margin:0 auto}
-  .car-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
-  .car-nav{height:40px;padding:0 16px;border-radius:999px;border:1px solid color-mix(in srgb,currentColor 35%,transparent);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;transition:border-color .2s}
-  .car-nav:hover{border-color:currentColor}
-  .car-dots{display:flex;gap:8px;align-items:center}
-  .car-dot{width:10px;height:10px;border-radius:50%;background:color-mix(in srgb,currentColor 30%,transparent);transition:all .3s}
-  .car-dot[aria-pressed="true"]{background:var(--pfg);transform:scale(1.3)}
   .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--ink);color:var(--bg);padding:14px 20px;border-radius:14px;font-size:14px;font-weight:600;z-index:70;transition:transform .4s cubic-bezier(.2,.8,.2,1);max-width:calc(100vw - 32px)}
   .toast.show{transform:translate(-50%,0)}
 
-  /* ---------- Mobile: hamburger menu and responsive layout ---------- */
+  /* ---------- Mobile ---------- */
   @media (max-width:760px){
     header{padding:12px 16px}
     .logo{font-size:13px;letter-spacing:.14em}
@@ -224,9 +275,15 @@
     .hero{padding-top:28px}
     .hero h1{font-size:46px}
     .hero p{font-size:14px}
-    .tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin:28px 0 0;padding:0 16px 4px;scrollbar-width:none}
+    .filters{margin:28px 0 0;padding:0 16px}
+    .tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;width:100%;padding-bottom:4px;scrollbar-width:none}
     .tabs::-webkit-scrollbar{display:none}
     .hitem{flex-basis:140px}
+    .block{padding-left:16px;padding-right:16px}
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .cats{grid-template-columns:1fr;gap:12px}
+    .cat{min-height:200px}
+    .band .light-btn{width:100%}
     .intro-stage{min-height:380px}
     .stage-wrap{position:relative;top:auto}
     .pdp-grid{padding:12px 16px 40px;gap:20px}
@@ -247,10 +304,10 @@
 <header>
   <div class="logo">Kim & Kurt CLOTHING.</div>
   <nav class="main-nav" id="mainNav" aria-label="Main">
-    <a href="#">New</a>
-    <a href="#">Men</a>
-    <a href="#">Women</a>
-    <a href="#">Sale</a>
+    <a data-action="gender" data-g="women">Women</a>
+    <a data-action="gender" data-g="men">Men</a>
+    <a data-action="scroll" data-go="new">New</a>
+    <a data-action="scroll" data-go="sale">Sale</a>
     <button class="menu-theme" data-action="theme">Switch light / dark</button>
   </nav>
   <div class="head-actions">
@@ -265,17 +322,82 @@
     <div class="hero-bg" id="heroBg" aria-hidden="true" hidden></div>
     <div class="eyebrow">Casual / Corporate Attire</div>
     <h1>Pick it.<br>See it.<br>Wear it.</h1>
+    <div class="tagline" id="tagline" aria-live="polite">
+      <span class="tl on">Shop in a Modern Way</span>
+      <span class="tl">Pick. Choose. Wear</span>
+    </div>
     <p>Browse the rail, open a piece to see it on the model in front, side and back views, then choose your size.</p>
   </section>
 
-  <div class="tabs" role="group" aria-label="Collections" id="tabs">
-    <button class="tab" data-action="collection" data-col="all" aria-pressed="true">All</button>
-    <button class="tab" data-action="collection" data-col="classics" aria-pressed="false">Classics</button>
-    <button class="tab" data-action="collection" data-col="studio" aria-pressed="false">Studio</button>
+  <div class="filters">
+    <div class="tabs" role="group" aria-label="Shop for">
+      <button class="tab" data-action="filter" data-kind="gender" data-val="all" aria-pressed="true">Everyone</button>
+      <button class="tab" data-action="filter" data-kind="gender" data-val="women" aria-pressed="false">Women</button>
+      <button class="tab" data-action="filter" data-kind="gender" data-val="men" aria-pressed="false">Men</button>
+    </div>
+    <div class="tabs" role="group" aria-label="Collections">
+      <button class="tab" data-action="filter" data-kind="col" data-val="all" aria-pressed="true">All</button>
+      <button class="tab" data-action="filter" data-kind="col" data-val="classics" aria-pressed="false">Classics</button>
+      <button class="tab" data-action="filter" data-kind="col" data-val="studio" aria-pressed="false">Studio</button>
+    </div>
   </div>
 
   <div class="marquee" id="rack"><div class="track" id="track"></div></div>
   <p class="rack-hint">Hover to pause · Tap any piece to try it on</p>
+
+  <section class="block" id="new">
+    <div class="block-head">
+      <div><div class="eyebrow">Just landed</div><h2>New arrivals</h2></div>
+    </div>
+    <div class="grid" id="newGrid"></div>
+  </section>
+
+  <section class="block" id="sale">
+    <div class="block-head">
+      <div><div class="eyebrow">Limited time</div><h2>On sale</h2></div>
+    </div>
+    <div class="grid" id="saleGrid"></div>
+  </section>
+
+  <section class="block">
+    <div class="cats">
+      <button class="cat women" data-action="gender" data-g="women"><span>Shop</span><strong>Women</strong><em>View women's attire</em></button>
+      <button class="cat men" data-action="gender" data-g="men"><span>Shop</span><strong>Men</strong><em>View men's attire</em></button>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="feats">
+      <div class="feat"><b>Free delivery</b><p>On all orders over SAR 300.</p></div>
+      <div class="feat"><b>Easy returns</b><p>Send back unworn pieces within 14 days.</p></div>
+      <div class="feat"><b>See it on a model</b><p>Front, side and back views on five real models.</p></div>
+      <div class="feat"><b>Secure checkout</b><p>Pay safely with your preferred method.</p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="band">
+      <div>
+        <div class="eyebrow" style="color:var(--cta)">Fit guide</div>
+        <h3>Not sure about your size?</h3>
+        <p>Compare chest, length and sleeve measurements for every piece, then choose the size that suits you.</p>
+      </div>
+      <button class="light-btn" data-action="size-guide">Open size guide</button>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="news">
+      <div>
+        <h3>Stay in the loop</h3>
+        <p>New drops, restocks and member-only discounts, straight to your inbox.</p>
+      </div>
+      <form id="newsForm">
+        <input type="email" required placeholder="Your email address" aria-label="Email address">
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </section>
 </main>
 
 <section id="pdp" hidden>
@@ -313,7 +435,7 @@
 
 <div class="scrim" data-action="bag-close"></div>
 <aside class="drawer" aria-label="Shopping bag">
-  <div class="drawer-head"><strong class="mono" style="font-size:13px">Your bag</strong><button class="chip" data-action="bag-close">Close</button></div>
+  <div class="drawer-head"><strong class="mono" style="font-size:13px">Your bag</strong><button class="chip drawer-close" data-action="bag-close">Close</button></div>
   <div class="drawer-list" id="bagList"></div>
   <div class="drawer-foot">
     <div class="row-label" style="margin-top:0"><span>Total</span><span id="bagTotal">SAR 0</span></div>
@@ -326,7 +448,7 @@
 
 <script>
   /* =====================================================================
-     SETTINGS — edit these
+     SETTINGS
      ===================================================================== */
 
   const MODELS = [
@@ -342,47 +464,50 @@
       views:{ front:'human13.png', side:'human14.png', back:'human15.png' } }
   ];
 
-  /* Default fit: top = top edge, left = centre, width = piece width (percent of model photo) */
   const TEE_FIT = { top:15, left:52, width:52 };
 
-  /* Saved fit positions. Key format: 'productId|modelId|front' (also |side| and |back|) */
   const FITS = {
     'blazer|m1|front': { top:15, left:52, width:52 },
   };
 
-  /* Sample measurements in cm: [chest, length, sleeve] */
   const SIZE_CHART = {
     XS:[50,66,20], S:[53,68,21], M:[56,70,22], L:[59,72,23], XL:[62,74,24], XXL:[65,76,25]
   };
 
-  /* HOME_BG: faded background photo for the home hero, next to index.html.
-     If the file is missing, no frame is shown. Set to '' to turn it off. */
+  /* HOME_BG: faded background photo for the hero. If the file is missing, nothing shows. */
   const HOME_BG = 'kimkurt.png';
 
-  /* PRODUCTS: each id must be unique.
-     on: per model id, 'photo' (model photo already wears it), 'overlay' (place cut-out on model photo), 'none' */
+  /* PRODUCTS
+     gender: 'women' | 'men' | 'unisex' (unisex shows in both filters)
+     isNew: true shows the piece in New arrivals
+     was: original price. Set it higher than price to show the piece in On sale. Use null otherwise. */
   const products = [
-    { id:'blazer', col:'studio', name:'Tailored Blazer', price:129, colorName:'Camel', bg:'#0c0c0d',
+    { id:'blazer', col:'studio', gender:'men', name:'Tailored Blazer', price:129, was:null, isNew:true,
+      colorName:'Camel', bg:'#0c0c0d',
       desc:'Two-button blazer in a smooth camel twill. Structured shoulders, patch pockets and a clean notch lapel.',
       stock:{XS:0,S:1,M:1,L:1,XL:1,XXL:0}, defaultModel:'m1',
       on:{ m1:'photo', m2:'none', m3:'none' }, wears:{ m1:'M' },
       images:{ front:'outfit1.png', side:'', back:'' } },
-    { id:'essential', col:'classics', name:'Mustard Crop-top', price:59, colorName:'Mustard', bg:'#8f8a80',
+    { id:'essential', col:'classics', gender:'women', name:'Mustard Crop-top', price:59, was:79, isNew:false,
+      colorName:'Mustard', bg:'#8f8a80',
       desc:'Knitted cable crop-top with thin adjustable straps and a scooped neckline. Easy to layer under a jacket or wear alone.',
       stock:{XS:1,S:1,M:1,L:1,XL:1,XXL:0}, defaultModel:'m2',
       on:{ m1:'none', m2:'none', m3:'none' },
       images:{ front:'outfit2.png', side:'', back:'' } },
-    { id:'tee', col:'classics', name:'Oversized T-shirt', price:89, colorName:'Pink', bg:'#2d4a3e',
+    { id:'tee', col:'classics', gender:'unisex', name:'Oversized T-shirt', price:89, was:109, isNew:false,
+      colorName:'Pink', bg:'#2d4a3e',
       desc:'A roomy, dropped-shoulder cut in soft brushed cotton. Sits long and easy over trousers or denim.',
       stock:{XS:0,S:1,M:1,L:1,XL:1,XXL:1}, defaultModel:'m3',
       on:{ m1:'overlay', m2:'overlay', m3:'photo' },
       images:{ front:'outfit3.png', side:'', back:'' } },
-    { id:'abaya', col:'classics', name:'Black Abaya', price:99, colorName:'Black', bg:'#2d4a3e',
+    { id:'abaya', col:'classics', gender:'women', name:'Black Abaya', price:99, was:null, isNew:true,
+      colorName:'Black', bg:'#2d4a3e',
       desc:'A flowing, full-length black abaya in a soft crepe. Modest, simple and easy to wear every day.',
       stock:{XS:0,S:1,M:1,L:1,XL:1,XXL:1}, defaultModel:'m4',
       on:{ m1:'none', m2:'overlay', m3:'none', m4:'photo' },
       images:{ front:'outfit4.png', side:'', back:'' } },
-    { id:'jeans', col:'classics', name:'Denim Jeans', price:79, colorName:'Charcoal', bg:'#2d4a3e',
+    { id:'jeans', col:'classics', gender:'unisex', name:'Denim Jeans', price:79, was:99, isNew:false,
+      colorName:'Charcoal', bg:'#2d4a3e',
       desc:'High-rise straight-leg jeans in a sturdy washed denim. Comfortable through the seat and easy to dress up or down.',
       stock:{XS:0,S:1,M:1,L:1,XL:1,XXL:1}, defaultModel:'m5',
       on:{ m1:'overlay', m2:'overlay', m3:'photo', m4:'none', m5:'photo' },
@@ -407,7 +532,7 @@
   const CAROUSEL_MS = 3500;
   let carTimer = null;
 
-  const state = { col:'all', id:null, model:0, view:'front', size:null, fitMode:false, fitDraft:null, intro:false, cart:[] };
+  const state = { gender:'all', col:'all', id:null, model:0, view:'front', size:null, fitMode:false, fitDraft:null, intro:false, cart:[] };
   let localFits = {};
   let introTimer = null;
 
@@ -417,11 +542,18 @@
   const getFit = key => ({ ...TEE_FIT, ...(FITS[key] || {}), ...(localFits[key] || {}) });
   const modelMode = (p, m) => (p.on && p.on[m.id]) || 'none';
   const wearSize = (p, m) => (p.wears && p.wears[m.id]) || m.size;
+  const pct = p => Math.round((1 - p.price / p.was) * 100);
   const MODE_TEXT = {
     photo:   'The model photo already wears this piece.',
     overlay: 'This piece is placed on the model photo.',
     none:    'Not placed on this model yet.'
   };
+
+  function filtered(){
+    return products.filter(p =>
+      (state.gender === 'all' || p.gender === 'unisex' || p.gender === state.gender) &&
+      (state.col === 'all' || p.col === state.col));
+  }
 
   function isLight(hex){
     const n = parseInt(hex.slice(1),16);
@@ -473,18 +605,39 @@
     menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   }
   menuBtn.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
-  document.querySelectorAll('.main-nav a, .menu-theme').forEach(el =>
-    el.addEventListener('click', () => setMenu(false)));
   document.addEventListener('keydown', e => { if(e.key === 'Escape') setMenu(false); });
 
-  /* ---------- Shop: hanger marquee ---------- */
+  /* ---------- Hero tagline: fades between two lines ---------- */
+  function startTagline(){
+    const items = document.querySelectorAll('#tagline .tl');
+    if(items.length < 2 || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    let i = 0;
+    setInterval(() => {
+      items[i].classList.remove('on');
+      i = (i + 1) % items.length;
+      items[i].classList.add('on');
+    }, 3200);
+  }
+
+  /* ---------- Shop rendering ---------- */
+  function syncFilters(){
+    document.querySelectorAll('[data-action="filter"]').forEach(b => {
+      const on = state[b.dataset.kind] === b.dataset.val;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
   function renderRack(){
-    const list = products.filter(p => state.col === 'all' || p.col === state.col);
-    let half = [];
-    if(list.length){
-      const reps = Math.ceil(6 / list.length);
-      for(let i = 0; i < reps; i++) half = half.concat(list);
+    const list = filtered();
+    const track = $('#track');
+    if(!list.length){
+      track.innerHTML = '<p class="empty-msg" style="padding:30px 16px">No pieces match this filter yet.</p>';
+      track.style.setProperty('--dur','60s');
+      return;
     }
+    let half = [];
+    const reps = Math.ceil(6 / list.length);
+    for(let i = 0; i < reps; i++) half = half.concat(list);
     const card = (p, clone) => `
       <button class="hitem" data-action="open" data-id="${p.id}" aria-label="View ${p.name}" ${clone ? 'tabindex="-1" aria-hidden="true"' : ''}>
         ${hangerSVG()}
@@ -492,23 +645,41 @@
         <span class="hname">${p.name}</span>
         <span class="hprice">SAR ${p.price}</span>
       </button>`;
-    const track = $('#track');
     track.innerHTML = half.map(p => card(p,false)).join('') + half.map(p => card(p,true)).join('');
     track.style.setProperty('--dur', `${half.length * SECONDS_PER_ITEM}s`);
-    document.querySelectorAll('#tabs [data-col]').forEach(b =>
-      b.setAttribute('aria-pressed', b.dataset.col === state.col ? 'true' : 'false'));
   }
 
-  /* Hero background: shown only when HOME_BG loads. Otherwise hidden, so no frame appears. */
+  function gridCard(p){
+    const badge = p.was ? `<span class="badge sale">-${pct(p)}%</span>` : (p.isNew ? `<span class="badge new">New</span>` : '');
+    return `<button class="gcard" data-action="open" data-id="${p.id}" aria-label="View ${p.name}">
+      ${badge}
+      <span class="imgbox">${productImg(p,'front')}</span>
+      <span class="gname">${p.name}</span>
+      <span class="gprice">${p.was ? `<s>SAR ${p.was}</s>` : ''}SAR ${p.price}</span>
+    </button>`;
+  }
+
+  function renderGrid(sel, items, emptyText){
+    $(sel).innerHTML = items.length
+      ? items.map(gridCard).join('')
+      : `<p class="empty-msg">${emptyText}</p>`;
+  }
+
+  function renderShop(){
+    renderRack();
+    renderGrid('#newGrid', filtered().filter(p => p.isNew), 'No new pieces in this filter yet.');
+    renderGrid('#saleGrid', filtered().filter(p => p.was), 'No sale pieces in this filter yet.');
+    syncFilters();
+  }
+
+  /* Hero background: shown only when HOME_BG loads */
   function renderHeroBg(){
     const el = $('#heroBg');
     el.hidden = true;
     if(!HOME_BG) return;
     const probe = new Image();
     probe.onload = () => {
-      el.className = 'hero-bg photo';
       el.style.backgroundImage = `url("${HOME_BG}")`;
-      el.textContent = '';
       el.hidden = false;
     };
     probe.src = HOME_BG;
@@ -558,7 +729,7 @@
     $('#shop').hidden = false;
     $('#pdp').hidden = true;
     ['--pbg','--pfg','--hbg','--hfg'].forEach(k => document.documentElement.style.removeProperty(k));
-    renderRack();
+    renderShop();
   }
 
   function renderAll(){ renderStage(); renderPanel(); }
@@ -662,7 +833,7 @@
 
       <div class="mono" style="margin-top:20px;opacity:.7">Kim & Kurt · ${COLLECTIONS[p.col]} · ${idx} / ${group.length}</div>
       <h2>${p.name}</h2>
-      <div class="pprice">SAR ${p.price} <span class="mono" style="opacity:.7;margin-left:8px">${p.colorName}</span></div>
+      <div class="pprice">${p.was ? `<s>SAR ${p.was}</s>` : ''}SAR ${p.price} <span class="mono" style="opacity:.7;margin-left:8px">${p.colorName}</span></div>
       <p class="pdesc">${p.desc}</p>
 
       <div class="row-label"><span>Size</span><button class="link" data-action="measure">Find your size</button></div>
@@ -760,7 +931,7 @@
     applyFit();
   });
 
-  /* ---------- Photo uploads (saved in this browser) ---------- */
+  /* ---------- Photo uploads ---------- */
   const fileInput = $('#fileInput');
   let pendingKind = null;
 
@@ -801,7 +972,7 @@
       const url = await resizeImage(file, 1400);
       p.images[pendingKind] = url;
       const saved = saveImages();
-      renderRack();
+      renderShop();
       renderAll();
       toast(saved ? 'Photo added' : 'Photo added for now (too large to keep after reload)');
     }catch(err){
@@ -810,16 +981,87 @@
     pendingKind = null;
   });
 
+  /* ---------- Add-to-bag fly animation ---------- */
+  let flying = false;
+  function flyToBag(p, done){
+    const target = document.querySelector('[data-action="bag-open"]');
+    const src = document.querySelector('#stage .canvas') || document.querySelector('#stage');
+    const pieceSrc = p.images[state.view] || p.images.front;
+    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if(reduce || !target || !src || !pieceSrc){ done(); return; }
+
+    const from = src.getBoundingClientRect();
+    const to = target.getBoundingClientRect();
+    const w = Math.min(from.width, 260) * 0.55;
+    const startX = from.left + from.width / 2 - w / 2;
+    const startY = Math.max(80, from.top + from.height * 0.3);
+
+    const img = document.createElement('img');
+    img.className = 'fly-img';
+    img.src = pieceSrc;
+    img.alt = '';
+    img.style.left = startX + 'px';
+    img.style.top = startY + 'px';
+    img.style.width = w + 'px';
+    img.style.height = w + 'px';
+    document.body.appendChild(img);
+
+    const dx = (to.left + to.width / 2) - (startX + w / 2);
+    const dy = (to.top + to.height / 2) - (startY + w / 2);
+
+    flying = true;
+    const anim = img.animate([
+      { transform:'translate(0,0) scale(1) rotate(0deg)', opacity:1 },
+      { transform:`translate(${dx * 0.6}px,${dy * 0.4 - 80}px) scale(.8) rotate(-10deg)`, opacity:1, offset:0.45 },
+      { transform:`translate(${dx}px,${dy}px) scale(.15) rotate(10deg)`, opacity:.4 }
+    ], { duration:850, easing:'cubic-bezier(.45,0,.25,1)' });
+
+    anim.onfinish = () => {
+      img.remove();
+      flying = false;
+      const badge = document.getElementById('bagCount');
+      badge.classList.remove('bump');
+      void badge.offsetWidth;
+      badge.classList.add('bump');
+      done();
+    };
+  }
+
   /* ---------- Events ---------- */
   document.addEventListener('click', e => {
     const el = e.target.closest('[data-action]');
     if(!el) return;
     const a = el.dataset.action;
+    if(el.tagName === 'A') e.preventDefault();
     if(['model','view','measure','fit-toggle'].includes(a)) endIntro();
 
     if(a === 'theme') applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
     if(a === 'open') openProduct(el.dataset.id);
     if(a === 'close') closeProduct();
+
+    if(a === 'gender'){
+      setMenu(false);
+      if(!$('#pdp').hidden) closeProduct();
+      state.gender = el.dataset.g;
+      renderShop();
+      $('#shop').scrollIntoView({ behavior:'smooth' });
+    }
+    if(a === 'filter'){
+      state[el.dataset.kind] = el.dataset.val;
+      renderShop();
+    }
+    if(a === 'scroll'){
+      setMenu(false);
+      if(!$('#pdp').hidden) closeProduct();
+      document.getElementById(el.dataset.go).scrollIntoView({ behavior:'smooth' });
+    }
+    if(a === 'size-guide'){
+      openProduct(products[0].id);
+      state.view = 'measure';
+      renderAll();
+    }
+
     if(a === 'next'){
       const p = curProduct(), group = products.filter(x => x.col === p.col);
       const nxt = group[(group.findIndex(x => x.id === p.id) + 1) % group.length];
@@ -828,7 +1070,6 @@
     if(a === 'car-next'){ stepView(1); startCarousel(); }
     if(a === 'car-prev'){ stepView(-1); startCarousel(); }
     if(a === 'car-dot'){ state.view = el.dataset.v; renderStage(); syncViewChips(); startCarousel(); }
-    if(a === 'collection'){ state.col = el.dataset.col; renderRack(); }
     if(a === 'model'){ state.model = +el.dataset.i; state.fitMode = false; renderAll(); }
     if(a === 'view'){ state.view = el.dataset.v; state.fitMode = false; renderAll(); }
     if(a === 'measure'){ state.view = 'measure'; state.fitMode = false; renderAll(); }
@@ -841,6 +1082,7 @@
       msg.classList.remove('error');
     }
     if(a === 'add'){
+      if(flying) return;
       const p = curProduct();
       if(!state.size){
         const msg = $('#sizeMsg');
@@ -850,8 +1092,11 @@
         return;
       }
       state.cart.push({ id:p.id, name:p.name, size:state.size, price:p.price });
-      openBag();
-      toast(`${p.name} · Size ${state.size} added to bag`);
+      renderBag();
+      flyToBag(p, () => {
+        openBag();
+        toast(`${p.name} · Size ${state.size} added to bag`);
+      });
     }
     if(a === 'bag-open') openBag();
     if(a === 'bag-close') closeBag();
@@ -861,6 +1106,12 @@
     if(a === 'fit-toggle') toggleFit();
     if(a === 'fit-save') saveFit();
     if(a === 'fit-reset') resetFit();
+  });
+
+  document.getElementById('newsForm').addEventListener('submit', e => {
+    e.preventDefault();
+    toast('Thanks, you are on the list');
+    e.target.reset();
   });
 
   /* ---------- Init ---------- */
@@ -874,8 +1125,9 @@
 
   initTheme();
   renderHeroBg();
-  renderRack();
+  renderShop();
   renderBag();
+  startTagline();
 </script>
 </body>
 </html>
