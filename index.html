@@ -7,13 +7,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-  /* ---------- Theme colours (light is the default, dark via data-theme) ---------- */
   :root{
     --bg:#f3efe8; --card:#fbf9f5; --ink:#141414; --muted:#6b6660; --line:#dcd6cc;
     --accent:#b5482f; --cta:#f2c84b;
     --rail-1:#c9ced4; --rail-2:#7d838b;
     --hbg:var(--bg); --hfg:var(--ink);
-    /* product page colours (set by JavaScript for each piece) */
     --pbg:#f3efe8; --pfg:#141414;
   }
   :root[data-theme="dark"]{
@@ -34,14 +32,22 @@
     padding:14px clamp(16px,4vw,48px);background:var(--hbg);color:var(--hfg);
     border-bottom:1px solid color-mix(in srgb,var(--hfg) 15%,transparent);transition:background .5s,color .5s;
   }
-  .logo{font-weight:900;letter-spacing:.18em;font-size:15px}
-  nav{display:flex;gap:26px;font-size:13px;font-weight:600}
-  nav a{color:inherit;text-decoration:none;opacity:.75}
-  nav a:hover{opacity:1}
+  .logo{font-weight:900;letter-spacing:.18em;font-size:15px;white-space:nowrap}
+  header nav.main-nav{display:flex;gap:26px;font-size:13px;font-weight:600}
+  header nav.main-nav a{color:inherit;text-decoration:none;opacity:.75}
+  header nav.main-nav a:hover{opacity:1}
+  .menu-theme{display:none}
   .head-actions{display:flex;align-items:center;gap:8px}
   .bag-btn{display:flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid currentColor;border-radius:999px;font-weight:700;font-size:13px}
   .bag-count{background:var(--hfg);color:var(--hbg);border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px;padding:0 6px}
-  @media (max-width:760px){nav{display:none}}
+  .menu-btn{display:none;width:40px;height:40px;border-radius:999px;border:1px solid currentColor;place-items:center;flex:0 0 auto}
+  .menu-btn span{display:block;width:16px;height:1.5px;background:currentColor;position:relative;transition:background .2s}
+  .menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0;width:100%;height:1.5px;background:currentColor;transition:transform .3s}
+  .menu-btn span::before{top:-5px}
+  .menu-btn span::after{top:5px}
+  body.menu-open .menu-btn span{background:transparent}
+  body.menu-open .menu-btn span::before{transform:translateY(5px) rotate(45deg)}
+  body.menu-open .menu-btn span::after{transform:translateY(-5px) rotate(-45deg)}
 
   /* ---------- Shop: hero, tabs, hanger marquee ---------- */
   .hero{position:relative;overflow:hidden;padding:clamp(32px,5vw,64px) clamp(16px,4vw,48px) 0}
@@ -53,10 +59,9 @@
   .hero h1{font-size:clamp(38px,6.5vw,80px);line-height:.95;letter-spacing:-.035em;font-weight:900;margin-top:12px}
   .hero p{color:var(--muted);margin-top:14px;max-width:520px;line-height:1.6}
   .tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:clamp(28px,4vw,44px) 16px 0}
-  .tab{padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .tab{padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;flex:0 0 auto}
   .tab[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 
-  /* The marquee: the track holds two identical halves and slides by one half, so the loop is seamless */
   .marquee{
     overflow:hidden;position:relative;padding:clamp(20px,3vw,36px) 0 12px;
     -webkit-mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent);
@@ -67,7 +72,7 @@
   @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
   .hitem{position:relative;flex:0 0 clamp(150px,16vw,220px);text-align:center;padding:0 6px;cursor:pointer;display:block}
-  .hitem::before{ /* the rail line: items sit side by side so the line looks continuous */
+  .hitem::before{
     content:"";position:absolute;left:0;right:0;top:0;height:6px;border-radius:4px;
     background:linear-gradient(var(--rail-1),var(--rail-2));box-shadow:0 3px 6px rgba(0,0,0,.18);
   }
@@ -84,7 +89,6 @@
     .marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
   }
 
-  /* Placeholder shown until a photo is added */
   .ph{display:grid;place-items:center;text-align:center;padding:16px;aspect-ratio:1;border:2px dashed color-mix(in srgb,currentColor 30%,transparent);border-radius:18px;font-size:12px;font-weight:600;opacity:.7;background:color-mix(in srgb,currentColor 4%,transparent)}
   .ph-stage{aspect-ratio:2/3;font-size:14px;width:100%}
 
@@ -113,7 +117,6 @@
   @keyframes fadeIn{from{opacity:0}to{opacity:1}}
   @keyframes rise{from{opacity:0;transform:translateY(30px) scale(.94)}to{opacity:1;transform:none}}
 
-  /* Step 1: the selected piece appears on its own */
   .intro-stage{position:relative;width:min(100%,520px);min-height:520px;margin:0 auto;border-radius:24px;display:grid;place-items:center;
     background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--pfg) 18%,transparent),transparent 62%)}
   .spot{width:78%;animation:rise .9s cubic-bezier(.2,.8,.2,1)}
@@ -194,27 +197,72 @@
   .car-dot[aria-pressed="true"]{background:var(--pfg);transform:scale(1.3)}
   .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--ink);color:var(--bg);padding:14px 20px;border-radius:14px;font-size:14px;font-weight:600;z-index:70;transition:transform .4s cubic-bezier(.2,.8,.2,1);max-width:calc(100vw - 32px)}
   .toast.show{transform:translate(-50%,0)}
+
+  /* ---------- Mobile: hamburger menu and responsive layout ---------- */
+  @media (max-width:760px){
+    header{padding:12px 16px}
+    .logo{font-size:13px;letter-spacing:.14em}
+    .head-actions{gap:8px}
+    #themeBtn{display:none}
+    .bag-btn{padding:8px 12px}
+    .menu-btn{display:grid}
+
+    header nav.main-nav{
+      display:flex;flex-direction:column;gap:0;
+      position:absolute;top:100%;left:0;right:0;
+      background:var(--hbg);color:var(--hfg);
+      padding:4px 16px 22px;
+      border-bottom:1px solid color-mix(in srgb,var(--hfg) 15%,transparent);
+      box-shadow:0 18px 30px rgba(0,0,0,.15);
+      opacity:0;transform:translateY(-10px);pointer-events:none;
+      transition:opacity .25s,transform .25s;
+    }
+    body.menu-open header nav.main-nav{opacity:1;transform:none;pointer-events:auto}
+    header nav.main-nav a{font-size:28px;font-weight:900;letter-spacing:-.02em;opacity:1;padding:14px 0;border-bottom:1px solid color-mix(in srgb,var(--hfg) 12%,transparent)}
+    .menu-theme{display:block;margin-top:18px;height:48px;width:100%;border-radius:999px;border:1px solid currentColor;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+
+    .hero{padding-top:28px}
+    .hero h1{font-size:46px}
+    .hero p{font-size:14px}
+    .tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin:28px 0 0;padding:0 16px 4px;scrollbar-width:none}
+    .tabs::-webkit-scrollbar{display:none}
+    .hitem{flex-basis:140px}
+    .intro-stage{min-height:380px}
+    .stage-wrap{position:relative;top:auto}
+    .pdp-grid{padding:12px 16px 40px;gap:20px}
+    .panel{padding:18px}
+    .sizes{gap:6px}
+    .size{height:42px;font-size:13px}
+    table{font-size:13px}
+    th,td{padding:8px 4px}
+    .car-bar{gap:6px}
+    .car-nav{padding:0 12px}
+    .next-btn{width:100%;justify-content:center}
+    footer{flex-direction:column;text-align:center}
+  }
 </style>
 </head>
 <body>
 
 <header>
   <div class="logo">Kim & Kurt CLOTHING.</div>
-  <nav>
+  <nav class="main-nav" id="mainNav" aria-label="Main">
     <a href="#">New</a>
     <a href="#">Men</a>
     <a href="#">Women</a>
     <a href="#">Sale</a>
+    <button class="menu-theme" data-action="theme">Switch light / dark</button>
   </nav>
   <div class="head-actions">
     <button class="bag-btn" id="themeBtn" data-action="theme" aria-label="Switch between dark and light mode">Dark</button>
     <button class="bag-btn" data-action="bag-open" aria-label="Shopping bag">Bag <span class="bag-count" id="bagCount">0</span></button>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><span></span></button>
   </div>
 </header>
 
 <main id="shop">
   <section class="hero">
-    <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
+    <div class="hero-bg" id="heroBg" aria-hidden="true" hidden></div>
     <div class="eyebrow">Casual / Corporate Attire</div>
     <h1>Pick it.<br>See it.<br>Wear it.</h1>
     <p>Browse the rail, open a piece to see it on the model in front, side and back views, then choose your size.</p>
@@ -245,7 +293,6 @@
 </section>
 
 <footer>
-  <!-- Replace each href="#" with your own social media link -->
   <nav class="socials" aria-label="Social media">
     <a class="social" href="#" target="_blank" rel="noopener" aria-label="Instagram">
       <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>
@@ -282,9 +329,6 @@
      SETTINGS — edit these
      ===================================================================== */
 
-  /* MODELS: one entry per model. For each view, put the full-body photo file
-     next to this HTML file (e.g. 'model1-side.png') or use a web link.
-     Use the SAME model, pose framing and camera distance for front, side and back. */
   const MODELS = [
     { id:'m1', name:'Model 1', height:'170 cm', size:'M',
       views:{ front:'human1.png', side:'human3.png', back:'human2.png' } },
@@ -298,36 +342,25 @@
       views:{ front:'human13.png', side:'human14.png', back:'human15.png' } }
   ];
 
-  /* Default fit: where a piece sits on the model photo (percent of the photo).
-     top = top edge (shoulders), left = centre position, width = piece width. */
+  /* Default fit: top = top edge, left = centre, width = piece width (percent of model photo) */
   const TEE_FIT = { top:15, left:52, width:52 };
 
-  /* Saved fit positions. Use "Adjust fit" on the page, then copy the line it shows here.
-     Key format: 'productId|modelId|front' (also |side| and |back|) */
+  /* Saved fit positions. Key format: 'productId|modelId|front' (also |side| and |back|) */
   const FITS = {
     'blazer|m1|front': { top:15, left:52, width:52 },
   };
 
-  /* Sample measurements in cm: [chest, length, sleeve]. Replace with your own. */
+  /* Sample measurements in cm: [chest, length, sleeve] */
   const SIZE_CHART = {
     XS:[50,66,20], S:[53,68,21], M:[56,70,22], L:[59,72,23], XL:[62,74,24], XXL:[65,76,25]
   };
 
-  /* HOME_BG: faded background photo for the home hero. Add a photo with this
-     filename next to index.html at any time (or change the name here).
-     Until the file exists, a dashed placeholder shows instead. */
-  const HOME_BG = 'home-bg.jpg';
+  /* HOME_BG: faded background photo for the home hero, next to index.html.
+     If the file is missing, no frame is shown. Set to '' to turn it off. */
+  const HOME_BG = 'kimkurt.png';
 
-  /* PRODUCTS
-     images.front / side / back: cut-out photos of the piece (transparent PNG works best).
-       Leave '' and use the Upload buttons on the page instead.
-     defaultModel: the model the piece opens on.
-     on: how each model shows this piece, per model id:
-       'photo'   = the model's photo already wears this piece (shown as-is)
-       'overlay' = place the cut-out photo on the model's photo (use Adjust fit)
-       'none'    = not placed yet (a note tells you what to add)
-     wears: optional size each model wears in this piece, e.g. { m1:'M' }.
-       Models not listed use their default size from MODELS. */
+  /* PRODUCTS: each id must be unique.
+     on: per model id, 'photo' (model photo already wears it), 'overlay' (place cut-out on model photo), 'none' */
   const products = [
     { id:'blazer', col:'studio', name:'Tailored Blazer', price:129, colorName:'Camel', bg:'#0c0c0d',
       desc:'Two-button blazer in a smooth camel twill. Structured shoulders, patch pockets and a clean notch lapel.',
@@ -339,22 +372,21 @@
       stock:{XS:1,S:1,M:1,L:1,XL:1,XXL:0}, defaultModel:'m2',
       on:{ m1:'none', m2:'none', m3:'none' },
       images:{ front:'outfit2.png', side:'', back:'' } },
-    { id:'boxy', col:'classics', name:'Oversized T-shirt', price:89, colorName:'Pink', bg:'#2d4a3e',
+    { id:'tee', col:'classics', name:'Oversized T-shirt', price:89, colorName:'Pink', bg:'#2d4a3e',
       desc:'A roomy, dropped-shoulder cut in soft brushed cotton. Sits long and easy over trousers or denim.',
       stock:{XS:0,S:1,M:1,L:1,XL:1,XXL:1}, defaultModel:'m3',
       on:{ m1:'overlay', m2:'overlay', m3:'photo' },
       images:{ front:'outfit3.png', side:'', back:'' } },
-    { id:'boxy', col:'classics', name:'Black Abaya', price:99, colorName:'Black', bg:'#2d4a3e',
-      desc:'A roomy, dropped-shoulder cut in soft brushed cotton. Sits long and easy over trousers or denim.',
+    { id:'abaya', col:'classics', name:'Black Abaya', price:99, colorName:'Black', bg:'#2d4a3e',
+      desc:'A flowing, full-length black abaya in a soft crepe. Modest, simple and easy to wear every day.',
       stock:{XS:0,S:1,M:1,L:1,XL:1,XXL:1}, defaultModel:'m4',
-      on:{ m1:'none', m2:'overlay', m3:'none',m4:'photo' },
+      on:{ m1:'none', m2:'overlay', m3:'none', m4:'photo' },
       images:{ front:'outfit4.png', side:'', back:'' } },
-    { id:'boxy', col:'classics', name:'Denim Jeans', price:79, colorName:'Pink', bg:'#2d4a3e',
-      desc:'A roomy, dropped-shoulder cut in soft brushed cotton. Sits long and easy over trousers or denim.',
+    { id:'jeans', col:'classics', name:'Denim Jeans', price:79, colorName:'Charcoal', bg:'#2d4a3e',
+      desc:'High-rise straight-leg jeans in a sturdy washed denim. Comfortable through the seat and easy to dress up or down.',
       stock:{XS:0,S:1,M:1,L:1,XL:1,XXL:1}, defaultModel:'m5',
       on:{ m1:'overlay', m2:'overlay', m3:'photo', m4:'none', m5:'photo' },
       images:{ front:'outfit5.png', side:'', back:'' } },
-    
   ];
 
   /* =====================================================================
@@ -368,11 +400,11 @@
   const VIEW_LABEL = { front:'Front', side:'Side', back:'Back', hanger:'On hanger', measure:'Measure' };
   const WEAR_VIEWS = ['front','side','back'];
   const COLLECTIONS = { classics:'Classics', studio:'Studio' };
-  const SECONDS_PER_ITEM = 6;           // marquee speed: higher = slower
+  const SECONDS_PER_ITEM = 6;
   const THEME_KEY = 'kurt-theme';
   const IMG_KEY = 'kurt-piece-images';
   const FIT_KEY = 'kurt-piece-fits';
-  const CAROUSEL_MS = 3500;             // how long each view shows before the carousel moves on
+  const CAROUSEL_MS = 3500;
   let carTimer = null;
 
   const state = { col:'all', id:null, model:0, view:'front', size:null, fitMode:false, fitDraft:null, intro:false, cart:[] };
@@ -383,9 +415,7 @@
   const curModel = () => MODELS[state.model];
   const fitKey = () => `${state.id}|${curModel().id}|${state.view}`;
   const getFit = key => ({ ...TEE_FIT, ...(FITS[key] || {}), ...(localFits[key] || {}) });
-  /* How this product is shown on this model: 'photo', 'overlay' or 'none' */
   const modelMode = (p, m) => (p.on && p.on[m.id]) || 'none';
-  /* Size this model wears in this product */
   const wearSize = (p, m) => (p.wears && p.wears[m.id]) || m.size;
   const MODE_TEXT = {
     photo:   'The model photo already wears this piece.',
@@ -399,7 +429,6 @@
     return (0.299*r + 0.587*g + 0.114*b) > 180;
   }
 
-  /* Shows the piece photo, or a dashed placeholder until one is added */
   function productImg(p, view){
     const src = p.images[view];
     return src
@@ -414,7 +443,6 @@
     </svg>`;
   }
 
-  /* ---------- Toast ---------- */
   let toastTimer;
   function toast(msg){
     const t = $('#toast');
@@ -424,7 +452,7 @@
     toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
   }
 
-  /* ---------- Theme (dark / light) ---------- */
+  /* ---------- Theme ---------- */
   function applyTheme(t){
     document.documentElement.dataset.theme = t;
     $('#themeBtn').textContent = t === 'dark' ? 'Light' : 'Dark';
@@ -437,12 +465,21 @@
     applyTheme(t);
   }
 
-  /* =====================================================================
-     SHOP: hanger marquee (loops forever, slowly)
-     ===================================================================== */
+  /* ---------- Mobile menu ---------- */
+  const menuBtn = $('#menuBtn');
+  function setMenu(open){
+    document.body.classList.toggle('menu-open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  menuBtn.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+  document.querySelectorAll('.main-nav a, .menu-theme').forEach(el =>
+    el.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') setMenu(false); });
+
+  /* ---------- Shop: hanger marquee ---------- */
   function renderRack(){
     const list = products.filter(p => state.col === 'all' || p.col === state.col);
-    // Repeat the list until one half is wider than a typical screen, then use two identical halves.
     let half = [];
     if(list.length){
       const reps = Math.ceil(6 / list.length);
@@ -462,28 +499,22 @@
       b.setAttribute('aria-pressed', b.dataset.col === state.col ? 'true' : 'false'));
   }
 
-  /* Home hero background: the HOME_BG photo, faded, or a dashed placeholder */
+  /* Hero background: shown only when HOME_BG loads. Otherwise hidden, so no frame appears. */
   function renderHeroBg(){
     const el = $('#heroBg');
-    const showPlaceholder = () => {
-      el.className = 'hero-bg empty';
-      el.style.backgroundImage = '';
-      el.textContent = `Background photo · add ${HOME_BG || 'HOME_BG'}`;
-    };
-    if(!HOME_BG){ showPlaceholder(); return; }
+    el.hidden = true;
+    if(!HOME_BG) return;
     const probe = new Image();
     probe.onload = () => {
       el.className = 'hero-bg photo';
-      el.style.backgroundImage = `url("kimkurt.png")`;
+      el.style.backgroundImage = `url("${HOME_BG}")`;
       el.textContent = '';
+      el.hidden = false;
     };
-    probe.onerror = showPlaceholder;
     probe.src = HOME_BG;
   }
 
-  /* =====================================================================
-     BAG
-     ===================================================================== */
+  /* ---------- Bag ---------- */
   function openBag(){ document.body.classList.add('bag-open'); renderBag(); }
   function closeBag(){ document.body.classList.remove('bag-open'); }
   function renderBag(){
@@ -499,9 +530,7 @@
     $('#bagCount').textContent = state.cart.length;
   }
 
-  /* =====================================================================
-     PRODUCT PAGE
-     ===================================================================== */
+  /* ---------- Product page ---------- */
   function endIntro(){ state.intro = false; clearTimeout(introTimer); }
 
   function openProduct(id){
@@ -518,7 +547,6 @@
     $('#pdp').hidden = false;
     renderAll();
     window.scrollTo({ top:0, behavior:'auto' });
-    // Step 1: the piece appears on its own. Step 2: the model wears it.
     introTimer = setTimeout(() => { state.intro = false; renderAll(); }, 1600);
     startCarousel();
   }
@@ -568,7 +596,6 @@
       return;
     }
 
-    // Front, side or back: the model wearing the piece in that view
     const modelSrc = m.views[v];
     const pieceSrc = p.images[v];
     const mode = modelMode(p, m);
@@ -583,7 +610,6 @@
     if(mode === 'overlay' && modelSrc && !pieceSrc) note = `Add the ${VIEW_LABEL[v].toLowerCase()} photo of this piece to show it on the model.`;
     else if(mode === 'none' && modelSrc && pieceSrc) note = `Not placed on ${m.name}'s photo yet. Set this model to 'overlay' in PRODUCTS, or add a photo of ${m.name} wearing this piece and set it to 'photo'.`;
 
-    // Carousel: front, side and back cycle automatically, with Preview / Next buttons
     const car = WEAR_VIEWS.includes(v) && !state.fitMode;
     const bar = car ? `<div class="car-bar">
         <button class="car-nav" data-action="car-prev">‹ Preview</button>
@@ -598,14 +624,13 @@
     </div>${note ? `<p class="model-note">${note}</p>` : ''}`;
   }
 
-  /* ---------- Carousel: auto-switches Front → Side → Back ---------- */
+  /* ---------- Carousel ---------- */
   function syncViewChips(){
     document.querySelectorAll('[data-action="view"]').forEach(b =>
       b.setAttribute('aria-pressed', b.dataset.v === state.view ? 'true' : 'false'));
   }
   function stepView(dir){
     const i = WEAR_VIEWS.indexOf(state.view);
-    // From Hanger or Measure, Next goes to Front and Preview goes to Back
     const n = i < 0 ? (dir > 0 ? 0 : WEAR_VIEWS.length - 1) : (i + dir + WEAR_VIEWS.length) % WEAR_VIEWS.length;
     state.view = WEAR_VIEWS[n];
     state.fitMode = false;
@@ -657,9 +682,7 @@
     if(state.fitMode) applyFit();
   }
 
-  /* =====================================================================
-     FIT TOOL: drag the piece onto the model, then save
-     ===================================================================== */
+  /* ---------- Fit tool ---------- */
   function fitBoxHTML(){
     const f = state.fitDraft;
     return `<div class="fit-box">
@@ -737,9 +760,7 @@
     applyFit();
   });
 
-  /* =====================================================================
-     PHOTO UPLOADS (saved in this browser)
-     ===================================================================== */
+  /* ---------- Photo uploads (saved in this browser) ---------- */
   const fileInput = $('#fileInput');
   let pendingKind = null;
 
@@ -754,7 +775,6 @@
         c.height = Math.round(img.height * scale);
         c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
         URL.revokeObjectURL(url);
-        // PNG keeps transparency (needed for cut-out pieces); other images become JPEG
         resolve(file.type === 'image/png' ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', 0.88));
       };
       img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('bad image')); };
@@ -790,9 +810,7 @@
     pendingKind = null;
   });
 
-  /* =====================================================================
-     EVENTS
-     ===================================================================== */
+  /* ---------- Events ---------- */
   document.addEventListener('click', e => {
     const el = e.target.closest('[data-action]');
     if(!el) return;
@@ -845,9 +863,7 @@
     if(a === 'fit-reset') resetFit();
   });
 
-  /* =====================================================================
-     INIT
-     ===================================================================== */
+  /* ---------- Init ---------- */
   try{
     const saved = JSON.parse(localStorage.getItem(IMG_KEY) || '{}');
     products.forEach(p => {
