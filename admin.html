@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kim & Kurt · Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f3efe8;--card:#fbf9f5;--ink:#141414;--muted:#6b6660;--line:#dcd6cc;--accent:#b5482f;--cta:#f2c84b;--ok:#2fb36b}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Inter",system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;min-height:100vh;padding:24px}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  [hidden]{display:none!important}
+  .mono{font-family:"Space Mono",monospace;letter-spacing:.08em;text-transform:uppercase;font-size:11px}
+  h1{font-size:28px;font-weight:900;letter-spacing:-.02em}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .field{display:grid;gap:4px}
+  .field label{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  input,select,textarea{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 12px;width:100%;outline:none}
+  input:focus,select:focus,textarea:focus{border-color:var(--ink)}
+  button.primary{background:var(--ink);color:var(--bg);border-radius:999px;padding:10px 18px;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+  button.primary:disabled{opacity:.5;cursor:wait}
+  button.ghost{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:600;font-size:12px}
+  button.ghost:hover{border-color:var(--ink)}
+  button.danger{border-color:var(--accent);color:var(--accent)}
+  button.ok{border-color:var(--ok);color:var(--ok)}
+  .auth-wrap{max-width:420px;margin:80px auto}
+  .auth-wrap form{display:grid;gap:12px;margin-top:20px}
+  .note{font-size:13px;min-height:18px;line-height:1.4}
+  .note.err{color:var(--accent);font-weight:600}
+  .note.ok{color:var(--ok);font-weight:600}
+  header.admin-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+  nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  nav.tabs button{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  nav.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .order-card{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--card);margin-bottom:10px}
+  .order-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+  .order-status{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--ink);color:var(--bg)}
+  .order-status.Pending-Confirmation{background:var(--cta);color:#161616}
+  .order-status.Confirmed{background:#2b6cb0;color:#fff}
+  .order-status.Shipped{background:#6b46c1;color:#fff}
+  .order-status.Delivered{background:var(--ok);color:#fff}
+  .order-status.Cancelled{background:var(--accent);color:#fff}
+  .order-body{margin-top:10px;font-size:13px;line-height:1.5}
+  .order-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .prod-row{display:grid;grid-template-columns:60px 1fr auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--card);margin-bottom:8px}
+  .prod-row img{width:60px;height:60px;object-fit:contain;border-radius:10px;background:var(--bg)}
+  .stock-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:8px}
+  .stock-grid .field label{font-size:10px}
+  .modal-scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:50;display:grid;place-items:center;padding:16px}
+  .modal{background:var(--bg);border-radius:20px;padding:22px;width:min(680px,100%);max-height:90vh;overflow:auto}
+  .modal form{display:grid;gap:12px;margin-top:14px}
+  .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid var(--line);margin-right:6px}
+  .model-row{display:grid;grid-template-columns:110px 1fr 1fr;gap:8px;align-items:center;margin-top:6px}
+  .model-row span{font-size:12px;font-weight:700}
+</style>
+</head>
+<body>
+
+<div id="authGate">
+  <div class="auth-wrap card">
+    <div class="mono" style="color:var(--accent)">Kim & Kurt · Admin</div>
+    <h1 style="margin-top:8px">Sign in</h1>
+    <p class="note" style="margin-top:6px;color:var(--muted)">Use the Firebase Auth admin account, with its UID in <code>admins/{uid}</code>.</p>
+    <form id="authForm">
+      <div class="field"><label for="authEmail">Email</label><input id="authEmail" type="email" required autocomplete="username"></div>
+      <div class="field"><label for="authPass">Password</label><input id="authPass" type="password" required autocomplete="current-password"></div>
+      <button class="primary" type="submit"><span>Sign in</span></button>
+      <p class="note" id="authNote"></p>
+    </form>
+  </div>
+</div>
+
+<div id="adminApp" hidden>
+  <header class="admin-head">
+    <div><div class="mono" style="color:var(--accent)">Kim & Kurt · Admin</div><h1>Dashboard</h1></div>
+    <div class="row">
+      <a class="ghost" href="./index.html" style="text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:12px;font-weight:600">← Store</a>
+      <span class="mono" id="adminEmail"></span>
+      <button class="ghost" id="signOutBtn">Sign out</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button data-tab="orders" aria-pressed="true">Orders</button>
+    <button data-tab="products" aria-pressed="false">Products</button>
+    <button data-tab="models" aria-pressed="false">Models</button>
+    <button data-tab="stock" aria-pressed="false">Stock</button>
+    <button data-tab="inquiries" aria-pressed="false">Inquiries</button>
+    <button data-tab="subscribers" aria-pressed="false">Subscribers</button>
+    <button data-tab="setup" aria-pressed="false">Setup</button>
+  </nav>
+
+  <section id="tab-orders">
+    <div class="filters">
+      <select id="orderFilter" style="width:auto">
+        <option value="">All statuses</option>
+        <option>Pending Confirmation</option>
+        <option>Confirmed</option>
+        <option>Shipped</option>
+        <option>Delivered</option>
+        <option>Cancelled</option>
+      </select>
+      <input id="orderSearch" placeholder="Search name, phone or reference" style="width:auto;flex:1;min-width:200px">
+    </div>
+    <div id="ordersList"></div>
+  </section>
+
+  <section id="tab-products" hidden>
+    <div class="row" style="margin-bottom:12px"><button class="primary" id="newProductBtn">New product</button></div>
+    <div id="productsList"></div>
+  </section>
+
+  <section id="tab-models" hidden>
+    <div class="row" style="margin-bottom:12px"><button class="primary" id="newModelBtn">New model</button></div>
+    <div id="modelsList"></div>
+  </section>
+
+  <section id="tab-stock" hidden><div id="stockList"></div></section>
+  <section id="tab-inquiries" hidden><div id="inquiriesList"></div></section>
+  <section id="tab-subscribers" hidden><div id="subscribersList"></div></section>
+
+  <section id="tab-setup" hidden>
+    <div class="card">
+      <h2 style="font-size:18px">Initial setup</h2>
+      <ol style="margin:12px 0 0 18px;line-height:1.9;font-size:14px">
+        <li>Firebase Console → Authentication → enable <strong>Email/Password</strong> and create admin user.</li>
+        <li>Firestore → publish <code>firestore.rules</code> (includes <code>models</code> collection).</li>
+        <li>Create Firestore collection <code>admins</code> → document ID = admin UID.</li>
+        <li>Images use free Cloudinary cloud <code>psdoikol</code>, unsigned preset <code>kimkurt_unsigned</code>.</li>
+        <li>Click <strong>Seed catalogue & models</strong> once if your collections are empty.</li>
+      </ol>
+      <div class="row" style="margin-top:16px">
+        <button class="primary" id="seedBtn">Seed catalogue & models</button>
+        <span class="note" id="seedNote"></span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div id="productModal" class="modal-scrim" hidden>
+  <div class="modal">
+    <div class="row" style="justify-content:space-between">
+      <h2 style="font-size:18px" id="pmTitle">Edit product</h2>
+      <button class="ghost" id="pmClose">Close</button>
+    </div>
+    <form id="pmForm">
+      <div class="row">
+        <div class="field" style="flex:1"><label>ID</label><input id="pmId" required></div>
+        <div class="field" style="flex:1"><label>Name</label><input id="pmName" required></div>
+      </div>
+      <div class="row">
+        <div class="field" style="flex:1"><label>Price (SAR)</label><input id="pmPrice" type="number" min="0" step="1" required></div>
+        <div class="field" style="flex:1"><label>Was (optional)</label><input id="pmWas" type="number" min="0" step="1"></div>
+      </div>
+      <div class="row">
+        <div class="field" style="flex:1"><label>Collection</label><select id="pmCol"><option value="classics">Classics</option><option value="studio">Studio</option></select></div>
+        <div class="field" style="flex:1"><label>Gender</label><select id="pmGender"><option value="women">Women</option><option value="men">Men</option><option value="unisex">Unisex</option></select></div>
+      </div>
+      <div class="row">
+        <div class="field" style="flex:1"><label>Colour name</label><input id="pmColor"></div>
+        <div class="field" style="flex:1"><label>Background hex</label><input id="pmBg" placeholder="#2d4a3e"></div>
+        <div class="field" style="flex:1"><label>Default model</label><select id="pmModel"></select></div>
+        <div class="field" style="flex:0 0 auto;align-self:end"><label>New</label><input id="pmNew" type="checkbox" style="width:auto"></div>
+      </div>
+      <div class="field"><label>Description</label><textarea id="pmDesc" rows="3"></textarea></div>
+      <div class="field"><label>Front image</label><input id="pmImgFront" type="file" accept="image/*"></div>
+      <div class="field"><label>Side image</label><input id="pmImgSide" type="file" accept="image/*"></div>
+      <div class="field"><label>Back image</label><input id="pmImgBack" type="file" accept="image/*"></div>
+
+      <div>
+        <div class="mono" style="margin-bottom:4px">Model placement & worn size (all models)</div>
+        <div id="pmModelsContainer"></div>
+      </div>
+
+      <div>
+        <div class="mono" style="margin-bottom:4px">Stock per size</div>
+        <div class="stock-grid" id="pmStockGrid"></div>
+      </div>
+
+      <p class="note" id="pmNote"></p>
+      <div class="row">
+        <button class="primary" type="submit">Save product</button>
+        <button class="ghost danger" type="button" id="pmDelete">Delete</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODEL MODAL -->
+<div id="modelModal" class="modal-scrim" hidden>
+  <div class="modal">
+    <div class="row" style="justify-content:space-between">
+      <h2 style="font-size:18px" id="mmTitle">New model</h2>
+      <button class="ghost" id="mmClose">Close</button>
+    </div>
+    <form id="mmForm">
+      <div class="row">
+        <div class="field" style="flex:1"><label>Model ID (e.g. m6)</label><input id="mmId" required></div>
+        <div class="field" style="flex:1"><label>Name (e.g. Model 6)</label><input id="mmName" required></div>
+      </div>
+      <div class="row">
+        <div class="field" style="flex:1"><label>Height</label><input id="mmHeight" placeholder="175 cm"></div>
+        <div class="field" style="flex:1"><label>Default worn size</label>
+          <select id="mmSize"><option>XS</option><option>S</option><option selected>M</option><option>L</option><option>XL</option><option>XXL</option></select>
+        </div>
+      </div>
+      <div class="field"><label>Front photo (PNG/JPG)</label><input id="mmImgFront" type="file" accept="image/*"></div>
+      <div class="field"><label>Side photo (PNG/JPG)</label><input id="mmImgSide" type="file" accept="image/*"></div>
+      <div class="field"><label>Back photo (PNG/JPG)</label><input id="mmImgBack" type="file" accept="image/*"></div>
+      <p class="note" id="mmNote"></p>
+      <div class="row">
+        <button class="primary" type="submit">Save model</button>
+        <button class="ghost danger" type="button" id="mmDelete">Delete</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script type="module">
+import { fb } from './firebase.js';
+
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+
+const CLOUDINARY_CLOUD = 'psdoikol';
+const CLOUDINARY_PRESET = 'kimkurt_unsigned';
+const SIZES = ['XS','S','M','L','XL','XXL'];
+
+let currentUser = null;
+let orders = [], products = [], models = [], inventory = {}, inquiries = [], subscribers = [];
+let editingId = null, editingModelId = null;
+let unsubs = [];
+
+const DEFAULT_MODELS = [
+  { id:'m1', name:'Model 1', height:'170 cm', size:'M', views:{ front:'human1.png', side:'human3.png', back:'human2.png' } },
+  { id:'m2', name:'Model 2', height:'165 cm', size:'S', views:{ front:'human5.png', side:'human4.png', back:'human6.png' } },
+  { id:'m3', name:'Model 3', height:'180 cm', size:'L', views:{ front:'human8.png', side:'human9.png', back:'human7.png' } },
+  { id:'m4', name:'Model 4', height:'175 cm', size:'M', views:{ front:'human10.png', side:'human12.png', back:'human11.png' } },
+  { id:'m5', name:'Model 5', height:'185 cm', size:'L', views:{ front:'human13.png', side:'human15.png', back:'human14.png' } }
+];
+
+/* Build stock inputs */
+function buildStockInputs(container, values) {
+  container.innerHTML = SIZES.map(s =>
+    `<div class="field"><label>${s}</label><input type="number" min="0" step="1" data-size="${s}" value="${values?.[s] ?? 0}"></div>`
+  ).join('');
+}
+
+/* Build dynamic model placement rows for product modal */
+function buildProductModelRows(container, product) {
+  if (!models.length) {
+    container.innerHTML = '<p class="note" style="color:var(--muted)">No models yet. Add a model in the Models tab first.</p>';
+    return;
+  }
+  container.innerHTML = models.map(m => {
+    const mode = product?.on?.[m.id] || (product ? 'none' : 'overlay');
+    const wear = product?.wears?.[m.id] || m.size || 'M';
+    return `<div class="model-row" data-model-id="${m.id}">
+      <span>${m.name || m.id}</span>
+      <select class="pm-on">
+        <option value="overlay" ${mode==='overlay'?'selected':''}>Overlay on model</option>
+        <option value="photo" ${mode==='photo'?'selected':''}>Model photo only</option>
+        <option value="none" ${mode==='none'?'selected':''}>None</option>
+      </select>
+      <select class="pm-wear">
+        ${SIZES.map(s => `<option ${wear===s?'selected':''}>${s}</option>`).join('')}
+      </select>
+    </div>`;
+  }).join('');
+}
+
+/* Auth */
+fb.onAuth(async user => {
+  if (user) {
+    const ok = await fb.isAdmin(user.uid);
+    if (!ok) {
+      await fb.signOut();
+      showAuth('This account is not an admin. Add admins/{uid} in Firestore.');
+      return;
+    }
+    currentUser = user;
+    enterAdmin();
+  } else {
+    currentUser = null;
+    exitAdmin();
+  }
+});
+
+function showAuth(msg) {
+  $('#authGate').hidden = false;
+  $('#adminApp').hidden = true;
+  $('#authNote').textContent = msg || '';
+  $('#authNote').className = 'note err';
+}
+function enterAdmin() {
+  $('#authGate').hidden = true;
+  $('#adminApp').hidden = false;
+  $('#adminEmail').textContent = currentUser.email || currentUser.uid;
+  startListeners();
+}
+function exitAdmin() {
+  $('#authGate').hidden = false;
+  $('#adminApp').hidden = true;
+  stopListeners();
+}
+
+$('#authForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const note = $('#authNote');
+  note.textContent = ''; note.className = 'note';
+  const btn = e.target.querySelector('button[type="submit"]');
+  btn.disabled = true;
+  try {
+    await fb.signIn($('#authEmail').value.trim(), $('#authPass').value);
+  } catch (err) {
+    note.className = 'note err';
+    note.textContent = err.message || 'Sign-in failed';
+  } finally { btn.disabled = false; }
+});
+
+$('#signOutBtn').addEventListener('click', () => fb.signOut());
+
+/* Tabs */
+$$('nav.tabs button').forEach(b => b.addEventListener('click', () => {
+  const tab = b.dataset.tab;
+  $$('nav.tabs button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+  ['orders','products','models','stock','inquiries','subscribers','setup'].forEach(t => {
+    $('#tab-' + t).hidden = t !== tab;
+  });
+}));
+
+/* Listeners */
+function startListeners() {
+  stopListeners();
+  unsubs.push(fb.watchOrders(list => { orders = list; renderOrders(); }));
+  unsubs.push(fb.watchProducts(list => { products = list; renderProducts(); renderStock(); }));
+  unsubs.push(fb.watchModels(list => { models = list; renderModels(); }));
+  unsubs.push(fb.watchInventory(map => { inventory = map; renderStock(); }));
+  unsubs.push(fb.watchInquiries(list => { inquiries = list; renderInquiries(); }));
+  unsubs.push(fb.watchSubscribers(list => { subscribers = list; renderSubscribers(); }));
+}
+function stopListeners() {
+  unsubs.forEach(u => { try { u(); } catch(e){} });
+  unsubs = [];
+}
+
+/* Orders */
+function fmtTime(ts) {
+  if (!ts) return '';
+  const ms = ts.toMillis ? ts.toMillis() : (ts.seconds ? ts.seconds * 1000 : ts);
+  return new Date(ms).toLocaleString();
+}
+function renderOrders() {
+  const filter = $('#orderFilter').value;
+  const q = ($('#orderSearch').value || '').toLowerCase().trim();
+  const list = orders.filter(o => {
+    if (filter && o.status !== filter) return false;
+    if (q) {
+      const hay = `${o.customer?.name||''} ${o.customer?.phone||''} ${o.id}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  const el = $('#ordersList');
+  if (!list.length) { el.innerHTML = '<p class="note" style="color:var(--muted)">No orders match.</p>'; return; }
+  el.innerHTML = list.map(o => {
+    const statusClass = String(o.status || '').replace(/\s+/g, '-');
+    const items = (o.items || []).map(it => `${it.name} · ${it.size} × ${it.qty}`).join('<br>');
+    const actions = [];
+    if (o.status === 'Pending Confirmation') {
+      actions.push(`<button class="ghost ok" data-order-action="confirm" data-id="${o.id}">Confirm</button>`);
+      actions.push(`<button class="ghost danger" data-order-action="cancel" data-id="${o.id}">Cancel</button>`);
+    }
+    if (o.status === 'Confirmed') {
+      actions.push(`<button class="ghost" data-order-action="ship" data-id="${o.id}">Mark shipped</button>`);
+      actions.push(`<button class="ghost danger" data-order-action="cancel" data-id="${o.id}">Cancel</button>`);
+    }
+    if (o.status === 'Shipped') {
+      actions.push(`<button class="ghost" data-order-action="deliver" data-id="${o.id}">Mark delivered</button>`);
+    }
+    return `<div class="order-card">
+      <div class="order-head">
+        <div>
+          <div style="font-weight:800">${o.customer?.name || 'Unknown'}</div>
+          <div class="mono" style="opacity:.7;margin-top:2px">${o.customer?.phone || ''} · Ref ${o.id.slice(0,8)}</div>
+        </div>
+        <span class="order-status ${statusClass}">${o.status || ''}</span>
+      </div>
+      <div class="order-body">
+        <div><strong>Deliver to:</strong> ${o.customer?.address || ''}${o.customer?.city ? ', ' + o.customer.city : ''}</div>
+        ${o.customer?.notes ? `<div><strong>Notes:</strong> ${o.customer.notes}</div>` : ''}
+        <div style="margin-top:6px">${items}</div>
+        <div style="margin-top:6px;font-weight:800">Total: SAR ${o.total}</div>
+        <div class="mono" style="opacity:.6;margin-top:4px">${fmtTime(o.createdAt)}</div>
+      </div>
+      <div class="order-actions">${actions.join('')}</div>
+    </div>`;
+  }).join('');
+}
+$('#orderFilter').addEventListener('change', renderOrders);
+$('#orderSearch').addEventListener('input', renderOrders);
+$('#ordersList').addEventListener('click', async e => {
+  const btn = e.target.closest('[data-order-action]');
+  if (!btn) return;
+  const id = btn.dataset.id;
+  const action = btn.dataset.orderAction;
+  btn.disabled = true;
+  try {
+    if (action === 'confirm') await fb.confirmOrder(id);
+    if (action === 'cancel') await fb.setOrderStatus(id, 'Cancelled');
+    if (action === 'ship') await fb.setOrderStatus(id, 'Shipped');
+    if (action === 'deliver') await fb.setOrderStatus(id, 'Delivered');
+  } catch (err) {
+    console.error(err);
+    alert(err.message || 'Action failed');
+  } finally { btn.disabled = false; }
+});
+
+/* Products */
+function renderProducts() {
+  const el = $('#productsList');
+  if (!products.length) {
+    el.innerHTML = '<p class="note" style="color:var(--muted)">No products yet. Use Setup → Seed catalogue, or add one.</p>';
+    return;
+  }
+  el.innerHTML = products.map(p => `
+    <div class="prod-row">
+      <img src="${p.images?.front || ''}" alt="">
+      <div>
+        <div style="font-weight:800">${p.name || '(untitled)'}</div>
+        <div class="mono" style="opacity:.7">${p.id} · SAR ${p.price}${p.was ? ' · was SAR ' + p.was : ''}</div>
+        <div style="margin-top:4px">
+          <span class="tag">${p.col || '-'}</span>
+          <span class="tag">${p.gender || '-'}</span>
+          ${p.isNew ? '<span class="tag">New</span>' : ''}
+        </div>
+      </div>
+      <div class="row"><button class="ghost" data-prod-edit="${p.id}">Edit</button></div>
+    </div>`).join('');
+}
+$('#productsList').addEventListener('click', e => {
+  const btn = e.target.closest('[data-prod-edit]');
+  if (btn) openProductModal(btn.dataset.prodEdit);
+});
+$('#newProductBtn').addEventListener('click', () => openProductModal(null));
+
+function openProductModal(id) {
+  editingId = id;
+  const p = id ? products.find(x => x.id === id) : null;
+  $('#pmTitle').textContent = id ? 'Edit product' : 'New product';
+  $('#pmId').value = p?.id || '';
+  $('#pmId').disabled = !!id;
+  $('#pmName').value = p?.name || '';
+  $('#pmPrice').value = p?.price ?? '';
+  $('#pmWas').value = p?.was ?? '';
+  $('#pmCol').value = p?.col || 'classics';
+  $('#pmGender').value = p?.gender || 'women';
+  $('#pmColor').value = p?.colorName || '';
+  $('#pmBg').value = p?.bg || '#2d4a3e';
+
+  // Default model dropdown dynamic
+  const defaultModelId = p?.defaultModel || (models[0]?.id || 'm1');
+  $('#pmModel').innerHTML = models.map(m =>
+    `<option value="${m.id}" ${m.id === defaultModelId ? 'selected' : ''}>${m.name || m.id}</option>`
+  ).join('') || `<option value="m1">m1</option>`;
+
+  $('#pmNew').checked = !!p?.isNew;
+  $('#pmDesc').value = p?.desc || '';
+  $('#pmImgFront').value = '';
+  $('#pmImgSide').value = '';
+  $('#pmImgBack').value = '';
+  $('#pmNote').textContent = ''; $('#pmNote').className = 'note';
+  $('#pmDelete').hidden = !id;
+
+  buildProductModelRows($('#pmModelsContainer'), p);
+
+  const stock = id ? (inventory[id] || {}) : { XS:5, S:5, M:5, L:5, XL:5, XXL:5 };
+  buildStockInputs($('#pmStockGrid'), stock);
+
+  $('#productModal').hidden = false;
+}
+$('#pmClose').addEventListener('click', () => { $('#productModal').hidden = true; });
+
+async function uploadToCloudinary(blob) {
+  const formData = new FormData();
+  formData.append('file', blob);
+  formData.append('upload_preset', CLOUDINARY_PRESET);
+  const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD}/image/upload`, {
+    method: 'POST',
+    body: formData
+  });
+  const cdata = await res.json();
+  if (!res.ok) throw new Error('Cloudinary upload failed: ' + (cdata.error?.message || 'unknown error'));
+  return cdata.secure_url;
+}
+
+$('#pmForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const note = $('#pmNote');
+  const btn = e.target.querySelector('button[type="submit"]');
+  btn.disabled = true;
+  note.textContent = 'Saving…'; note.className = 'note';
+  try {
+    const id = ($('#pmId').value || '').trim();
+    if (!/^[a-z0-9-]+$/i.test(id)) throw new Error('ID must be letters, numbers, hyphens');
+
+    const on = {}, wears = {};
+    $('#pmModelsContainer').querySelectorAll('.model-row').forEach(row => {
+      const mid = row.dataset.modelId;
+      on[mid] = row.querySelector('.pm-on').value;
+      wears[mid] = row.querySelector('.pm-wear').value;
+    });
+
+    const data = {
+      name: $('#pmName').value.trim(),
+      price: Number($('#pmPrice').value),
+      was: $('#pmWas').value ? Number($('#pmWas').value) : null,
+      col: $('#pmCol').value,
+      gender: $('#pmGender').value,
+      colorName: $('#pmColor').value.trim(),
+      bg: $('#pmBg').value.trim() || '#2d4a3e',
+      defaultModel: $('#pmModel').value,
+      isNew: $('#pmNew').checked,
+      desc: $('#pmDesc').value.trim(),
+      on,
+      wears
+    };
+
+    const existing = editingId ? products.find(x => x.id === editingId) : null;
+    const images = {
+      front: existing?.images?.front || '',
+      side: existing?.images?.side || '',
+      back: existing?.images?.back || ''
+    };
+
+    const uploads = [['pmImgFront','front'], ['pmImgSide','side'], ['pmImgBack','back']];
+    for (const [inputId, key] of uploads) {
+      const file = $('#' + inputId).files[0];
+      if (!file) continue;
+      note.textContent = `Uploading ${key} image…`;
+      const blob = await resizeBlob(file, 1400);
+      images[key] = await uploadToCloudinary(blob);
+    }
+    data.images = images;
+
+    const stockSizes = {};
+    $('#pmStockGrid').querySelectorAll('input[data-size]').forEach(inp => {
+      stockSizes[inp.dataset.size] = Math.max(0, Math.floor(Number(inp.value) || 0));
+    });
+
+    note.textContent = 'Saving product…';
+    await fb.saveProduct(id, data);
+    await fb.setStock(id, stockSizes);
+
+    note.textContent = 'Saved'; note.className = 'note ok';
+    $('#productModal').hidden = true;
+  } catch (err) {
+    console.error(err);
+    note.textContent = err.message || 'Save failed'; note.className = 'note err';
+  } finally { btn.disabled = false; }
+});
+
+$('#pmDelete').addEventListener('click', async () => {
+  if (!editingId) return;
+  if (!confirm(`Delete product "${editingId}"? This cannot be undone.`)) return;
+  try {
+    await fb.deleteProduct(editingId);
+    $('#productModal').hidden = true;
+  } catch (err) { alert(err.message || 'Delete failed'); }
+});
+
+function resizeBlob(file, maxSide) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * scale);
+      c.height = Math.round(img.height * scale);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      c.toBlob(b => b ? resolve(b) : reject(new Error('toBlob failed')),
+        file.type === 'image/png' ? 'image/png' : 'image/jpeg', 0.88);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('bad image')); };
+    img.src = url;
+  });
+}
+
+/* ---------- MODELS TAB ---------- */
+function renderModels() {
+  const el = $('#modelsList');
+  if (!models.length) {
+    el.innerHTML = '<p class="note" style="color:var(--muted)">No models yet. Click New model or use Setup → Seed catalogue & models.</p>';
+    return;
+  }
+  el.innerHTML = models.map(m => `
+    <div class="prod-row">
+      <img src="${m.views?.front || ''}" alt="">
+      <div>
+        <div style="font-weight:800">${m.name || m.id}</div>
+        <div class="mono" style="opacity:.7">${m.id} · ${m.height || ''} · default size ${m.size || 'M'}</div>
+        <div class="mono" style="opacity:.6">front: ${m.views?.front ? 'yes' : 'no'} · side: ${m.views?.side ? 'yes' : 'no'} · back: ${m.views?.back ? 'yes' : 'no'}</div>
+      </div>
+      <div class="row"><button class="ghost" data-model-edit="${m.id}">Edit</button></div>
+    </div>`).join('');
+}
+$('#modelsList').addEventListener('click', e => {
+  const btn = e.target.closest('[data-model-edit]');
+  if (btn) openModelModal(btn.dataset.modelEdit);
+});
+$('#newModelBtn').addEventListener('click', () => openModelModal(null));
+
+function openModelModal(id) {
+  editingModelId = id;
+  const m = id ? models.find(x => x.id === id) : null;
+  $('#mmTitle').textContent = id ? 'Edit model' : 'New model';
+  $('#mmId').value = m?.id || '';
+  $('#mmId').disabled = !!id;
+  $('#mmName').value = m?.name || '';
+  $('#mmHeight').value = m?.height || '';
+  $('#mmSize').value = m?.size || 'M';
+  $('#mmImgFront').value = '';
+  $('#mmImgSide').value = '';
+  $('#mmImgBack').value = '';
+  $('#mmNote').textContent = ''; $('#mmNote').className = 'note';
+  $('#mmDelete').hidden = !id;
+  $('#modelModal').hidden = false;
+}
+$('#mmClose').addEventListener('click', () => { $('#modelModal').hidden = true; });
+
+$('#mmForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const note = $('#mmNote');
+  const btn = e.target.querySelector('button[type="submit"]');
+  btn.disabled = true;
+  note.textContent = 'Saving…'; note.className = 'note';
+  try {
+    const id = ($('#mmId').value || '').trim();
+    if (!/^[a-z0-9-]+$/i.test(id)) throw new Error('Model ID must be letters, numbers, hyphens');
+    const existing = editingModelId ? models.find(x => x.id === editingModelId) : null;
+    const views = {
+      front: existing?.views?.front || '',
+      side: existing?.views?.side || '',
+      back: existing?.views?.back || ''
+    };
+    const uploads = [['mmImgFront','front'], ['mmImgSide','side'], ['mmImgBack','back']];
+    for (const [inputId, key] of uploads) {
+      const file = $('#' + inputId).files[0];
+      if (!file) continue;
+      note.textContent = `Uploading ${key} photo…`;
+      const blob = await resizeBlob(file, 1400);
+      views[key] = await uploadToCloudinary(blob);
+    }
+    const data = {
+      name: $('#mmName').value.trim(),
+      height: $('#mmHeight').value.trim(),
+      size: $('#mmSize').value,
+      views
+    };
+    note.textContent = 'Saving model…';
+    await fb.saveModel(id, data);
+    note.textContent = 'Saved'; note.className = 'note ok';
+    $('#modelModal').hidden = true;
+  } catch (err) {
+    console.error(err);
+    note.textContent = err.message || 'Save failed'; note.className = 'note err';
+  } finally { btn.disabled = false; }
+});
+
+$('#mmDelete').addEventListener('click', async () => {
+  if (!editingModelId) return;
+  if (!confirm(`Delete model "${editingModelId}"? Products referencing it will simply ignore it.`)) return;
+  try {
+    await fb.deleteModel(editingModelId);
+    $('#modelModal').hidden = true;
+  } catch (err) { alert(err.message || 'Delete failed'); }
+});
+
+/* Stock tab */
+function renderStock() {
+  const el = $('#stockList');
+  if (!products.length) { el.innerHTML = '<p class="note" style="color:var(--muted)">No products yet.</p>'; return; }
+  el.innerHTML = products.map(p => {
+    const sizes = inventory[p.id] || {};
+    return `<div class="prod-row" style="grid-template-columns:1fr">
+      <div>
+        <div style="font-weight:800">${p.name || p.id}</div>
+        <div class="mono" style="opacity:.7">${p.id}</div>
+        <div class="stock-grid" data-stock-id="${p.id}">
+          ${SIZES.map(s => `<div class="field"><label>${s}</label><input type="number" min="0" step="1" data-size="${s}" value="${sizes[s] ?? 0}"></div>`).join('')}
+        </div>
+        <div class="row" style="margin-top:8px">
+          <button class="ghost" data-stock-save="${p.id}">Save stock</button>
+          <span class="note" data-stock-note="${p.id}"></span>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+$('#stockList').addEventListener('click', async e => {
+  const btn = e.target.closest('[data-stock-save]');
+  if (!btn) return;
+  const pid = btn.dataset.stockSave;
+  const grid = document.querySelector(`[data-stock-id="${pid}"]`);
+  const sizes = {};
+  grid.querySelectorAll('input[data-size]').forEach(inp => {
+    sizes[inp.dataset.size] = Math.max(0, Math.floor(Number(inp.value) || 0));
+  });
+  const note = document.querySelector(`[data-stock-note="${pid}"]`);
+  btn.disabled = true;
+  try {
+    await fb.setStock(pid, sizes);
+    note.textContent = 'Saved'; note.className = 'note ok';
+  } catch (err) {
+    note.textContent = err.message || 'Save failed'; note.className = 'note err';
+  } finally { btn.disabled = false; }
+});
+
+/* Inquiries + subscribers */
+function renderInquiries() {
+  const el = $('#inquiriesList');
+  if (!inquiries.length) { el.innerHTML = '<p class="note" style="color:var(--muted)">No inquiries yet.</p>'; return; }
+  el.innerHTML = inquiries.map(q => `<div class="order-card">
+    <div class="order-head">
+      <div><strong>${q.name || ''}</strong> <span class="mono" style="opacity:.7">${q.email || ''}</span></div>
+      <span class="tag">${q.topic || ''}</span>
+    </div>
+    <div class="order-body">${(q.message || '').replace(/\n/g, '<br>')}</div>
+  </div>`).join('');
+}
+function renderSubscribers() {
+  const el = $('#subscribersList');
+  if (!subscribers.length) { el.innerHTML = '<p class="note" style="color:var(--muted)">No subscribers yet.</p>'; return; }
+  el.innerHTML = subscribers.map(s => `<div class="prod-row" style="grid-template-columns:1fr auto"><div>${s.email || ''}</div></div>`).join('');
+}
+
+/* Seed */
+const SEED_PRODUCTS = [
+  { id:'blazer', col:'studio', gender:'men', name:'Tailored Blazer', price:129, was:null, isNew:true,
+    colorName:'Camel', bg:'#0c0c0d',
+    desc:'Two-button blazer in a smooth camel twill. Structured shoulders, patch pockets and a clean notch lapel.',
+    defaultModel:'m1', on:{ m1:'photo', m2:'none', m3:'none' }, wears:{ m1:'M' },
+    images:{ front:'outfit1.png', side:'', back:'' },
+    stock:{ XS:0, S:1, M:1, L:1, XL:1, XXL:0 } },
+  { id:'essential', col:'classics', gender:'women', name:'Mustard Crop-top', price:59, was:79, isNew:false,
+    colorName:'Mustard', bg:'#8f8a80',
+    desc:'Knitted cable crop-top with thin adjustable straps and a scooped neckline.',
+    defaultModel:'m2', on:{ m1:'none', m2:'none', m3:'none' }, wears:{},
+    images:{ front:'outfit2.png', side:'', back:'' },
+    stock:{ XS:1, S:1, M:1, L:1, XL:1, XXL:0 } },
+  { id:'tee', col:'classics', gender:'unisex', name:'Oversized T-shirt', price:89, was:109, isNew:false,
+    colorName:'Pink', bg:'#2d4a3e',
+    desc:'A roomy, dropped-shoulder cut in soft brushed cotton.',
+    defaultModel:'m3', on:{ m1:'overlay', m2:'overlay', m3:'photo' }, wears:{},
+    images:{ front:'outfit3.png', side:'', back:'' },
+    stock:{ XS:0, S:1, M:1, L:1, XL:1, XXL:1 } },
+  { id:'abaya', col:'classics', gender:'women', name:'Black Abaya', price:99, was:null, isNew:true,
+    colorName:'Black', bg:'#2d4a3e',
+    desc:'A flowing, full-length black abaya in a soft crepe.',
+    defaultModel:'m4', on:{ m1:'none', m2:'overlay', m3:'none', m4:'photo' }, wears:{},
+    images:{ front:'outfit4.png', side:'', back:'' },
+    stock:{ XS:0, S:1, M:1, L:1, XL:1, XXL:1 } },
+  { id:'jeans', col:'classics', gender:'unisex', name:'Denim Jeans', price:79, was:99, isNew:false,
+    colorName:'Charcoal', bg:'#2d4a3e',
+    desc:'High-rise straight-leg jeans in a sturdy washed denim.',
+    defaultModel:'m5', on:{ m1:'overlay', m2:'overlay', m3:'photo', m4:'none', m5:'photo' }, wears:{},
+    images:{ front:'outfit5.png', side:'', back:'' },
+    stock:{ XS:0, S:1, M:1, L:1, XL:1, XXL:1 } }
+];
+
+$('#seedBtn').addEventListener('click', async () => {
+  const note = $('#seedNote');
+  const btn = $('#seedBtn');
+  btn.disabled = true;
+  note.textContent = 'Seeding…'; note.className = 'note';
+  try {
+    const inv = {};
+    for (const p of SEED_PRODUCTS) inv[p.id] = p.stock;
+    try {
+      await fb.seedCatalogue(SEED_PRODUCTS, inv);
+      note.textContent = 'Catalogue seeded. ';
+    } catch (e) {
+      note.textContent = e.message + ' ';
+    }
+    try {
+      await fb.seedModels(DEFAULT_MODELS);
+      note.textContent += 'Models seeded.'; note.className = 'note ok';
+    } catch (e) {
+      note.textContent += e.message;
+    }
+  } catch (err) {
+    console.error(err);
+    note.textContent = err.message || 'Seed failed'; note.className = 'note err';
+  } finally { btn.disabled = false; }
+});
+
+if (!fb.ready) showAuth('Firebase is not configured. Edit firebase.js with your web config.');
+</script>
+</body>
+</html>

@@ -21,15 +21,12 @@
     --bg:#141413; --card:#1e1d1b; --ink:#f3efe8; --muted:#a59f96; --line:#34322e;
     --rail-1:#5b6168; --rail-2:#3a3e44;
   }
-
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{font-family:"Inter",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;min-height:100vh;transition:background .5s,color .5s}
   button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   [hidden]{display:none!important}
   .mono{font-family:"Space Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;font-size:11px}
-
-  /* ---------- Motion keyframes ---------- */
   @keyframes slideDown{from{transform:translateY(-100%);opacity:0}to{transform:none;opacity:1}}
   @keyframes letterIn{from{opacity:0;transform:translateY(60%) rotate(6deg)}to{opacity:1;transform:none}}
   @keyframes riseIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
@@ -45,14 +42,7 @@
   @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
   @keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(47,179,107,.25)}50%{box-shadow:0 0 0 7px rgba(47,179,107,0)}}
   @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-
-  /* ---------- Header ---------- */
-  header{
-    position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;
-    padding:14px clamp(16px,4vw,48px);background:var(--hbg);color:var(--hfg);
-    border-bottom:1px solid color-mix(in srgb,var(--hfg) 15%,transparent);transition:background .5s,color .5s;
-    animation:slideDown .9s var(--ease-out) both;
-  }
+  header{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(16px,4vw,48px);background:var(--hbg);color:var(--hfg);border-bottom:1px solid color-mix(in srgb,var(--hfg) 15%,transparent);transition:background .5s,color .5s;animation:slideDown .9s var(--ease-out) both}
   .logo{font-weight:900;letter-spacing:.18em;font-size:15px;white-space:nowrap}
   .lt{display:inline-block;animation:letterIn .7s var(--ease-out) both;animation-delay:calc(var(--i,0) * 40ms + 300ms)}
   header nav.main-nav{display:flex;gap:26px;font-size:13px;font-weight:600}
@@ -73,8 +63,6 @@
   body.menu-open .menu-btn span{background:transparent}
   body.menu-open .menu-btn span::before{transform:translateY(5px) rotate(45deg)}
   body.menu-open .menu-btn span::after{transform:translateY(-5px) rotate(-45deg)}
-
-  /* ---------- Hero ---------- */
   .hero{position:relative;overflow:hidden;padding:clamp(32px,5vw,64px) clamp(16px,4vw,48px) 0}
   .hero > *{position:relative;z-index:1}
   .hero > .eyebrow{animation:riseIn .9s var(--ease-out) .1s both}
@@ -89,29 +77,16 @@
   .tl{position:absolute;left:0;top:0;white-space:nowrap;opacity:0;transition:opacity 1.2s ease,transform 1.2s var(--ease-out);transform:translateY(8px)}
   .tl.on{opacity:1;transform:none}
   .hero p{color:var(--muted);margin-top:8px;max-width:520px;line-height:1.6}
-
-  /* ---------- Filters ---------- */
   .filters{display:grid;gap:10px;justify-items:center;margin:clamp(28px,4vw,44px) 16px 0;animation:riseIn .9s var(--ease-out) .8s both}
   .tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
   .tab{padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;flex:0 0 auto;transition:background .3s,color .3s,border-color .3s,transform .2s}
   .tab:hover{transform:translateY(-2px);border-color:var(--ink)}
   .tab[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-
-  /* ---------- Hanger marquee ---------- */
-  .marquee{
-    overflow:hidden;position:relative;padding:clamp(20px,3vw,36px) 0 12px;
-    -webkit-mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent);
-            mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent);
-    animation:fadeOnly 1.2s ease .5s both;
-  }
+  .marquee{overflow:hidden;position:relative;padding:clamp(20px,3vw,36px) 0 12px;-webkit-mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent);animation:fadeOnly 1.2s ease .5s both}
   .track{display:flex;width:max-content;animation:marquee var(--dur,60s) linear infinite;will-change:transform}
   .marquee:hover .track,.marquee:focus-within .track{animation-play-state:paused}
-  .hitem{position:relative;flex:0 0 clamp(150px,16vw,220px);text-align:center;padding:0 6px;cursor:pointer;display:block;
-    animation:dropIn .9s var(--ease-out) both;animation-delay:calc(var(--i,0) * 70ms + 600ms)}
-  .hitem::before{
-    content:"";position:absolute;left:0;right:0;top:0;height:6px;border-radius:4px;
-    background:linear-gradient(var(--rail-1),var(--rail-2));box-shadow:0 3px 6px rgba(0,0,0,.18);
-  }
+  .hitem{position:relative;flex:0 0 clamp(150px,16vw,220px);text-align:center;padding:0 6px;cursor:pointer;display:block;animation:dropIn .9s var(--ease-out) both;animation-delay:calc(var(--i,0) * 70ms + 600ms)}
+  .hitem::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;border-radius:4px;background:linear-gradient(var(--rail-1),var(--rail-2));box-shadow:0 3px 6px rgba(0,0,0,.18)}
   .hitem svg.hanger{display:block;width:100%;height:auto;overflow:visible;margin-top:-2px}
   .hgarm{display:block;margin-top:-18px;position:relative;z-index:1;transition:transform .5s var(--ease-out)}
   .hgarm img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}
@@ -120,17 +95,11 @@
   .hprice{display:block;font-size:12px;color:var(--muted);margin-top:2px}
   .hitem:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:10px}
   .rack-hint{text-align:center;font-size:13px;color:var(--muted);margin-top:14px;animation:fadeOnly 1s 1.1s both}
-
-  /* Live stock indicator */
   .live{display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;color:var(--muted);margin-top:10px;animation:fadeOnly 1s 1.2s both}
   .ldot{width:8px;height:8px;border-radius:50%;background:#9aa0a6}
   .live.on .ldot{background:#2fb36b;box-shadow:0 0 0 4px rgba(47,179,107,.2);animation:pulse 2.4s ease-in-out infinite}
-
-  /* ---------- Scroll reveal ---------- */
   .rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out);transition-delay:var(--d,0ms)}
   .rv.in{opacity:1;transform:none}
-
-  /* ---------- Home sections ---------- */
   .block{padding:clamp(44px,6vw,84px) clamp(16px,4vw,48px) 0}
   .block-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:26px;flex-wrap:wrap}
   .block h2{font-size:clamp(28px,4vw,46px);font-weight:900;letter-spacing:-.03em;line-height:1;margin-top:10px}
@@ -149,7 +118,6 @@
   .badge.sale{background:var(--accent);color:#fff}
   .badge.new{background:var(--cta);color:#161616}
   .empty-msg{font-size:14px;color:var(--muted)}
-
   .cats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .cat{position:relative;min-height:260px;border-radius:24px;padding:28px;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;color:#f3efe8;background:linear-gradient(160deg,#2b2b2b,#0c0c0d);overflow:hidden;transition:transform .6s var(--ease-out)}
   .cat:hover{transform:translateY(-4px) scale(1.01)}
@@ -160,20 +128,16 @@
   .cat span{font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
   .cat strong{font-size:clamp(30px,4.5vw,50px);font-weight:900;letter-spacing:-.03em;line-height:1;margin-top:8px}
   .cat em{font-style:normal;font-size:13px;margin-top:12px;text-decoration:underline;text-underline-offset:4px}
-
   .feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
   .feat{border:1px solid var(--line);border-radius:20px;padding:22px;background:var(--card);transition:transform .4s var(--ease-out),border-color .4s}
   .feat:hover{transform:translateY(-4px);border-color:var(--ink)}
   .feat b{display:block;font-size:15px}
   .feat p{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.5}
-
   .band{background:var(--ink);color:var(--bg);border-radius:28px;padding:clamp(24px,4vw,48px);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
   .band h3{font-size:clamp(24px,3.4vw,38px);font-weight:900;letter-spacing:-.03em;line-height:1.05}
   .band p{opacity:.75;margin-top:10px;max-width:460px;line-height:1.6;font-size:14px}
   .band .light-btn{height:52px;padding:0 26px;border-radius:999px;background:var(--cta);color:#161616;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;transition:transform .2s var(--ease-out),box-shadow .3s}
   .band .light-btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px -10px var(--cta)}
-
-  /* ---------- Inquiry ---------- */
   .inq{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:1fr;padding:clamp(24px,4vw,52px);border:1px solid var(--line);border-radius:28px;background:var(--card);position:relative;overflow:hidden}
   .inq::after{content:"";position:absolute;right:-120px;top:-120px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--cta) 45%,transparent),transparent 70%);pointer-events:none;animation:fadeOnly 1.5s .3s both}
   @media (min-width:900px){.inq{grid-template-columns:.9fr 1.1fr;align-items:start}}
@@ -208,7 +172,6 @@
   .inq-note{font-size:13px;color:var(--muted);min-height:18px;line-height:1.5}
   .inq-note.ok{color:#2fb36b;font-weight:600}
   .inq-note.err{color:var(--accent);font-weight:600}
-
   .news{border:1px solid var(--line);border-radius:28px;padding:clamp(24px,4vw,44px);background:var(--card);display:grid;gap:18px}
   .news h3{font-size:clamp(24px,3.4vw,36px);font-weight:900;letter-spacing:-.03em}
   .news p{color:var(--muted);font-size:14px;line-height:1.6}
@@ -217,16 +180,10 @@
   .news input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 4px color-mix(in srgb,var(--ink) 8%,transparent)}
   .news button{height:52px;padding:0 26px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;transition:transform .2s var(--ease-out)}
   .news button:hover{transform:translateY(-2px)}
-
   .ph{display:grid;place-items:center;text-align:center;padding:16px;aspect-ratio:1;border:2px dashed color-mix(in srgb,currentColor 30%,transparent);border-radius:18px;font-size:12px;font-weight:600;opacity:.7;background:color-mix(in srgb,currentColor 4%,transparent)}
   .ph-stage{aspect-ratio:2/3;font-size:14px;width:100%}
-
-  /* ---------- Product page ---------- */
   #pdp{position:relative;overflow:hidden;background:var(--pbg);color:var(--pfg);min-height:calc(100vh - 60px);transition:background .5s,color .5s}
-  .bigword{
-    position:absolute;left:0;right:0;top:34%;text-align:center;font-weight:900;letter-spacing:-.05em;line-height:1;
-    font-size:clamp(110px,24vw,340px);white-space:nowrap;opacity:.09;pointer-events:none;user-select:none;color:var(--pfg);
-  }
+  .bigword{position:absolute;left:0;right:0;top:34%;text-align:center;font-weight:900;letter-spacing:-.05em;line-height:1;font-size:clamp(110px,24vw,340px);white-space:nowrap;opacity:.09;pointer-events:none;user-select:none;color:var(--pfg)}
   .pdp-top{position:relative;z-index:1;padding:18px clamp(16px,4vw,48px) 0}
   .back{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px;transition:transform .3s var(--ease-out);display:inline-block}
   .back:hover{transform:translateX(-4px)}
@@ -236,15 +193,14 @@
     .stage-wrap{position:sticky;top:96px}
   }
   .stage-wrap{position:relative}
-  .canvas{position:relative;width:min(100%,520px);margin:0 auto;animation:fadeIn 1s ease;transition:opacity .5s ease}
+  .canvas{position:relative;width:min(100%,520px);margin:0 auto;animation:fadeIn .3s ease;transition:opacity .25s ease}
   .canvas.leaving{opacity:0}
-  .canvas > img{display:block;width:100%;height:auto;border-radius:24px}
+  .canvas > img{display:block;width:100%;height:auto;max-height:72vh;object-fit:contain;border-radius:24px}
   .tryon{position:absolute;transform:translateX(-50%);pointer-events:none;animation:wear 1s .2s both}
   .tryon img{display:block;width:100%;height:auto}
   .tryon.editing{pointer-events:auto;cursor:move;touch-action:none;outline:2px dashed var(--cta);outline-offset:6px;border-radius:10px}
   .caption{position:absolute;left:14px;bottom:14px;background:rgba(20,20,20,.85);color:#fff;font-size:12px;font-weight:600;padding:8px 12px;border-radius:999px}
-  .intro-stage{position:relative;width:min(100%,520px);min-height:520px;margin:0 auto;border-radius:24px;display:grid;place-items:center;
-    background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--pfg) 18%,transparent),transparent 62%)}
+  .intro-stage{position:relative;width:min(100%,520px);min-height:520px;margin:0 auto;border-radius:24px;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--pfg) 18%,transparent),transparent 62%)}
   .spot{width:78%;animation:rise .9s var(--ease-out)}
   .spot img{display:block;width:100%;height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35))}
   .intro-stage .caption{bottom:auto;top:14px;left:50%;transform:translateX(-50%)}
@@ -300,15 +256,11 @@
   .car-dots{display:flex;gap:8px;align-items:center}
   .car-dot{width:10px;height:10px;border-radius:50%;background:color-mix(in srgb,currentColor 30%,transparent);transition:all .6s ease}
   .car-dot[aria-pressed="true"]{background:var(--pfg);transform:scale(1.3)}
-
-  /* Product page enter sequence (runs only while #pdp has .entering) */
   #pdp.entering .bigword{animation:blurIn 1.6s var(--ease-out) both}
   #pdp.entering .back{animation:riseIn .8s var(--ease-out) .15s both}
   #pdp.entering .stage-wrap{animation:riseIn 1.1s var(--ease-out) .2s both}
   #pdp.entering .panel > *{animation:riseIn .8s var(--ease-out) both;animation-delay:calc(var(--k,0) * 70ms + 300ms)}
   #pdp.entering .next-btn{animation:riseIn .8s var(--ease-out) .9s both}
-
-  /* ---------- Bag drawer ---------- */
   .scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .4s;z-index:55;backdrop-filter:blur(2px)}
   .drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,100vw);background:var(--bg);color:var(--ink);z-index:60;display:flex;flex-direction:column;gap:16px;padding:20px;transform:translateX(102%);transition:transform .5s var(--ease-out);box-shadow:-20px 0 40px rgba(0,0,0,.2)}
   .drawer-head{display:flex;justify-content:space-between;align-items:center}
@@ -322,12 +274,22 @@
   .cart-item .thumb .ph{width:72px;height:72px;padding:4px;font-size:9px;aspect-ratio:auto}
   .cart-item .link{color:var(--ink)}
   .chip.drawer-close{font-size:11px}
-
-  /* ---------- Add-to-bag animation ---------- */
+  .qty-row{display:flex;align-items:center;gap:6px;margin-top:6px}
+  .qty-btn{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;font-size:16px;display:grid;place-items:center;transition:border-color .2s,transform .2s}
+  .qty-btn:hover:not(:disabled){border-color:var(--ink);transform:scale(1.08)}
+  .qty-btn:disabled{opacity:.35;cursor:not-allowed}
+  .qty-val{min-width:22px;text-align:center;font-weight:700;font-size:14px}
   .fly-img{position:fixed;z-index:80;pointer-events:none;object-fit:contain;border-radius:16px;background:var(--card);box-shadow:0 14px 30px rgba(0,0,0,.25)}
   .bag-count.bump{animation:bagBump .5s ease}
-
-  /* ---------- Footer & toast ---------- */
+  .checkout-scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:75;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(2px)}
+  .checkout-modal{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(.96);width:min(520px,calc(100vw - 32px));max-height:90vh;overflow:auto;background:var(--bg);color:var(--ink);border-radius:24px;padding:24px;z-index:80;opacity:0;pointer-events:none;transition:opacity .3s,transform .4s var(--ease-out);box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+  body.checkout-open .checkout-scrim{opacity:1;pointer-events:auto}
+  body.checkout-open .checkout-modal{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+  .checkout-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+  .checkout-form{display:grid;gap:12px}
+  .checkout-summary{border-top:1px solid var(--line);padding-top:12px;font-size:13px}
+  .checkout-summary .sum-row{display:flex;justify-content:space-between;padding:4px 0}
+  .checkout-summary .sum-total{font-weight:800;font-size:15px;border-top:1px solid var(--line);margin-top:6px;padding-top:8px}
   footer{margin-top:clamp(56px,7vw,96px);border-top:1px solid var(--line);padding:24px clamp(16px,4vw,48px);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px 8px}
   .socials{display:flex;gap:10px;width:100%;justify-content:center;order:-1}
   .social{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--card);color:var(--ink);transition:transform .3s var(--ease-out),background .3s,color .3s}
@@ -335,11 +297,7 @@
   .social:hover,.social:focus-visible{transform:translateY(-3px);background:var(--cta);color:#161616;border-color:var(--cta)}
   .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--ink);color:var(--bg);padding:14px 20px;border-radius:14px;font-size:14px;font-weight:600;z-index:70;transition:transform .5s var(--ease-out);max-width:calc(100vw - 32px)}
   .toast.show{transform:translate(-50%,0)}
-
-  /* Shop fade-in when returning from a piece */
   #shop.shop-in{animation:fadeOnly .7s ease both}
-
-  /* ---------- Mobile ---------- */
   @media (max-width:760px){
     header{padding:12px 16px}
     .logo{font-size:13px;letter-spacing:.14em}
@@ -347,22 +305,11 @@
     #themeBtn{display:none}
     .bag-btn{padding:8px 12px}
     .menu-btn{display:grid}
-
-    header nav.main-nav{
-      display:flex;flex-direction:column;gap:0;
-      position:absolute;top:100%;left:0;right:0;
-      background:var(--hbg);color:var(--hfg);
-      padding:4px 16px 22px;
-      border-bottom:1px solid color-mix(in srgb,var(--hfg) 15%,transparent);
-      box-shadow:0 18px 30px rgba(0,0,0,.15);
-      opacity:0;transform:translateY(-10px);pointer-events:none;
-      transition:opacity .3s,transform .4s var(--ease-out);
-    }
+    header nav.main-nav{display:flex;flex-direction:column;gap:0;position:absolute;top:100%;left:0;right:0;background:var(--hbg);color:var(--hfg);padding:4px 16px 22px;border-bottom:1px solid color-mix(in srgb,var(--hfg) 15%,transparent);box-shadow:0 18px 30px rgba(0,0,0,.15);opacity:0;transform:translateY(-10px);pointer-events:none;transition:opacity .3s,transform .4s var(--ease-out)}
     body.menu-open header nav.main-nav{opacity:1;transform:none;pointer-events:auto}
     header nav.main-nav a{font-size:28px;font-weight:900;letter-spacing:-.02em;opacity:1;padding:14px 0;border-bottom:1px solid color-mix(in srgb,var(--hfg) 12%,transparent)}
     header nav.main-nav a::after{display:none}
     .menu-theme{display:block;margin-top:18px;height:48px;width:100%;border-radius:999px;border:1px solid currentColor;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
-
     .hero{padding-top:28px}
     .hero h1{font-size:46px}
     .hero p{font-size:14px}
@@ -376,7 +323,7 @@
     .cat{min-height:200px}
     .band .light-btn{width:100%}
     .inq{padding:20px}
-    .intro-stage{min-height:380px}
+    .intro-stage{min-height:280px}
     .stage-wrap{position:relative;top:auto}
     .pdp-grid{padding:12px 16px 40px;gap:20px}
     .panel{padding:18px}
@@ -389,32 +336,75 @@
     .next-btn{width:100%;justify-content:center}
     footer{flex-direction:column;text-align:center}
   }
-
-  /* ---------- Reduced motion ---------- */
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
     .track{animation:none!important}
     .marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
     .rv{opacity:1;transform:none}
   }
-  /* Faster, responsive model stage */
-.canvas{width:100%;max-width:520px;will-change:opacity}
-.canvas > img{width:100%;height:auto;max-height:72vh;object-fit:contain;border-radius:24px}
-.canvas{animation:fadeIn .3s ease}
-.canvas.leaving{opacity:0;transition:opacity .25s ease}
+  /* Inline Admin UI */
+  .ia-scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:90;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(3px)}
+  body.ia-open .ia-scrim{opacity:1;pointer-events:auto}
+  .ia-panel{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(.97);width:min(920px,96vw);max-height:92vh;overflow:auto;background:var(--bg);color:var(--ink);border-radius:24px;padding:22px;z-index:95;opacity:0;pointer-events:none;transition:opacity .3s,transform .35s var(--ease-out);box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+  body.ia-open .ia-panel{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+  .ia-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .ia-head h3{font-size:20px;font-weight:900}
+  .ia-btn{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:var(--card)}
+  .ia-btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .ia-btn.danger{border-color:var(--accent);color:var(--accent)}
+  .ia-btn.ok{border-color:#2fb36b;color:#2fb36b}
+  .ia-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .ia-tabs button{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--card)}
+  .ia-tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .ia-form{display:grid;gap:10px;max-width:420px;margin-top:12px}
+  .ia-field{display:grid;gap:3px}
+  .ia-field label{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .ia-field input,.ia-field select,.ia-field textarea{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:9px 11px;width:100%;outline:none}
+  .ia-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .ia-grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .ia-card{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--card);margin-bottom:8px}
+  .ia-prod{display:grid;grid-template-columns:54px 1fr auto;gap:10px;align-items:center}
+  .ia-prod img{width:54px;height:54px;object-fit:contain;border-radius:8px;background:var(--bg)}
+  .ia-stock-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:6px}
+  .ia-model-row{display:grid;grid-template-columns:110px 1fr 1fr;gap:8px;align-items:center;margin-top:4px}
+  .ia-model-scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:105;display:grid;place-items:center;padding:12px}
+  .ia-modal{background:var(--bg);color:var(--ink);border-radius:20px;padding:20px;width:min(720px,96vw);max-height:92vh;overflow:auto}
+  .ia-status{font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--ink);color:var(--bg)}
+  .ia-status.Pending-Confirmation{background:var(--cta);color:#161616}
+  .ia-status.Confirmed{background:#2b6cb0;color:#fff}
+  .ia-status.Shipped{background:#6b46c1;color:#fff}
+  .ia-status.Delivered{background:#2fb36b;color:#fff}
+  .ia-status.Cancelled{background:var(--accent);color:#fff}
 
-@media (max-width:760px){
-  .canvas > img{max-height:60vh;border-radius:18px}
-  .hgarm img,.hb-garm img,.spot img{filter:none}   /* shadows are costly on phones */
-  .hitem{flex-basis:140px}
-  .intro-stage{min-height:280px}
-  .stage-view{padding:14px}
-  .caption{font-size:11px;padding:6px 10px;left:10px;bottom:10px}
-  .panel h2{font-size:26px}
-  .chip{padding:7px 11px}
-  .pdp-grid{gap:14px}
-  .bigword{top:22%}
+  /* ---------- Cart fade carousel ---------- */
+.cart-carousel {
+  position: relative;
+  height: 18px;
+  margin-top: 6px;
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
+.cart-carousel .cc-item {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .4s ease, transform .4s ease;
+  will-change: opacity, transform;
+}
+.cart-carousel .cc-item.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+.cart-carousel .cc-new { color: var(--cta); }
+.cart-carousel .cc-fast { color: var(--accent); }
+
 </style>
 </head>
 <body>
@@ -431,6 +421,7 @@
   </nav>
   <div class="head-actions">
     <button class="bag-btn" id="themeBtn" data-action="theme" aria-label="Switch between dark and light mode">Dark</button>
+    <button class="bag-btn" id="adminOpenBtn" aria-label="Admin">Admin</button>
     <button class="bag-btn" data-action="bag-open" aria-label="Shopping bag">Bag <span class="bag-count" id="bagCount">0</span></button>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><span></span></button>
   </div>
@@ -466,16 +457,12 @@
   <div class="live" id="liveBar"><span class="ldot"></span><span id="liveText">Stock from catalogue</span></div>
 
   <section class="block" id="new">
-    <div class="block-head rv">
-      <div><div class="eyebrow">Just landed</div><h2>New arrivals</h2></div>
-    </div>
+    <div class="block-head rv"><div><div class="eyebrow">Just landed</div><h2>New arrivals</h2></div></div>
     <div class="grid" id="newGrid"></div>
   </section>
 
   <section class="block" id="sale">
-    <div class="block-head rv">
-      <div><div class="eyebrow">Limited time</div><h2>On sale</h2></div>
-    </div>
+    <div class="block-head rv"><div><div class="eyebrow">Limited time</div><h2>On sale</h2></div></div>
     <div class="grid" id="saleGrid"></div>
   </section>
 
@@ -490,18 +477,14 @@
     <div class="feats">
       <div class="feat rv" style="--d:0ms"><b>Free delivery</b><p>On all orders over SAR 300.</p></div>
       <div class="feat rv" style="--d:100ms"><b>Easy returns</b><p>Send back unworn pieces within 14 days.</p></div>
-      <div class="feat rv" style="--d:200ms"><b>See it on a model</b><p>Front, side and back views on five real models.</p></div>
-      <div class="feat rv" style="--d:300ms"><b>Secure checkout</b><p>Pay safely with your preferred method.</p></div>
+      <div class="feat rv" style="--d:200ms"><b>See it on a model</b><p>Front, side and back views on every model you add.</p></div>
+      <div class="feat rv" style="--d:300ms"><b>Manual confirmation</b><p>Order online, no payment taken, confirmed by our team.</p></div>
     </div>
   </section>
 
   <section class="block">
     <div class="band rv">
-      <div>
-        <div class="eyebrow" style="color:var(--cta)">Fit guide</div>
-        <h3>Not sure about your size?</h3>
-        <p>Compare chest, length and sleeve measurements for every piece, then choose the size that suits you.</p>
-      </div>
+      <div><div class="eyebrow" style="color:var(--cta)">Fit guide</div><h3>Not sure about your size?</h3><p>Compare chest, length and sleeve measurements for every piece, then choose the size that suits you.</p></div>
       <button class="light-btn" data-action="size-guide">Open size guide</button>
     </div>
   </section>
@@ -512,13 +495,8 @@
         <div class="eyebrow">Inquiry</div>
         <h2>Ask us anything</h2>
         <p>Sizing, stock, delivery or a corporate order. Send a message and our team replies within one working day.</p>
-        <ul class="inq-points">
-          <li>Replies within one working day</li>
-          <li>Stock and sizing checked against live inventory</li>
-          <li>Corporate and bulk orders welcome</li>
-        </ul>
+        <ul class="inq-points"><li>Replies within one working day</li><li>Stock and sizing checked against live inventory</li><li>Corporate and bulk orders welcome</li></ul>
       </div>
-
       <form id="inqForm" class="inq-form" autocomplete="on">
         <div class="seg" role="radiogroup" aria-label="Topic">
           <label><input type="radio" name="topic" value="Sizing" checked><span>Sizing</span></label>
@@ -527,7 +505,6 @@
           <label><input type="radio" name="topic" value="Corporate"><span>Corporate</span></label>
           <label><input type="radio" name="topic" value="Other"><span>Other</span></label>
         </div>
-
         <div class="field-row">
           <div class="field"><input id="iName" name="name" required maxlength="120" placeholder=" "><label for="iName">Full name</label></div>
           <div class="field"><input id="iPhone" name="phone" type="tel" maxlength="30" placeholder=" "><label for="iPhone">Phone (optional)</label></div>
@@ -536,7 +513,6 @@
         <div class="field up"><select id="iProduct" name="product"><option value="">General question</option></select><label for="iProduct">About a piece</label></div>
         <div class="field"><textarea id="iMsg" name="message" required maxlength="800" rows="4" placeholder=" "></textarea><label for="iMsg">Your message</label></div>
         <div class="inq-count" id="iCount">0 / 800</div>
-
         <button class="inq-send" type="submit"><span>Send inquiry</span> <span aria-hidden="true">→</span></button>
         <p class="inq-note" id="inqNote" role="status"></p>
       </form>
@@ -545,46 +521,28 @@
 
   <section class="block">
     <div class="news rv">
-      <div>
-        <h3>Stay in the loop</h3>
-        <p>New drops, restocks and member-only discounts, straight to your inbox.</p>
-      </div>
-      <form id="newsForm">
-        <input type="email" required placeholder="Your email address" aria-label="Email address">
-        <button type="submit">Subscribe</button>
-      </form>
+      <div><h3>Stay in the loop</h3><p>New drops, restocks and member-only discounts, straight to your inbox.</p></div>
+      <form id="newsForm"><input type="email" required placeholder="Your email address" aria-label="Email address"><button type="submit">Subscribe</button></form>
     </div>
   </section>
 </main>
 
 <section id="pdp" hidden>
   <div class="bigword" id="bigword"></div>
-  <div class="pdp-top">
-    <button class="back" data-action="close">← Return to collection</button>
-  </div>
+  <div class="pdp-top"><button class="back" data-action="close">← Return to collection</button></div>
   <div class="pdp-grid">
     <div class="stage-wrap" id="stage"></div>
     <aside class="panel" id="panel"></aside>
   </div>
-  <div class="next-row">
-    <button class="next-btn" data-action="next">Next piece <span aria-hidden="true">→</span></button>
-  </div>
+  <div class="next-row"><button class="next-btn" data-action="next">Next piece <span aria-hidden="true">→</span></button></div>
 </section>
 
 <footer>
   <nav class="socials" aria-label="Social media">
-    <a class="social" href="#" target="_blank" rel="noopener" aria-label="Instagram">
-      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>
-    </a>
-    <a class="social" href="#" target="_blank" rel="noopener" aria-label="TikTok">
-      <svg viewBox="0 0 24 24"><path d="M14 3v12.2a3.3 3.3 0 1 1-3.3-3.3"/><path d="M14 3c.4 2.9 2.2 4.6 5 5"/></svg>
-    </a>
-    <a class="social" href="#" target="_blank" rel="noopener" aria-label="X">
-      <svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></svg>
-    </a>
-    <a class="social" href="#" target="_blank" rel="noopener" aria-label="YouTube">
-      <svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z"/></svg>
-    </a>
+    <a class="social" href="#" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a>
+    <a class="social" href="#" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M14 3v12.2a3.3 3.3 0 1 1-3.3-3.3"/><path d="M14 3c.4 2.9 2.2 4.6 5 5"/></svg></a>
+    <a class="social" href="#" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></svg></a>
+    <a class="social" href="#" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z"/></svg></a>
   </nav>
   <span>© 2026 Kim & Kurt CLOTHING.</span>
   <span>Prices in SAR · Free delivery over SAR 300</span>
@@ -601,950 +559,1137 @@
 </aside>
 
 <div class="toast" id="toast" role="status"></div>
-<input type="file" id="fileInput" accept="image/*" hidden>
 
-<script>
-  /* =====================================================================
-     SETTINGS
-     ===================================================================== */
+<div class="checkout-scrim" data-action="checkout-close"></div>
+<div class="checkout-modal" id="checkoutModal" role="dialog" aria-modal="true" aria-label="Checkout">
+  <div class="checkout-head"><strong class="mono" style="font-size:13px">Checkout · No payment required</strong><button class="chip" data-action="checkout-close">Close</button></div>
+  <form id="checkoutForm" class="checkout-form" autocomplete="on">
+    <div class="field"><input id="coName" name="name" required maxlength="120" placeholder=" "><label for="coName">Full name</label></div>
+    <div class="field"><input id="coPhone" name="phone" type="tel" required maxlength="30" placeholder=" "><label for="coPhone">Phone number</label></div>
+    <div class="field"><input id="coAddress" name="address" required maxlength="300" placeholder=" "><label for="coAddress">Delivery address</label></div>
+    <div class="field"><input id="coCity" name="city" required maxlength="80" placeholder=" "><label for="coCity">City</label></div>
+    <div class="field"><textarea id="coNotes" name="notes" maxlength="500" rows="2" placeholder=" "></textarea><label for="coNotes">Order notes (optional)</label></div>
+    <div class="checkout-summary" id="coSummary"></div>
+    <p class="inq-note" id="coNote" role="status"></p>
+    <button class="inq-send" type="submit"><span>Place order</span> <span aria-hidden="true">→</span></button>
+    <p class="model-note" style="text-align:center;margin-top:0">No payment is taken online. Our team will contact you to confirm and arrange payment.</p>
+  </form>
+</div>
 
-  const MODELS = [
-    { id:'m1', name:'Model 1', height:'170 cm', size:'M',
-      views:{ front:'human1.png', side:'human3.png', back:'human2.png' } },
-    { id:'m2', name:'Model 2', height:'165 cm', size:'S',
-      views:{ front:'human5.png', side:'human4.png', back:'human6.png' } },
-    { id:'m3', name:'Model 3', height:'180 cm', size:'L',
-      views:{ front:'human8.png', side:'human9.png', back:'human7.png' } },
-    { id:'m4', name:'Model 4', height:'175 cm', size:'M',
-      views:{ front:'human10.png', side:'human12.png', back:'human11.png' } },
-    { id:'m5', name:'Model 5', height:'185 cm', size:'L',
-      views:{ front:'human13.png', side:'human15.png', back:'human14.png' } }
-  ];
+<!-- INLINE ADMIN -->
+<div class="ia-scrim" id="iaScrim"></div>
+<div class="ia-panel" id="iaPanel" role="dialog" aria-modal="true" aria-label="Admin Dashboard">
+  <div class="ia-head">
+    <div><div class="mono" style="color:var(--accent)">Kim & Kurt · Admin</div><h3>Dashboard</h3></div>
+    <div class="ia-row">
+      <span class="mono" id="iaUserEmail"></span>
+      <button class="ia-btn" id="iaSignOutBtn" hidden>Sign out</button>
+      <button class="ia-btn" id="iaCloseBtn">Close</button>
+    </div>
+  </div>
 
-  const TEE_FIT = { top:15, left:52, width:52 };
+  <div id="iaAuthGate">
+    <p class="model-note" style="margin-top:0">Sign in with your Firebase Auth admin account, with its UID inside Firestore <code>admins/{uid}</code>.</p>
+    <form id="iaAuthForm" class="ia-form">
+      <div class="ia-field"><label>Email</label><input id="iaEmail" type="email" required autocomplete="username"></div>
+      <div class="ia-field"><label>Password</label><input id="iaPass" type="password" required autocomplete="current-password"></div>
+      <button class="ia-btn primary" type="submit">Sign in</button>
+      <p class="inq-note" id="iaAuthNote"></p>
+    </form>
+  </div>
 
-  const FITS = {
-    'blazer|m1|front': { top:15, left:52, width:52 },
-  };
+  <div id="iaApp" hidden>
+    <div class="ia-tabs">
+      <button data-iatab="products" aria-pressed="true">Products</button>
+      <button data-iatab="models" aria-pressed="false">Models</button>
+      <button data-iatab="orders" aria-pressed="false">Orders</button>
+      <button data-iatab="stock" aria-pressed="false">Stock</button>
+      <button data-iatab="inquiries" aria-pressed="false">Inquiries</button>
+      <button data-iatab="subscribers" aria-pressed="false">Subscribers</button>
+      <button data-iatab="setup" aria-pressed="false">Setup</button>
+    </div>
 
-  const SIZE_CHART = {
-    XS:[50,66,20], S:[53,68,21], M:[56,70,22], L:[59,72,23], XL:[62,74,24], XXL:[65,76,25]
-  };
+    <section id="ia-tab-products">
+      <div class="ia-row" style="margin-bottom:10px"><button class="ia-btn primary" id="iaNewProductBtn">New product</button></div>
+      <div id="iaProductsList"></div>
+    </section>
 
-  /* HOME_BG: faded background photo for the hero. If the file is missing, nothing shows. */
-  const HOME_BG = 'kimkurt.png';
+    <section id="ia-tab-models" hidden>
+      <div class="ia-row" style="margin-bottom:10px"><button class="ia-btn primary" id="iaNewModelBtn">New model</button></div>
+      <div id="iaModelsList"></div>
+    </section>
 
-  /* PRODUCTS
-     gender: 'women' | 'men' | 'unisex' (unisex shows in both filters)
-     isNew: true shows the piece in New arrivals
-     was: original price. Set it higher than price to show the piece in On sale. Use null otherwise.
-     stock: live values are overwritten from the Firestore 'inventory' collection when connected. */
-  const products = [
-    { id:'blazer', col:'studio', gender:'men', name:'Tailored Blazer', price:129, was:null, isNew:true,
-      colorName:'Camel', bg:'#0c0c0d',
-      desc:'Two-button blazer in a smooth camel twill. Structured shoulders, patch pockets and a clean notch lapel.',
-      stock:{XS:0,S:1,M:1,L:1,XL:1,XXL:0}, defaultModel:'m1',
-      on:{ m1:'photo', m2:'none', m3:'none' }, wears:{ m1:'M' },
-      images:{ front:'outfit1.png', side:'', back:'' } },
-    { id:'essential', col:'classics', gender:'women', name:'Mustard Crop-top', price:59, was:79, isNew:false,
-      colorName:'Mustard', bg:'#8f8a80',
-      desc:'Knitted cable crop-top with thin adjustable straps and a scooped neckline. Easy to layer under a jacket or wear alone.',
-      stock:{XS:1,S:1,M:1,L:1,XL:1,XXL:0}, defaultModel:'m2',
-      on:{ m1:'none', m2:'none', m3:'none' },
-      images:{ front:'outfit2.png', side:'', back:'' } },
-    { id:'tee', col:'classics', gender:'unisex', name:'Oversized T-shirt', price:89, was:109, isNew:false,
-      colorName:'Pink', bg:'#2d4a3e',
-      desc:'A roomy, dropped-shoulder cut in soft brushed cotton. Sits long and easy over trousers or denim.',
-      stock:{XS:0,S:1,M:1,L:1,XL:1,XXL:1}, defaultModel:'m3',
-      on:{ m1:'overlay', m2:'overlay', m3:'photo' },
-      images:{ front:'outfit3.png', side:'', back:'' } },
-    { id:'abaya', col:'classics', gender:'women', name:'Black Abaya', price:99, was:null, isNew:true,
-      colorName:'Black', bg:'#2d4a3e',
-      desc:'A flowing, full-length black abaya in a soft crepe. Modest, simple and easy to wear every day.',
-      stock:{XS:0,S:1,M:1,L:1,XL:1,XXL:1}, defaultModel:'m4',
-      on:{ m1:'none', m2:'overlay', m3:'none', m4:'photo' },
-      images:{ front:'outfit4.png', side:'', back:'' } },
-    { id:'jeans', col:'classics', gender:'unisex', name:'Denim Jeans', price:79, was:99, isNew:false,
-      colorName:'Charcoal', bg:'#2d4a3e',
-      desc:'High-rise straight-leg jeans in a sturdy washed denim. Comfortable through the seat and easy to dress up or down.',
-      stock:{XS:0,S:1,M:1,L:1,XL:1,XXL:1}, defaultModel:'m5',
-      on:{ m1:'overlay', m2:'overlay', m3:'photo', m4:'none', m5:'photo' },
-      images:{ front:'outfit5.png', side:'', back:'' } },
-  ];
+    <section id="ia-tab-orders" hidden><div id="iaOrdersList"></div></section>
+    <section id="ia-tab-stock" hidden><div id="iaStockList"></div></section>
+    <section id="ia-tab-inquiries" hidden><div id="iaInquiriesList"></div></section>
+    <section id="ia-tab-subscribers" hidden><div id="iaSubscribersList"></div></section>
 
-  /* =====================================================================
-     STATE & HELPERS
-     ===================================================================== */
-  const $ = s => document.querySelector(s);
-  const clamp = (v,min,max) => Math.min(max,Math.max(min,v));
-  const round = v => Math.round(v*10)/10;
-  const SIZES = ['XS','S','M','L','XL','XXL'];
-  const VIEWS = [['front','Front'],['side','Side'],['back','Back'],['hanger','On hanger'],['measure','Measure']];
-  const VIEW_LABEL = { front:'Front', side:'Side', back:'Back', hanger:'On hanger', measure:'Measure' };
-  const WEAR_VIEWS = ['front','side','back'];
-  const COLLECTIONS = { classics:'Classics', studio:'Studio' };
-  const SECONDS_PER_ITEM = 6;
-  const THEME_KEY = 'kurt-theme';
-  const IMG_KEY = 'kurt-piece-images';
-  const FIT_KEY = 'kurt-piece-fits';
-  const INQ_KEY = 'kurt-inquiries-pending';
-  const CAROUSEL_MS = 6000;     // time each view stays on screen
-  const SWAP_MS = 500;          // fade-out before the next view appears
-  const reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let carTimer = null;
-  let swapTimer = null;
-  let pendingView = null;
-  let stageHover = false;
-  let enterTimer = null;
+    <section id="ia-tab-setup" hidden>
+      <div class="ia-card">
+        <h4 style="font-size:16px;font-weight:900">Setup checklist</h4>
+        <ol style="margin:10px 0 0 18px;line-height:1.8;font-size:13px">
+          <li>Firebase Console → Authentication → Email/Password → create admin user.</li>
+          <li>Firestore → Rules → publish <code>firestore.rules</code> (with models collection).</li>
+          <li>Firestore → Data → create <code>admins/{uid}</code> with your admin UID.</li>
+          <li>Cloudinary unsigned preset <code>kimkurt_unsigned</code> must be Unsigned.</li>
+        </ol>
+        <div class="ia-row" style="margin-top:12px">
+          <button class="ia-btn primary" id="iaSeedBtn">Seed catalogue & models</button>
+          <span class="inq-note" id="iaSeedNote"></span>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
 
-  const state = { gender:'all', col:'all', id:null, model:0, view:'front', size:null, fitMode:false, fitDraft:null, intro:false, cart:[] };
-  let localFits = {};
-  let introTimer = null;
+<!-- INLINE PRODUCT MODAL -->
+<div class="ia-modal-scrim" id="iaProductModal" hidden>
+  <div class="ia-modal">
+    <div class="ia-row" style="justify-content:space-between;margin-bottom:10px">
+      <h3 id="iaPmTitle" style="font-size:18px;font-weight:900">New product</h3>
+      <button class="ia-btn" id="iaPmClose">Close</button>
+    </div>
+    <form id="iaPmForm" style="display:grid;gap:10px">
+      <div class="ia-grid2">
+        <div class="ia-field"><label>ID (letters/numbers/hyphen)</label><input id="iaPmId" required></div>
+        <div class="ia-field"><label>Name</label><input id="iaPmName" required></div>
+      </div>
+      <div class="ia-grid2">
+        <div class="ia-field"><label>Price (SAR)</label><input id="iaPmPrice" type="number" min="0" step="1" required></div>
+        <div class="ia-field"><label>Was (optional)</label><input id="iaPmWas" type="number" min="0" step="1"></div>
+      </div>
+      <div class="ia-grid2">
+        <div class="ia-field"><label>Collection</label><select id="iaPmCol"><option value="classics">Classics</option><option value="studio">Studio</option></select></div>
+        <div class="ia-field"><label>Gender</label><select id="iaPmGender"><option value="women">Women</option><option value="men">Men</option><option value="unisex">Unisex</option></select></div>
+      </div>
+      <div class="ia-grid2">
+        <div class="ia-field"><label>Colour name</label><input id="iaPmColor"></div>
+        <div class="ia-field"><label>Background hex</label><input id="iaPmBg" value="#2d4a3e"></div>
+      </div>
+      <div class="ia-grid2">
+        <div class="ia-field"><label>Default model</label><select id="iaPmModel"></select></div>
+        <div class="ia-field" style="align-self:end"><label>New arrival</label><input id="iaPmNew" type="checkbox" style="width:auto"></div>
+      </div>
+      <div class="ia-field"><label>Description</label><textarea id="iaPmDesc" rows="2"></textarea></div>
+      <div class="ia-field"><label>Front image (PNG/JPG)</label><input id="iaImgFront" type="file" accept="image/*"></div>
+      <div class="ia-field"><label>Side image (optional)</label><input id="iaImgSide" type="file" accept="image/*"></div>
+      <div class="ia-field"><label>Back image (optional)</label><input id="iaImgBack" type="file" accept="image/*"></div>
 
-  const curProduct = () => products.find(p => p.id === state.id);
-  const curModel = () => MODELS[state.model];
-  const fitKey = () => `${state.id}|${curModel().id}|${state.view}`;
-  const getFit = key => ({ ...TEE_FIT, ...(FITS[key] || {}), ...(localFits[key] || {}) });
-  const modelMode = (p, m) => (p.on && p.on[m.id]) || 'none';
-  const wearSize = (p, m) => (p.wears && p.wears[m.id]) || m.size;
-  const pct = p => Math.round((1 - p.price / p.was) * 100);
-  const MODE_TEXT = {
-    photo:   'The model photo already wears this piece.',
-    overlay: 'This piece is placed on the model photo.',
-    none:    'Not placed on this model yet.'
-  };
+      <div>
+        <div class="mono" style="margin-bottom:4px">Model placement & worn size (all models)</div>
+        <div id="iaModelsContainer"></div>
+      </div>
 
-  /* ---------- Image loading: cache and warm ---------- */
-  const imgCache = new Map();
-  function warm(src){
-    if(!src || imgCache.has(src)) return;
-    const im = new Image();
-    im.decoding = 'async';
-    im.src = src;
-    imgCache.set(src, im);
-  }
-  const whenIdle = fn => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 200));
+      <div>
+        <div class="mono" style="margin-bottom:4px">Stock per size</div>
+        <div class="ia-stock-grid" id="iaStockGrid"></div>
+      </div>
 
-  /* ---------- Scroll reveal ---------- */
-  const io = ('IntersectionObserver' in window) ? new IntersectionObserver(entries => {
-    entries.forEach(en => {
-      if(en.isIntersecting){
-        en.target.classList.add('in');
-        io.unobserve(en.target);
-      }
-    });
-  }, { threshold:0.12, rootMargin:'0px 0px -6% 0px' }) : null;
+      <p class="inq-note" id="iaPmNote"></p>
+      <div class="ia-row">
+        <button class="ia-btn primary" type="submit">Save product</button>
+        <button class="ia-btn danger" type="button" id="iaPmDelete">Delete</button>
+      </div>
+    </form>
+  </div>
+</div>
 
-  function observeRv(root = document){
-    root.querySelectorAll('.rv:not(.in)').forEach(el => {
-      if(io && !reduceMotion) io.observe(el);
-      else el.classList.add('in');
-    });
-  }
+<!-- INLINE MODEL MODAL -->
+<div class="ia-modal-scrim" id="iaModelModal" hidden>
+  <div class="ia-modal">
+    <div class="ia-row" style="justify-content:space-between;margin-bottom:10px">
+      <h3 id="iaMmTitle" style="font-size:18px;font-weight:900">New model</h3>
+      <button class="ia-btn" id="iaMmClose">Close</button>
+    </div>
+    <form id="iaMmForm" style="display:grid;gap:10px">
+      <div class="ia-grid2">
+        <div class="ia-field"><label>Model ID (e.g. m6)</label><input id="iaMmId" required></div>
+        <div class="ia-field"><label>Name (e.g. Model 6)</label><input id="iaMmName" required></div>
+      </div>
+      <div class="ia-grid2">
+        <div class="ia-field"><label>Height</label><input id="iaMmHeight" placeholder="175 cm"></div>
+        <div class="ia-field"><label>Default worn size</label>
+          <select id="iaMmSize"><option>XS</option><option>S</option><option selected>M</option><option>L</option><option>XL</option><option>XXL</option></select>
+        </div>
+      </div>
+      <div class="ia-field"><label>Front photo (PNG/JPG)</label><input id="iaMmFront" type="file" accept="image/*"></div>
+      <div class="ia-field"><label>Side photo</label><input id="iaMmSide" type="file" accept="image/*"></div>
+      <div class="ia-field"><label>Back photo</label><input id="iaMmBack" type="file" accept="image/*"></div>
+      <p class="inq-note" id="iaMmNote"></p>
+      <div class="ia-row">
+        <button class="ia-btn primary" type="submit">Save model</button>
+        <button class="ia-btn danger" type="button" id="iaMmDelete">Delete</button>
+      </div>
+    </form>
+  </div>
+</div>
 
-  function filtered(){
-    return products.filter(p =>
-      (state.gender === 'all' || p.gender === 'unisex' || p.gender === state.gender) &&
-      (state.col === 'all' || p.col === state.col));
-  }
+<script type="module">
+import { fb } from './firebase.js';
 
-  function isLight(hex){
-    const n = parseInt(hex.slice(1),16);
-    const r=(n>>16)&255, g=(n>>8)&255, b=n&255;
-    return (0.299*r + 0.587*g + 0.114*b) > 180;
-  }
+let MODELS = [
+  { id:'m1', name:'Model 1', height:'170 cm', size:'M', views:{ front:'human1.png', side:'human3.png', back:'human2.png' } },
+  { id:'m2', name:'Model 2', height:'165 cm', size:'S', views:{ front:'human5.png', side:'human4.png', back:'human6.png' } },
+  { id:'m3', name:'Model 3', height:'180 cm', size:'L', views:{ front:'human8.png', side:'human9.png', back:'human7.png' } },
+  { id:'m4', name:'Model 4', height:'175 cm', size:'M', views:{ front:'human10.png', side:'human12.png', back:'human11.png' } },
+  { id:'m5', name:'Model 5', height:'185 cm', size:'L', views:{ front:'human13.png', side:'human15.png', back:'human14.png' } }
+];
+const TEE_FIT = { top:15, left:52, width:52 };
+const FITS = { 'blazer|m1|front': { top:15, left:52, width:52 } };
+const SIZE_CHART = { XS:[50,66,20], S:[53,68,21], M:[56,70,22], L:[59,72,23], XL:[62,74,24], XXL:[65,76,25] };
+const HOME_BG = 'kimkurt.png';
+const SIZES = ['XS','S','M','L','XL','XXL'];
+const CLOUDINARY_CLOUD = 'psdoikol';
+const CLOUDINARY_PRESET = 'kimkurt_unsigned';
 
-  function productImg(p, view, eager=false){
-    const src = p.images[view];
-    if(!src) return `<div class="ph">Add ${VIEW_LABEL[view].toLowerCase()} photo</div>`;
-    return `<img src="${src}" alt="${p.name} ${VIEW_LABEL[view]}" decoding="async" loading="${eager ? 'eager' : 'lazy'}"${eager ? ' fetchpriority="high"' : ''}>`;
-  }
+let products = [
+  { id:'blazer', col:'studio', gender:'men', name:'Tailored Blazer', price:129, was:null, isNew:true, colorName:'Camel', bg:'#0c0c0d', desc:'Two-button blazer in a smooth camel twill.', stock:{XS:0,S:1,M:1,L:1,XL:1,XXL:0}, defaultModel:'m1', on:{ m1:'photo', m2:'none', m3:'none' }, wears:{ m1:'M' }, images:{ front:'outfit1.png', side:'', back:'' } },
+  { id:'essential', col:'classics', gender:'women', name:'Mustard Crop-top', price:59, was:79, isNew:false, colorName:'Mustard', bg:'#8f8a80', desc:'Knitted cable crop-top.', stock:{XS:1,S:1,M:1,L:1,XL:1,XXL:0}, defaultModel:'m2', on:{ m1:'none', m2:'none', m3:'none' }, wears:{}, images:{ front:'outfit2.png', side:'', back:'' } },
+  { id:'tee', col:'classics', gender:'unisex', name:'Oversized T-shirt', price:89, was:109, isNew:false, colorName:'Pink', bg:'#2d4a3e', desc:'A roomy, dropped-shoulder cut in soft brushed cotton.', stock:{XS:0,S:1,M:1,L:1,XL:1,XXL:1}, defaultModel:'m3', on:{ m1:'overlay', m2:'overlay', m3:'photo' }, wears:{}, images:{ front:'outfit3.png', side:'', back:'' } },
+  { id:'abaya', col:'classics', gender:'women', name:'Black Abaya', price:99, was:null, isNew:true, colorName:'Black', bg:'#2d4a3e', desc:'A flowing, full-length black abaya.', stock:{XS:0,S:1,M:1,L:1,XL:1,XXL:1}, defaultModel:'m4', on:{ m1:'none', m2:'overlay', m3:'none', m4:'photo' }, wears:{}, images:{ front:'outfit4.png', side:'', back:'' } },
+  { id:'jeans', col:'classics', gender:'unisex', name:'Denim Jeans', price:79, was:99, isNew:false, colorName:'Charcoal', bg:'#2d4a3e', desc:'High-rise straight-leg jeans.', stock:{XS:0,S:1,M:1,L:1,XL:1,XXL:1}, defaultModel:'m5', on:{ m1:'overlay', m2:'overlay', m3:'photo', m4:'none', m5:'photo' }, wears:{}, images:{ front:'outfit5.png', side:'', back:'' } }
+];
 
-  function hangerSVG(){
-    return `<svg class="hanger" viewBox="0 -4 120 74" aria-hidden="true">
-      <path d="M60 16 L60 10 C60 6 66 4 66 1 C66 -2 56 -2 56 2" fill="none" stroke="#6f757d" stroke-width="2.6" stroke-linecap="round"/>
-      <path d="M60 16 L112 48 Q114 50 110 51 H10 Q6 50 8 48 Z" fill="none" stroke="#6f757d" stroke-width="3" stroke-linejoin="round"/>
-    </svg>`;
-  }
-
-  let toastTimer;
-  function toast(msg){
-    const t = $('#toast');
-    t.textContent = msg;
-    t.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
-  }
-
-  /* ---------- Theme ---------- */
-  function applyTheme(t){
-    document.documentElement.dataset.theme = t;
-    $('#themeBtn').textContent = t === 'dark' ? 'Light' : 'Dark';
-    try { localStorage.setItem(THEME_KEY, t); } catch(e){}
-  }
-  function initTheme(){
-    let t = null;
-    try { t = localStorage.getItem(THEME_KEY); } catch(e){}
-    if(!t) t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    applyTheme(t);
-  }
-
-  /* ---------- Logo: split into letters for the intro ---------- */
-  function splitLogo(){
-    const el = document.querySelector('.logo');
-    const text = el.textContent;
-    el.setAttribute('aria-label', text);
-    el.innerHTML = [...text].map((ch,i) =>
-      `<span class="lt" aria-hidden="true" style="--i:${i}">${ch === ' ' ? '&nbsp;' : ch}</span>`).join('');
-  }
-
-  /* ---------- Mobile menu ---------- */
-  const menuBtn = $('#menuBtn');
-  function setMenu(open){
-    document.body.classList.toggle('menu-open', open);
-    menuBtn.setAttribute('aria-expanded', String(open));
-    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-  }
-  menuBtn.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
-  document.addEventListener('keydown', e => { if(e.key === 'Escape') setMenu(false); });
-
-  /* ---------- Hero tagline ---------- */
-  function startTagline(){
-    const items = document.querySelectorAll('#tagline .tl');
-    if(items.length < 2 || reduceMotion) return;
-    let i = 0;
-    setInterval(() => {
-      items[i].classList.remove('on');
-      i = (i + 1) % items.length;
-      items[i].classList.add('on');
-    }, 3200);
-  }
-
-  /* ---------- Live status (Firebase) ---------- */
-  function setLive(on, text){
-    $('#liveBar').classList.toggle('on', on);
-    $('#liveText').textContent = text;
-  }
-
-  function applyLiveStock(map){
-    Object.entries(map).forEach(([id, sizes]) => {
-      const p = products.find(x => x.id === id);
-      if(p) p.stock = { ...p.stock, ...sizes };
-    });
-    renderShop();
-    if(state.id && !$('#pdp').hidden) renderPanel();
-  }
-
-  let unwatchStock = null;
-  function startLive(){
-    const fb = window.KK_FB;
-    if(!fb || !fb.ready){ setLive(false, 'Stock from catalogue'); return; }
-    if(unwatchStock) unwatchStock();
-    unwatchStock = fb.watchInventory(applyLiveStock);
-    setLive(true, 'Live stock');
-  }
-  window.addEventListener('kk-fb-ready', startLive);
-
-  /* ---------- Shop rendering ---------- */
-  function syncFilters(){
-    document.querySelectorAll('[data-action="filter"]').forEach(b => {
-      const on = state[b.dataset.kind] === b.dataset.val;
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-  }
-
-  function renderRack(){
-    const list = filtered();
-    const track = $('#track');
-    if(!list.length){
-      track.innerHTML = '<p class="empty-msg" style="padding:30px 16px">No pieces match this filter yet.</p>';
-      track.style.setProperty('--dur','60s');
-      return;
-    }
-    let half = [];
-    const reps = Math.ceil(6 / list.length);
-    for(let i = 0; i < reps; i++) half = half.concat(list);
-    const card = (p, clone, i) => `
-      <button class="hitem" style="--i:${i}" data-action="open" data-id="${p.id}" aria-label="View ${p.name}" ${clone ? 'tabindex="-1" aria-hidden="true"' : ''}>
-        ${hangerSVG()}
-        <span class="hgarm">${productImg(p,'front')}</span>
-        <span class="hname">${p.name}</span>
-        <span class="hprice">SAR ${p.price}</span>
-      </button>`;
-    track.innerHTML = half.map((p,i) => card(p,false,i)).join('') + half.map((p,i) => card(p,true,i)).join('');
-    track.style.setProperty('--dur', `${half.length * SECONDS_PER_ITEM}s`);
-  }
-
-  function gridCard(p, i){
-    const badge = p.was ? `<span class="badge sale">-${pct(p)}%</span>` : (p.isNew ? `<span class="badge new">New</span>` : '');
-    return `<button class="gcard rv" style="--d:${Math.min(i,6) * 90}ms" data-action="open" data-id="${p.id}" aria-label="View ${p.name}">
-      ${badge}
-      <span class="imgbox">${productImg(p,'front')}</span>
-      <span class="gname">${p.name}</span>
-      <span class="gprice">${p.was ? `<s>SAR ${p.was}</s>` : ''}SAR ${p.price}</span>
-    </button>`;
-  }
-
-  function renderGrid(sel, items, emptyText){
-    $(sel).innerHTML = items.length
-      ? items.map((p,i) => gridCard(p,i)).join('')
-      : `<p class="empty-msg">${emptyText}</p>`;
-  }
-
-  function renderShop(){
-    renderRack();
-    renderGrid('#newGrid', filtered().filter(p => p.isNew), 'No new pieces in this filter yet.');
-    renderGrid('#saleGrid', filtered().filter(p => p.was), 'No sale pieces in this filter yet.');
-    syncFilters();
-    observeRv();
-  }
-
-  /* Hero background: shown only when HOME_BG loads */
-  function renderHeroBg(){
-    const el = $('#heroBg');
-    el.hidden = true;
-    if(!HOME_BG) return;
-    const probe = new Image();
-    probe.onload = () => {
-      el.style.backgroundImage = `url("${HOME_BG}")`;
-      el.hidden = false;
-    };
-    probe.src = HOME_BG;
-  }
-
-  /* ---------- Bag ---------- */
-  function openBag(){ document.body.classList.add('bag-open'); renderBag(); }
-  function closeBag(){ document.body.classList.remove('bag-open'); }
-  function renderBag(){
-    $('#bagList').innerHTML = state.cart.length
-      ? state.cart.map((it,i) => `
-        <div class="cart-item">
-          <div class="thumb">${productImg(products.find(p => p.id === it.id), 'front')}</div>
-          <div><div style="font-weight:700">${it.name}</div><div class="mono" style="opacity:.7;margin-top:4px">Size ${it.size} · SAR ${it.price}</div></div>
-          <button class="link" data-action="bag-remove" data-i="${i}">Remove</button>
-        </div>`).join('')
-      : '<p class="model-note">Your bag is empty.</p>';
-    $('#bagTotal').textContent = `SAR ${state.cart.reduce((s,it) => s + it.price, 0)}`;
-    $('#bagCount').textContent = state.cart.length;
-  }
-
-  /* ---------- Product page ---------- */
-  function endIntro(){ state.intro = false; clearTimeout(introTimer); }
-
-  function warmProduct(p){
-    warm(p.images.front); warm(p.images.side); warm(p.images.back);
-    whenIdle(() => MODELS.forEach(m => Object.values(m.views).forEach(warm)));
-  }
-
-  /* Circular wipe from the tapped card, then staggered panel entrance */
-  function playOpen(origin){
-    const pdp = $('#pdp');
-    pdp.classList.remove('entering');
-    void pdp.offsetWidth;
-    pdp.classList.add('entering');
-    clearTimeout(enterTimer);
-    enterTimer = setTimeout(() => pdp.classList.remove('entering'), 2200);
-
-    [...$('#panel').children].forEach((c,i) => c.style.setProperty('--k', i));
-
-    if(reduceMotion || !pdp.animate) return;
-    const pr = pdp.getBoundingClientRect();
-    const ox = origin ? origin.x - pr.left : pr.width / 2;
-    const oy = origin ? origin.y - pr.top  : pr.height / 2;
-    const r = Math.hypot(Math.max(ox, pr.width - ox), Math.max(oy, pr.height - oy));
-    pdp.animate([
-      { clipPath:`circle(0px at ${ox}px ${oy}px)` },
-      { clipPath:`circle(${r}px at ${ox}px ${oy}px)` }
-    ], { duration:1000, easing:'cubic-bezier(.7,0,.2,1)' });
-  }
-  
-  const preloaded = new Map();
-function preloadModelImages(){
-  MODELS.forEach(m => Object.values(m.views).forEach(src => {
-    if(!src || preloaded.has(src)) return;
-    const im = new Image();
-    im.decoding = 'async';
-    im.src = src;
-    preloaded.set(src, im);
-  }));
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const clamp = (v,min,max) => Math.min(max,Math.max(min,v));
+const round = v => Math.round(v*10)/10;
+const VIEWS = [['front','Front'],['side','Side'],['back','Back'],['hanger','On hanger'],['measure','Measure']];
+const VIEW_LABEL = { front:'Front', side:'Side', back:'Back', hanger:'On hanger', measure:'Measure' };
+const WEAR_VIEWS = ['front','side','back'];
+const COLLECTIONS = { classics:'Classics', studio:'Studio' };
+const SECONDS_PER_ITEM = 6;
+const THEME_KEY = 'kurt-theme';
+const FIT_KEY = 'kurt-piece-fits';
+const CART_KEY = 'kk-cart-v1';
+const CAROUSEL_MS = 6000;
+const SWAP_MS = 500;
+const reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+let carTimer = null, swapTimer = null, pendingView = null, stageHover = false, enterTimer = null, introTimer = null;
+const state = { gender:'all', col:'all', id:null, model:0, view:'front', size:null, fitMode:false, fitDraft:null, intro:false, cart:[] };
+let localFits = {};
+let pendingOrderId = null;
+let bagCarouselTimers = [];
+function clearBagCarouselTimers() {
+  bagCarouselTimers.forEach(t => clearInterval(t));
+  bagCarouselTimers = [];
 }
 
-  function openProduct(id, origin){
-    endIntro();
-    const p = products.find(x => x.id === id);
-    const mi = Math.max(0, MODELS.findIndex(m => m.id === p.defaultModel));
-    Object.assign(state, { id, model:mi, view:'front', size:null, fitMode:false, fitDraft:null, intro:true });
-    pendingView = null; clearTimeout(swapTimer);
-    const fg = isLight(p.bg) ? '#141414' : '#f5ecdc';
-    const root = document.documentElement.style;
-    root.setProperty('--pbg', p.bg);  root.setProperty('--pfg', fg);
-    root.setProperty('--hbg', p.bg);  root.setProperty('--hfg', fg);
-    $('#bigword').textContent = p.name.split(' ')[0].toUpperCase();
-    $('#shop').hidden = true;
-    $('#pdp').hidden = false;
-    warmProduct(p);
-    renderAll();
-    window.scrollTo({ top:0, behavior:'auto' });
-    playOpen(origin);
-    introTimer = setTimeout(() => { state.intro = false; renderAll(); }, 1600);
-    startCarousel();
+function loadCart(){
+  try {
+    const raw = localStorage.getItem(CART_KEY);
+    if(raw){ const arr = JSON.parse(raw); state.cart = Array.isArray(arr) ? arr.map(it => ({ ...it, qty: it.qty || 1 })) : []; }
+  } catch(e){ state.cart = []; }
+}
+function saveCart(){ try { localStorage.setItem(CART_KEY, JSON.stringify(state.cart)); } catch(e){} }
+loadCart();
+
+const curProduct = () => products.find(p => p.id === state.id);
+const curModel = () => MODELS[state.model] || MODELS[0] || { id:'m1', name:'Model 1', height:'', size:'M', views:{front:'',side:'',back:''} };
+const fitKey = () => `${state.id}|${curModel().id}|${state.view}`;
+const getFit = key => ({ ...TEE_FIT, ...(FITS[key] || {}), ...(localFits[key] || {}) });
+const modelMode = (p, m) => (p.on && p.on[m.id]) || 'none';
+const wearSize = (p, m) => (p.wears && p.wears[m.id]) || m.size || 'M';
+const pct = p => Math.round((1 - p.price / p.was) * 100);
+const MODE_TEXT = { photo:'The model photo already wears this piece.', overlay:'This piece is placed on the model photo.', none:'Not placed on this model yet.' };
+
+const imgCache = new Map();
+function warm(src){ if(!src || imgCache.has(src)) return; const im = new Image(); im.decoding = 'async'; im.src = src; imgCache.set(src, im); }
+const whenIdle = fn => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 200));
+
+const io = ('IntersectionObserver' in window) ? new IntersectionObserver(entries => {
+  entries.forEach(en => { if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+}, { threshold:0.12, rootMargin:'0px 0px -6% 0px' }) : null;
+function observeRv(root = document){ root.querySelectorAll('.rv:not(.in)').forEach(el => { if(io && !reduceMotion) io.observe(el); else el.classList.add('in'); }); }
+function filtered(){ return products.filter(p => (state.gender === 'all' || p.gender === 'unisex' || p.gender === state.gender) && (state.col === 'all' || p.col === state.col)); }
+function isLight(hex){ const n = parseInt(hex.slice(1),16); const r=(n>>16)&255, g=(n>>8)&255, b=n&255; return (0.299*r + 0.587*g + 0.114*b) > 180; }
+function productImg(p, view, eager=false){
+  const src = p.images?.[view];
+  if(!src) return `<div class="ph">Add ${VIEW_LABEL[view].toLowerCase()} photo</div>`;
+  return `<img src="${src}" alt="${p.name} ${VIEW_LABEL[view]}" decoding="async" loading="${eager ? 'eager' : 'lazy'}"${eager ? ' fetchpriority="high"' : ''}>`;
+}
+function hangerSVG(){ return `<svg class="hanger" viewBox="0 -4 120 74" aria-hidden="true"><path d="M60 16 L60 10 C60 6 66 4 66 1 C66 -2 56 -2 56 2" fill="none" stroke="#6f757d" stroke-width="2.6" stroke-linecap="round"/><path d="M60 16 L112 48 Q114 50 110 51 H10 Q6 50 8 48 Z" fill="none" stroke="#6f757d" stroke-width="3" stroke-linejoin="round"/></svg>`; }
+let toastTimer;
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2600); }
+
+function applyTheme(t){ document.documentElement.dataset.theme = t; $('#themeBtn').textContent = t === 'dark' ? 'Light' : 'Dark'; try { localStorage.setItem(THEME_KEY, t); } catch(e){} }
+function initTheme(){ let t = null; try { t = localStorage.getItem(THEME_KEY); } catch(e){} if(!t) t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; applyTheme(t); }
+function splitLogo(){ const el = document.querySelector('.logo'); const text = el.textContent; el.setAttribute('aria-label', text); el.innerHTML = [...text].map((ch,i) => `<span class="lt" aria-hidden="true" style="--i:${i}">${ch === ' ' ? '&nbsp;' : ch}</span>`).join(''); }
+const menuBtn = $('#menuBtn');
+function setMenu(open){ document.body.classList.toggle('menu-open', open); menuBtn.setAttribute('aria-expanded', String(open)); menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); }
+menuBtn.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+document.addEventListener('keydown', e => { if(e.key === 'Escape'){ setMenu(false); closeCheckout(); closeInlineAdmin(); } });
+
+function startTagline(){
+  const items = document.querySelectorAll('#tagline .tl');
+  if(items.length < 2 || reduceMotion) return;
+  let i = 0;
+  setInterval(() => { items[i].classList.remove('on'); i = (i + 1) % items.length; items[i].classList.add('on'); }, 3200);
+}
+
+function setLive(on, text){ $('#liveBar').classList.toggle('on', on); $('#liveText').textContent = text; }
+
+let liveStock = {};
+let unwatchStock = null, unwatchCat = null, unwatchModels = null;
+function applyLiveStock(map){
+  liveStock = { ...liveStock, ...map };
+  Object.entries(liveStock).forEach(([id, sizes]) => { const p = products.find(x => x.id === id); if(p) p.stock = { ...p.stock, ...sizes }; });
+  renderShop();
+  if(state.id && !$('#pdp').hidden) renderPanel();
+  renderBag();
+}
+function applyModels(list){
+  if(!list.length) return;
+  MODELS = list.map(m => ({
+    id: m.id,
+    name: m.name || m.id,
+    height: m.height || '',
+    size: m.size || 'M',
+    views: { front:'', side:'', back:'', ...(m.views || {}) }
+  }));
+  if(state.model >= MODELS.length) state.model = 0;
+  if(iaModels) {
+    iaModels = MODELS;
+    renderIaModels();
   }
+  if(state.id && !$('#pdp').hidden) renderAll();
+}
+function applyCatalogue(map){
+  const ids = Object.keys(map);
+  if(!ids.length) return;
+  products = ids.map(id => {
+    const d = map[id];
+    return {
+      id,
+      col: d.col || 'classics',
+      gender: d.gender || 'unisex',
+      name: d.name || 'Untitled',
+      price: Number(d.price) || 0,
+      was: d.was != null ? Number(d.was) : null,
+      isNew: !!d.isNew,
+      colorName: d.colorName || '',
+      bg: d.bg || '#2d4a3e',
+      desc: d.desc || '',
+      stock: { XS:0, S:0, M:0, L:0, XL:0, XXL:0, ...(d.stock || {}) },
+      defaultModel: d.defaultModel || 'm1',
+      on: d.on || {},
+      wears: d.wears || {},
+      images: { front:'', side:'', back:'', ...(d.images || {}) },
+      sizeChart: d.sizeChart || null
+    };
+  });
+  Object.entries(liveStock).forEach(([id, sizes]) => { const p = products.find(x => x.id === id); if(p) p.stock = { ...p.stock, ...sizes }; });
+  const sel = $('#iProduct');
+  if(sel){ const cur = sel.value; sel.innerHTML = '<option value="">General question</option>'; products.forEach(p => sel.insertAdjacentHTML('beforeend', `<option value="${p.id}">${p.name}</option>`)); if(cur) sel.value = cur; }
+  renderShop();
+  if(state.id && !$('#pdp').hidden) renderPanel();
+  renderBag();
+}
+function initFirebase(){
+  if(!fb || !fb.ready){ setLive(false, 'Stock from catalogue'); return; }
+  if(unwatchStock) unwatchStock();
+  if(unwatchCat) unwatchCat();
+  if(unwatchModels) unwatchModels();
+  unwatchStock = fb.watchInventory(applyLiveStock);
+  unwatchCat = fb.watchCatalogue(applyCatalogue);
+  unwatchModels = fb.watchModels(applyModels);
+  setLive(true, 'Live stock');
+}
 
-  function closeProduct(){
-    endIntro();
-    stopCarousel();
-    pendingView = null; clearTimeout(swapTimer);
-    state.fitMode = false;
-    $('#shop').hidden = false;
-    $('#shop').classList.remove('shop-in');
-    void $('#shop').offsetWidth;
-    $('#shop').classList.add('shop-in');
-    $('#pdp').hidden = true;
-    ['--pbg','--pfg','--hbg','--hfg'].forEach(k => document.documentElement.style.removeProperty(k));
-    renderShop();
-  }
+function syncFilters(){ document.querySelectorAll('[data-action="filter"]').forEach(b => { const on = state[b.dataset.kind] === b.dataset.val; b.setAttribute('aria-pressed', on ? 'true' : 'false'); }); }
+function renderRack(){
+  const list = filtered();
+  const track = $('#track');
+  if(!list.length){ track.innerHTML = '<p class="empty-msg" style="padding:30px 16px">No pieces match this filter yet.</p>'; track.style.setProperty('--dur','60s'); return; }
+  let half = [];
+  const reps = Math.ceil(6 / list.length);
+  for(let i = 0; i < reps; i++) half = half.concat(list);
+  const card = (p, clone, i) => `<button class="hitem" style="--i:${i}" data-action="open" data-id="${p.id}" aria-label="View ${p.name}" ${clone ? 'tabindex="-1" aria-hidden="true"' : ''}>${hangerSVG()}<span class="hgarm">${productImg(p,'front')}</span><span class="hname">${p.name}</span><span class="hprice">SAR ${p.price}</span></button>`;
+  track.innerHTML = half.map((p,i) => card(p,false,i)).join('') + half.map((p,i) => card(p,true,i)).join('');
+  track.style.setProperty('--dur', `${half.length * SECONDS_PER_ITEM}s`);
+}
+function gridCard(p, i){
+  const badge = p.was ? `<span class="badge sale">-${pct(p)}%</span>` : (p.isNew ? `<span class="badge new">New</span>` : '');
+  return `<button class="gcard rv" style="--d:${Math.min(i,6) * 90}ms" data-action="open" data-id="${p.id}" aria-label="View ${p.name}">${badge}<span class="imgbox">${productImg(p,'front')}</span><span class="gname">${p.name}</span><span class="gprice">${p.was ? `<s>SAR ${p.was}</s>` : ''}SAR ${p.price}</span></button>`;
+}
+function renderGrid(sel, items, emptyText){ $(sel).innerHTML = items.length ? items.map((p,i) => gridCard(p,i)).join('') : `<p class="empty-msg">${emptyText}</p>`; }
+function renderShop(){
+  renderRack();
+  renderGrid('#newGrid', filtered().filter(p => p.isNew), 'No new pieces in this filter yet.');
+  renderGrid('#saleGrid', filtered().filter(p => p.was), 'No sale pieces in this filter yet.');
+  syncFilters();
+  observeRv();
+}
+function renderHeroBg(){ const el = $('#heroBg'); el.hidden = true; if(!HOME_BG) return; const probe = new Image(); probe.onload = () => { el.style.backgroundImage = `url("${HOME_BG}")`; el.hidden = false; }; probe.src = HOME_BG; }
 
-  function renderAll(){ renderStage(); renderPanel(); }
+function openBag(){ document.body.classList.add('bag-open'); renderBag(); }
+function closeBag(){
+  document.body.classList.remove('bag-open');
+  clearBagCarouselTimers();
+}
+function renderBag(){
+  clearBagCarouselTimers();
+  const list = $('#bagList');
 
-  function renderStage(){
-    const p = curProduct(), m = curModel(), v = state.view;
-    const stage = $('#stage');
+  if(!state.cart.length){
+    list.innerHTML = '<p class="model-note">Your bag is empty.</p>';
+  } else {
+    list.innerHTML = state.cart.map((it, i) => {
+      const p = products.find(x => x.id === it.id);
+      const stock = p ? (p.stock?.[it.size] ?? 0) : 0;
 
-    if(state.intro){
-      stage.innerHTML = `<div class="intro-stage">
-        <div class="spot">${productImg(p,'front',true)}</div>
-        <div class="caption">Selected · ${p.name}</div>
+      // Build status messages for the fade carousel
+      const msgs = [];
+      if (p) {
+        if (stock > 0) {
+          msgs.push({ text: `Only ${stock} left in stock`, cls: 'cc-stock' });
+        } else {
+          msgs.push({ text: 'Out of stock', cls: 'cc-fast' });
+        }
+        if (p.isNew) {
+          msgs.push({ text: 'New arrival', cls: 'cc-new' });
+        }
+        if (p.fastMoving || (stock > 0 && stock <= 2)) {
+          msgs.push({ text: 'Fast moving', cls: 'cc-fast' });
+        }
+      } else {
+        msgs.push({ text: 'Unavailable', cls: 'cc-fast' });
+      }
+
+      const carouselHTML = `
+        <div class="cart-carousel" data-cc="${i}">
+          ${msgs.map((m, j) => `<span class="cc-item ${m.cls}${j === 0 ? ' active' : ''}">${m.text}</span>`).join('')}
+        </div>`;
+
+      return `
+      <div class="cart-item">
+        <div class="thumb">${p ? productImg(p,'front') : ''}</div>
+        <div>
+          <div style="font-weight:700">${it.name}</div>
+          <div class="mono" style="opacity:.7;margin-top:4px">Size ${it.size} · SAR ${it.price}</div>
+          <div class="qty-row">
+            <button class="qty-btn" data-action="qty" data-i="${i}" data-delta="-1" aria-label="Decrease">−</button>
+            <span class="qty-val">${it.qty}</span>
+            <button class="qty-btn" data-action="qty" data-i="${i}" data-delta="1" aria-label="Increase" ${it.qty >= stock ? 'disabled' : ''}>+</button>
+          </div>
+          ${carouselHTML}
+        </div>
+        <button class="link" data-action="bag-remove" data-i="${i}">Remove</button>
       </div>`;
-      return;
+    }).join('');
+  }
+
+  // Start fade carousels where there are multiple messages
+  $('#bagList').querySelectorAll('.cart-carousel').forEach(car => {
+    const items = car.querySelectorAll('.cc-item');
+    if (items.length <= 1) return;
+    let idx = 0;
+    const timer = setInterval(() => {
+      items[idx].classList.remove('active');
+      idx = (idx + 1) % items.length;
+      items[idx].classList.add('active');
+    }, 2600);
+    bagCarouselTimers.push(timer);
+  });
+
+  const total = state.cart.reduce((s,it) => s + it.price * it.qty, 0);
+  $('#bagTotal').textContent = `SAR ${total}`;
+  $('#bagCount').textContent = state.cart.reduce((s,it) => s + it.qty, 0);
+}
+
+function openCheckout(){
+  if(!state.cart.length){ toast('Your bag is empty'); return; }
+  closeBag();
+  document.body.classList.add('checkout-open');
+  renderCheckoutSummary();
+  let oid = sessionStorage.getItem('kk-order-id');
+  if(!oid){ oid = (crypto.randomUUID ? crypto.randomUUID() : 'ord-' + Date.now() + '-' + Math.random().toString(36).slice(2,10)); sessionStorage.setItem('kk-order-id', oid); }
+  pendingOrderId = oid;
+  const nameEl = $('#coName'); if(nameEl) nameEl.focus();
+}
+function closeCheckout(){ document.body.classList.remove('checkout-open'); const note = $('#coNote'); if(note){ note.textContent = ''; note.className = 'inq-note'; } }
+function renderCheckoutSummary(){
+  const rows = state.cart.map(it => `<div class="sum-row"><span>${it.name} · ${it.size} × ${it.qty}</span><span>SAR ${it.price * it.qty}</span></div>`).join('');
+  const total = state.cart.reduce((s,it) => s + it.price * it.qty, 0);
+  $('#coSummary').innerHTML = rows + `<div class="sum-row sum-total"><span>Total</span><span>SAR ${total}</span></div>`;
+}
+$('#checkoutForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const form = e.target;
+  if(!form.reportValidity()) return;
+  const note = $('#coNote');
+  const btn = form.querySelector('button[type="submit"]');
+  const label = btn.querySelector('span');
+  btn.disabled = true; label.textContent = 'Placing order…';
+  note.className = 'inq-note'; note.textContent = '';
+  try {
+    if(!fb || !fb.ready) throw new Error('Firebase is not connected — the order was not saved.');
+    if(!pendingOrderId) throw new Error('Order session expired. Close and try again.');
+    const fd = new FormData(form);
+    const items = state.cart.map(it => {
+      const p = products.find(x => x.id === it.id);
+      if(!p) throw new Error(`"${it.name}" is no longer available`);
+      return { productId: it.id, name: p.name, size: it.size, qty: it.qty, priceSnapshot: p.price };
+    });
+    const subtotal = items.reduce((s,it) => s + it.priceSnapshot * it.qty, 0);
+    const order = {
+      customer: {
+        name: String(fd.get('name') || '').trim().slice(0,120),
+        phone: String(fd.get('phone') || '').trim().slice(0,30),
+        address: String(fd.get('address') || '').trim().slice(0,300),
+        city: String(fd.get('city') || '').trim().slice(0,80),
+        notes: String(fd.get('notes') || '').trim().slice(0,500)
+      },
+      items, subtotal, total: subtotal, currency:'SAR',
+      status:'Pending Confirmation',
+      statusHistory:[{ status:'Pending Confirmation', at:Date.now() }],
+      createdAt: fb.serverTimestamp()
+    };
+    await fb.createOrder(pendingOrderId, order);
+    state.cart = []; saveCart(); renderBag(); form.reset();
+    const ref = String(pendingOrderId).slice(0,8);
+    sessionStorage.removeItem('kk-order-id'); pendingOrderId = null;
+    note.className = 'inq-note ok';
+    note.textContent = `Order placed. Reference ${ref}. Our team will contact you to confirm.`;
+    setTimeout(closeCheckout, 3000);
+  } catch(err){
+    console.error(err);
+    note.className = 'inq-note err';
+    const msg = (err && err.message) ? err.message : 'Could not place your order. Please try again.';
+    note.textContent = /permission/i.test(msg) ? 'This order could not be saved (permission). If you already placed it, contact us with your reference.' : msg;
+  } finally { btn.disabled = false; label.textContent = 'Place order'; }
+});
+
+function endIntro(){ state.intro = false; clearTimeout(introTimer); }
+function warmProduct(p){ warm(p.images.front); warm(p.images.side); warm(p.images.back); whenIdle(() => MODELS.forEach(m => Object.values(m.views).forEach(warm))); }
+function playOpen(origin){
+  const pdp = $('#pdp');
+  pdp.classList.remove('entering'); void pdp.offsetWidth; pdp.classList.add('entering');
+  clearTimeout(enterTimer); enterTimer = setTimeout(() => pdp.classList.remove('entering'), 2200);
+  [...$('#panel').children].forEach((c,i) => c.style.setProperty('--k', i));
+  if(reduceMotion || !pdp.animate) return;
+  const pr = pdp.getBoundingClientRect();
+  const ox = origin ? origin.x - pr.left : pr.width / 2;
+  const oy = origin ? origin.y - pr.top : pr.height / 2;
+  const r = Math.hypot(Math.max(ox, pr.width - ox), Math.max(oy, pr.height - oy));
+  pdp.animate([{ clipPath:`circle(0px at ${ox}px ${oy}px)` },{ clipPath:`circle(${r}px at ${ox}px ${oy}px)` }], { duration:1000, easing:'cubic-bezier(.7,0,.2,1)' });
+}
+function openProduct(id, origin){
+  endIntro();
+  const p = products.find(x => x.id === id);
+  if(!p) return;
+  const mi = Math.max(0, MODELS.findIndex(m => m.id === p.defaultModel));
+  Object.assign(state, { id, model: mi >= 0 ? mi : 0, view:'front', size:null, fitMode:false, fitDraft:null, intro:true });
+  pendingView = null; clearTimeout(swapTimer);
+  const fg = isLight(p.bg || '#2d4a3e') ? '#141414' : '#f5ecdc';
+  const root = document.documentElement.style;
+  root.setProperty('--pbg', p.bg || '#2d4a3e'); root.setProperty('--pfg', fg);
+  root.setProperty('--hbg', p.bg || '#2d4a3e'); root.setProperty('--hfg', fg);
+  $('#bigword').textContent = p.name.split(' ')[0].toUpperCase();
+  $('#shop').hidden = true; $('#pdp').hidden = false;
+  warmProduct(p); renderAll();
+  window.scrollTo({ top:0, behavior:'auto' });
+  playOpen(origin);
+  introTimer = setTimeout(() => { state.intro = false; renderAll(); }, 1600);
+  startCarousel();
+}
+function closeProduct(){
+  endIntro(); stopCarousel();
+  pendingView = null; clearTimeout(swapTimer);
+  state.fitMode = false;
+  $('#shop').hidden = false;
+  $('#shop').classList.remove('shop-in'); void $('#shop').offsetWidth; $('#shop').classList.add('shop-in');
+  $('#pdp').hidden = true;
+  ['--pbg','--pfg','--hbg','--hfg'].forEach(k => document.documentElement.style.removeProperty(k));
+  renderShop();
+}
+function renderAll(){ renderStage(); renderPanel(); }
+function renderStage(){
+  const p = curProduct(), m = curModel(), v = state.view;
+  const stage = $('#stage');
+  if(state.intro){ stage.innerHTML = `<div class="intro-stage"><div class="spot">${productImg(p,'front',true)}</div><div class="caption">Selected · ${p.name}</div></div>`; return; }
+  if(v === 'hanger'){ stage.innerHTML = `<div class="stage-view"><div class="hb-wrap">${hangerSVG()}<div class="hb-garm">${productImg(p,'front',true)}</div></div></div>`; return; }
+  if(v === 'measure'){
+    const rows = Object.entries(SIZE_CHART).map(([s,[c,l,sl]]) => `<tr><td>${s}</td><td>${c}</td><td>${l}</td><td>${sl}</td></tr>`).join('');
+    stage.innerHTML = `<div class="stage-view"><div class="flat-wrap">${productImg(p,'front',true)}</div><table><thead><tr><th>Size</th><th>Chest</th><th>Length</th><th>Sleeve</th></tr></thead><tbody>${rows}</tbody></table><p class="model-note">Measurements in cm.</p></div>`;
+    return;
+  }
+  const modelSrc = m.views[v];
+  const pieceSrc = p.images[v];
+  const mode = modelMode(p, m);
+  const f = state.fitMode ? state.fitDraft : getFit(fitKey());
+  const base = modelSrc ? `<img src="${modelSrc}" alt="${m.name}, ${VIEW_LABEL[v].toLowerCase()} view, wearing ${p.name}" decoding="async" fetchpriority="high">` : `<div class="ph ph-stage">Add the ${VIEW_LABEL[v].toLowerCase()} photo of ${m.name} in Admin → Models</div>`;
+  const overlay = (mode === 'overlay' && modelSrc && pieceSrc) ? `<div class="tryon${state.fitMode ? ' editing' : ''}" style="top:${f.top}%;left:${f.left}%;width:${f.width}%">${productImg(p,v,true)}</div>` : '';
+  let note = '';
+  if(mode === 'overlay' && modelSrc && !pieceSrc) note = `Add the ${VIEW_LABEL[v].toLowerCase()} photo of this piece to show it on the model.`;
+  else if(mode === 'none' && modelSrc && pieceSrc) note = `Not placed on ${m.name}'s photo yet. Set this model to 'overlay' in Admin → Products.`;
+  const car = WEAR_VIEWS.includes(v) && !state.fitMode;
+  const bar = car ? `<div class="car-bar"><button class="car-nav" data-action="car-prev">‹ Preview</button><div class="car-dots">${WEAR_VIEWS.map(k => `<button class="car-dot" data-action="car-dot" data-v="${k}" aria-label="${VIEW_LABEL[k]} view" aria-pressed="${k === v}"></button>`).join('')}</div><button class="car-nav" data-action="car-next">Next ›</button></div>` : '';
+  stage.innerHTML = `<div class="car-wrap"><div class="canvas" id="canvas">${base}${overlay}<div class="caption">${m.name} · ${VIEW_LABEL[v]}</div></div>${bar}</div>${note ? `<p class="model-note">${note}</p>` : ''}`;
+}
+function syncViewChips(){ document.querySelectorAll('[data-action="view"]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === state.view ? 'true' : 'false')); }
+function nextWear(dir, from){ const i = WEAR_VIEWS.indexOf(from); if(i < 0) return dir > 0 ? WEAR_VIEWS[0] : WEAR_VIEWS[WEAR_VIEWS.length - 1]; return WEAR_VIEWS[(i + dir + WEAR_VIEWS.length) % WEAR_VIEWS.length]; }
+function commitView(){ state.view = pendingView; pendingView = null; state.fitMode = false; renderStage(); syncViewChips(); }
+function goView(v){ if(v === state.view && pendingView === null) return; pendingView = v; clearTimeout(swapTimer); const cur = $('#canvas'); if(cur && !reduceMotion){ cur.classList.add('leaving'); swapTimer = setTimeout(commitView, SWAP_MS); } else { commitView(); } }
+function startCarousel(){ stopCarousel(); carTimer = setInterval(() => { if(state.intro || state.fitMode || stageHover || !WEAR_VIEWS.includes(state.view)) return; goView(nextWear(1, pendingView ?? state.view)); }, CAROUSEL_MS); }
+function stopCarousel(){ clearInterval(carTimer); carTimer = null; }
+function sizeText(p){ if(!state.size) return 'Choose a size to continue'; const last = p.stock[state.size] === 1 ? ' · last one left' : ''; return `Size ${state.size} selected${last}`; }
+function renderPanel(){
+  const p = curProduct(), m = curModel();
+  if(!p) return;
+  const group = products.filter(x => x.col === p.col);
+  const idx = group.findIndex(x => x.id === p.id) + 1;
+  const wearing = WEAR_VIEWS.includes(state.view);
+  $('#panel').innerHTML = `
+    <div class="chips" role="group" aria-label="Model">${MODELS.map((mm,i) => `<button class="chip" data-action="model" data-i="${i}" aria-pressed="${i === state.model}">${mm.name || mm.id}</button>`).join('')}</div>
+    <div class="chips" role="group" aria-label="View">${VIEWS.map(([k,label]) => `<button class="chip" data-action="view" data-v="${k}" aria-pressed="${k === state.view}">${label}</button>`).join('')}</div>
+    <div class="mono" style="margin-top:20px;opacity:.7">Kim & Kurt · ${COLLECTIONS[p.col] || p.col} · ${idx} / ${group.length}</div>
+    <h2>${p.name}</h2>
+    <div class="pprice">${p.was ? `<s>SAR ${p.was}</s>` : ''}SAR ${p.price} <span class="mono" style="opacity:.7;margin-left:8px">${p.colorName || ''}</span></div>
+    <p class="pdesc">${p.desc || ''}</p>
+    <div class="row-label"><span>Size</span><button class="link" data-action="measure">Find your size</button></div>
+    <div class="sizes" role="group" aria-label="Sizes">${SIZES.map(s => `<button class="size" data-action="size" data-size="${s}" aria-pressed="${state.size === s}" ${(p.stock?.[s] || 0) > 0 ? '' : 'disabled'}>${s}</button>`).join('')}</div>
+    <div class="size-msg" id="sizeMsg">${sizeText(p)}</div>
+    <p class="model-note">Model: ${m.name}, ${m.height}, wears size ${wearSize(p,m)}<br>${MODE_TEXT[modelMode(p,m)]}</p>
+    <button class="add-btn" data-action="add">Add to bag · SAR ${p.price}</button>
+    <div class="tools">${wearing ? `<button class="chip" data-action="fit-toggle">${state.fitMode ? 'Close fit tool' : 'Adjust fit'}</button>` : ''}<button class="chip" data-action="ask">Ask about this piece</button></div>
+    <div id="fitBox">${state.fitMode ? fitBoxHTML() : ''}</div>`;
+  if(state.fitMode) applyFit();
+}
+function fitBoxHTML(){ const f = state.fitDraft; return `<div class="fit-box"><div><strong>Fit tool</strong> · ${curModel().name} · ${VIEW_LABEL[state.view]} view.</div><label>Size <input type="range" data-fit="width" min="10" max="90" step="0.5" value="${f.width}"></label><label>Up / down <input type="range" data-fit="top" min="0" max="90" step="0.5" value="${f.top}"></label><label>Left / right <input type="range" data-fit="left" min="0" max="100" step="0.5" value="${f.left}"></label><code id="fitCode"></code><div class="row"><button class="chip" data-action="fit-save">Save fit</button><button class="chip" data-action="fit-reset">Reset</button></div></div>`; }
+function applyFit(){ const f = state.fitDraft; const t = document.querySelector('#stage .tryon'); if(t){ t.style.top = f.top + '%'; t.style.left = f.left + '%'; t.style.width = f.width + '%'; } document.querySelectorAll('[data-fit]').forEach(i => { i.value = f[i.dataset.fit]; }); const code = document.getElementById('fitCode'); if(code) code.textContent = `'${fitKey()}': { top:${round(f.top)}, left:${round(f.left)}, width:${round(f.width)} },`; }
+function toggleFit(){ if(state.fitMode){ state.fitMode = false; renderAll(); return; } const v = state.view, p = curProduct(), m = curModel(); if(!WEAR_VIEWS.includes(v)){ toast('Choose Front, Side or Back first'); return; } if(modelMode(p, m) !== 'overlay'){ toast(`Fit tool works only where the piece is placed on the model.`); return; } if(!m.views[v] || !p.images[v]){ toast(`Add both photos first`); return; } state.fitDraft = getFit(fitKey()); state.fitMode = true; renderAll(); }
+function saveFit(){ localFits[fitKey()] = { top:state.fitDraft.top, left:state.fitDraft.left, width:state.fitDraft.width }; try { localStorage.setItem(FIT_KEY, JSON.stringify(localFits)); } catch(e){} toast('Fit saved'); applyFit(); }
+function resetFit(){ state.fitDraft = { ...TEE_FIT, ...(FITS[fitKey()] || {}) }; applyFit(); }
+const stageEl = $('#stage');
+stageEl.addEventListener('mouseenter', () => { stageHover = true; });
+stageEl.addEventListener('mouseleave', () => { stageHover = false; });
+let drag = null;
+stageEl.addEventListener('pointerdown', e => { if(!state.fitMode) return; const t = e.target.closest('.tryon'); const canvas = $('#canvas'); if(!t || !canvas) return; const r = canvas.getBoundingClientRect(); drag = { x:e.clientX, y:e.clientY, top:state.fitDraft.top, left:state.fitDraft.left, w:r.width, h:r.height }; t.setPointerCapture(e.pointerId); e.preventDefault(); });
+stageEl.addEventListener('pointermove', e => { if(!drag) return; state.fitDraft.left = clamp(drag.left + (e.clientX - drag.x) / drag.w * 100, 0, 100); state.fitDraft.top = clamp(drag.top + (e.clientY - drag.y) / drag.h * 100, 0, 90); applyFit(); });
+['pointerup','pointercancel'].forEach(ev => stageEl.addEventListener(ev, () => { drag = null; }));
+document.addEventListener('input', e => { const key = e.target.dataset && e.target.dataset.fit; if(!key || !state.fitMode) return; state.fitDraft[key] = +e.target.value; applyFit(); });
+
+let flying = false;
+function flyToBag(p, done){
+  const target = document.querySelector('[data-action="bag-open"]');
+  const src = document.querySelector('#stage .canvas') || document.querySelector('#stage');
+  const pieceSrc = p.images[state.view] || p.images.front;
+  if(reduceMotion || !target || !src || !pieceSrc){ done(); return; }
+  const from = src.getBoundingClientRect(), to = target.getBoundingClientRect();
+  const w = Math.min(from.width, 260) * 0.55;
+  const startX = from.left + from.width / 2 - w / 2, startY = Math.max(80, from.top + from.height * 0.3);
+  const img = document.createElement('img'); img.className = 'fly-img'; img.src = pieceSrc; img.alt = '';
+  img.style.left = startX + 'px'; img.style.top = startY + 'px'; img.style.width = w + 'px'; img.style.height = w + 'px';
+  document.body.appendChild(img);
+  const dx = (to.left + to.width / 2) - (startX + w / 2), dy = (to.top + to.height / 2) - (startY + w / 2);
+  flying = true;
+  const anim = img.animate([{ transform:'translate(0,0) scale(1) rotate(0deg)', opacity:1 },{ transform:`translate(${dx * 0.6}px,${dy * 0.4 - 80}px) scale(.8) rotate(-10deg)`, opacity:1, offset:0.45 },{ transform:`translate(${dx}px,${dy}px) scale(.15) rotate(10deg)`, opacity:.4 }], { duration:850, easing:'cubic-bezier(.45,0,.25,1)' });
+  anim.onfinish = () => { img.remove(); flying = false; const badge = document.getElementById('bagCount'); badge.classList.remove('bump'); void badge.offsetWidth; badge.classList.add('bump'); done(); };
+}
+
+const inqForm = $('#inqForm'), inqNote = $('#inqNote'), iMsg = $('#iMsg'), iProduct = $('#iProduct');
+products.forEach(p => iProduct.insertAdjacentHTML('beforeend', `<option value="${p.id}">${p.name}</option>`));
+iMsg.addEventListener('input', () => { $('#iCount').textContent = `${iMsg.value.length} / ${iMsg.maxLength}`; });
+async function sendInquiry(data){ if(!fb || !fb.ready) throw new Error('Firebase is not connected — the inquiry was not sent.'); await fb.submitInquiry(data); return 'sent'; }
+inqForm.addEventListener('submit', async e => {
+  e.preventDefault(); if(!inqForm.reportValidity()) return;
+  const fd = new FormData(inqForm);
+  const data = { topic:String(fd.get('topic')||'Sizing'), name:String(fd.get('name')).trim().slice(0,120), email:String(fd.get('email')).trim().slice(0,160), phone:String(fd.get('phone')||'').trim().slice(0,30), product:String(fd.get('product')||''), message:String(fd.get('message')).trim().slice(0,800), source:'web' };
+  const btn = inqForm.querySelector('.inq-send'), label = btn.querySelector('span');
+  btn.disabled = true; label.textContent = 'Sending…'; inqNote.className = 'inq-note'; inqNote.textContent = '';
+  try { await sendInquiry(data); inqForm.reset(); $('#iCount').textContent = `0 / ${iMsg.maxLength}`; inqNote.className = 'inq-note ok'; inqNote.textContent = `Thanks ${data.name}. We will reply to ${data.email} within one working day.`; }
+  catch(err){ console.error(err); inqNote.className = 'inq-note err'; inqNote.textContent = (err && err.message) ? err.message : 'Could not send your inquiry. Please try again.'; }
+  finally { btn.disabled = false; label.textContent = 'Send inquiry'; }
+});
+
+$('#newsForm').addEventListener('submit', async e => {
+  e.preventDefault(); const form = e.target, input = form.querySelector('input[type="email"]'), btn = form.querySelector('button');
+  const email = (input.value || '').trim(); if(!email) return;
+  btn.disabled = true; btn.textContent = 'Subscribing…';
+  try { if(!fb || !fb.ready) throw new Error('Firebase is not connected'); await fb.subscribe(email); form.reset(); toast('Thanks, you are on the list'); }
+  catch(err){ console.error(err); toast('Could not subscribe — please try again.'); }
+  finally { btn.disabled = false; btn.textContent = 'Subscribe'; }
+});
+
+function centerOf(el){ const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-action]');
+  if(!el) return;
+  const a = el.dataset.action;
+  if(el.tagName === 'A') e.preventDefault();
+  if(['model','view','measure','fit-toggle'].includes(a)) endIntro();
+  if(a === 'theme') applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+  if(a === 'open') openProduct(el.dataset.id, centerOf(el));
+  if(a === 'close') closeProduct();
+  if(a === 'gender'){ setMenu(false); if(!$('#pdp').hidden) closeProduct(); state.gender = el.dataset.g; renderShop(); $('#shop').scrollIntoView({ behavior:'smooth' }); }
+  if(a === 'filter'){ state[el.dataset.kind] = el.dataset.val; renderShop(); }
+  if(a === 'scroll'){ setMenu(false); if(!$('#pdp').hidden) closeProduct(); document.getElementById(el.dataset.go).scrollIntoView({ behavior:'smooth' }); }
+  if(a === 'size-guide'){ openProduct(products[0].id, centerOf(el)); state.view = 'measure'; renderAll(); }
+  if(a === 'ask'){ const id = state.id; closeProduct(); iProduct.value = id; document.getElementById('inquiry').scrollIntoView({ behavior:'smooth' }); }
+  if(a === 'next'){ const p = curProduct(), group = products.filter(x => x.col === p.col); const nxt = group[(group.findIndex(x => x.id === p.id) + 1) % group.length]; if(nxt) openProduct(nxt.id, centerOf(el)); }
+  if(a === 'car-next'){ goView(nextWear(1, pendingView ?? state.view)); startCarousel(); }
+  if(a === 'car-prev'){ goView(nextWear(-1, pendingView ?? state.view)); startCarousel(); }
+  if(a === 'car-dot'){ goView(el.dataset.v); startCarousel(); }
+  if(a === 'model'){ state.model = +el.dataset.i; state.fitMode = false; renderAll(); }
+  if(a === 'view'){ clearTimeout(swapTimer); pendingView = null; state.view = el.dataset.v; state.fitMode = false; renderAll(); }
+  if(a === 'measure'){ clearTimeout(swapTimer); pendingView = null; state.view = 'measure'; state.fitMode = false; renderAll(); }
+  if(a === 'size'){ state.size = el.dataset.size; document.querySelectorAll('[data-action="size"]').forEach(b => b.setAttribute('aria-pressed', b === el ? 'true' : 'false')); const msg = $('#sizeMsg'); msg.textContent = sizeText(curProduct()); msg.classList.remove('error'); }
+  if(a === 'add'){
+    if(flying) return;
+    const p = curProduct();
+    if(!state.size){ const msg = $('#sizeMsg'); msg.textContent = 'Please select a size first'; msg.classList.add('error'); el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); return; }
+    const stock = p.stock?.[state.size] || 0;
+    if(stock <= 0){ toast('That size is out of stock'); return; }
+    const existing = state.cart.find(it => it.id === p.id && it.size === state.size);
+    if(existing){ if(existing.qty >= stock){ toast(`Only ${stock} available in size ${state.size}`); return; } existing.qty += 1; }
+    else { state.cart.push({ id:p.id, name:p.name, size:state.size, price:p.price, qty:1 }); }
+    saveCart(); renderBag();
+    flyToBag(p, () => { openBag(); toast(`${p.name} · Size ${state.size} added to bag`); });
+  }
+  if(a === 'bag-open') openBag();
+  if(a === 'bag-close') closeBag();
+  if(a === 'bag-remove'){ state.cart.splice(+el.dataset.i, 1); saveCart(); renderBag(); }
+  if(a === 'qty'){
+    const i = +el.dataset.i, delta = +el.dataset.delta, it = state.cart[i]; if(!it) return;
+    const p = products.find(x => x.id === it.id), stock = p ? (p.stock?.[it.size] || 0) : 0, next = it.qty + delta;
+    if(next < 1){ state.cart.splice(i, 1); }
+    else if(next > stock){ toast(`Only ${stock} available in size ${it.size}`); return; }
+    else { it.qty = next; }
+    saveCart(); renderBag();
+  }
+  if(a === 'checkout') openCheckout();
+  if(a === 'checkout-close') closeCheckout();
+  if(a === 'fit-toggle') toggleFit();
+  if(a === 'fit-save') saveFit();
+  if(a === 'fit-reset') resetFit();
+});
+
+/* =====================================================================
+   INLINE ADMIN (with Models tab)
+   ===================================================================== */
+let iaCurrentUser = null;
+let iaOrders = [], iaProducts = [], iaModels = [...MODELS], iaInventory = {}, iaInquiries = [], iaSubscribers = [];
+let iaUnsubs = [], iaEditingId = null, iaEditingModelId = null;
+
+function openInlineAdmin(){ document.body.classList.add('ia-open'); if(iaCurrentUser) showIaApp(); }
+function closeInlineAdmin(){ document.body.classList.remove('ia-open'); }
+$('#adminOpenBtn').addEventListener('click', openInlineAdmin);
+$('#iaCloseBtn').addEventListener('click', closeInlineAdmin);
+$('#iaScrim').addEventListener('click', closeInlineAdmin);
+
+fb.onAuth(async user => {
+  if(user){
+    const ok = await fb.isAdmin(user.uid);
+    if(!ok){ await fb.signOut(); showIaAuth('This account is not an admin. Create admins/{uid} in Firestore.'); return; }
+    iaCurrentUser = user;
+    showIaApp();
+    startIaListeners();
+  } else {
+    iaCurrentUser = null;
+    showIaAuth('');
+    stopIaListeners();
+  }
+});
+function showIaAuth(msg){
+  $('#iaAuthGate').hidden = false;
+  $('#iaApp').hidden = true;
+  $('#iaSignOutBtn').hidden = true;
+  $('#iaAuthNote').textContent = msg || '';
+  $('#iaAuthNote').className = msg ? 'inq-note err' : 'inq-note';
+}
+function showIaApp(){
+  $('#iaAuthGate').hidden = true;
+  $('#iaApp').hidden = false;
+  $('#iaSignOutBtn').hidden = false;
+  $('#iaUserEmail').textContent = iaCurrentUser?.email || iaCurrentUser?.uid || '';
+}
+$('#iaAuthForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const note = $('#iaAuthNote');
+  note.textContent = ''; note.className = 'inq-note';
+  const btn = e.target.querySelector('button[type="submit"]');
+  btn.disabled = true;
+  try { await fb.signIn($('#iaEmail').value.trim(), $('#iaPass').value); }
+  catch(err){ note.className = 'inq-note err'; note.textContent = err.message || 'Sign-in failed'; }
+  finally { btn.disabled = false; }
+});
+$('#iaSignOutBtn').addEventListener('click', () => fb.signOut());
+
+$$('.ia-tabs button').forEach(b => b.addEventListener('click', () => {
+  const tab = b.dataset.iatab;
+  $$('.ia-tabs button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+  ['products','models','orders','stock','inquiries','subscribers','setup'].forEach(t => { $('#ia-tab-' + t).hidden = t !== tab; });
+}));
+
+function startIaListeners(){
+  stopIaListeners();
+  iaUnsubs.push(fb.watchProducts(list => { iaProducts = list; renderIaProducts(); renderIaStock(); }));
+  iaUnsubs.push(fb.watchModels(list => {
+    if(list.length){ iaModels = list; MODELS = list; }
+    renderIaModels();
+  }));
+  iaUnsubs.push(fb.watchInventory(map => { iaInventory = map; renderIaStock(); }));
+  iaUnsubs.push(fb.watchOrders(list => { iaOrders = list; renderIaOrders(); }));
+  iaUnsubs.push(fb.watchInquiries(list => { iaInquiries = list; renderIaInquiries(); }));
+  iaUnsubs.push(fb.watchSubscribers(list => { iaSubscribers = list; renderIaSubscribers(); }));
+}
+function stopIaListeners(){ iaUnsubs.forEach(u => { try { u(); } catch(e){} }); iaUnsubs = []; }
+
+function iaFmtTime(ts){ if(!ts) return ''; const ms = ts.toMillis ? ts.toMillis() : (ts.seconds ? ts.seconds*1000 : ts); return new Date(ms).toLocaleString(); }
+
+function renderIaOrders(){
+  const el = $('#iaOrdersList');
+  if(!iaOrders.length){ el.innerHTML = '<p class="model-note">No orders yet.</p>'; return; }
+  el.innerHTML = iaOrders.map(o => {
+    const statusClass = String(o.status || '').replace(/\s+/g, '-');
+    const items = (o.items || []).map(it => `${it.name} · ${it.size} × ${it.qty}`).join('<br>');
+    const actions = [];
+    if(o.status === 'Pending Confirmation'){
+      actions.push(`<button class="ia-btn ok" data-ia-order="confirm" data-id="${o.id}">Confirm</button>`);
+      actions.push(`<button class="ia-btn danger" data-ia-order="cancel" data-id="${o.id}">Cancel</button>`);
     }
-
-    if(v === 'hanger'){
-      stage.innerHTML = `<div class="stage-view">
-        <div class="hb-wrap">${hangerSVG()}<div class="hb-garm">${productImg(p,'front',true)}</div></div>
-      </div>`;
-      return;
+    if(o.status === 'Confirmed'){
+      actions.push(`<button class="ia-btn" data-ia-order="ship" data-id="${o.id}">Mark shipped</button>`);
+      actions.push(`<button class="ia-btn danger" data-ia-order="cancel" data-id="${o.id}">Cancel</button>`);
     }
-
-    if(v === 'measure'){
-      const rows = Object.entries(SIZE_CHART).map(([s,[c,l,sl]]) =>
-        `<tr><td>${s}</td><td>${c}</td><td>${l}</td><td>${sl}</td></tr>`).join('');
-      stage.innerHTML = `<div class="stage-view">
-        <div class="flat-wrap">${productImg(p,'front',true)}</div>
-        <table>
-          <thead><tr><th>Size</th><th>Chest</th><th>Length</th><th>Sleeve</th></tr></thead>
-          <tbody>${rows}</tbody>
-        </table>
-        <p class="model-note">Measurements in cm. Edit SIZE_CHART in the code to use your own.</p>
-      </div>`;
-      return;
+    if(o.status === 'Shipped'){
+      actions.push(`<button class="ia-btn" data-ia-order="deliver" data-id="${o.id}">Mark delivered</button>`);
     }
+    return `<div class="ia-card">
+      <div class="ia-row" style="justify-content:space-between">
+        <div><strong>${o.customer?.name || 'Unknown'}</strong><div class="mono" style="opacity:.7">${o.customer?.phone || ''} · Ref ${o.id.slice(0,8)}</div></div>
+        <span class="ia-status ${statusClass}">${o.status || ''}</span>
+      </div>
+      <div style="font-size:13px;line-height:1.5;margin-top:8px">
+        <div><strong>Deliver to:</strong> ${o.customer?.address || ''}${o.customer?.city ? ', ' + o.customer.city : ''}</div>
+        ${o.customer?.notes ? `<div><strong>Notes:</strong> ${o.customer.notes}</div>` : ''}
+        <div style="margin-top:4px">${items}</div>
+        <div style="font-weight:800;margin-top:4px">Total: SAR ${o.total}</div>
+        <div class="mono" style="opacity:.6;margin-top:2px">${iaFmtTime(o.createdAt)}</div>
+      </div>
+      <div class="ia-row" style="margin-top:8px">${actions.join('')}</div>
+    </div>`;
+  }).join('');
+}
+$('#iaOrdersList').addEventListener('click', async e => {
+  const btn = e.target.closest('[data-ia-order]');
+  if(!btn) return;
+  const id = btn.dataset.id, action = btn.dataset.iaOrder;
+  btn.disabled = true;
+  try {
+    if(action === 'confirm') await fb.confirmOrder(id);
+    if(action === 'cancel') await fb.setOrderStatus(id, 'Cancelled');
+    if(action === 'ship') await fb.setOrderStatus(id, 'Shipped');
+    if(action === 'deliver') await fb.setOrderStatus(id, 'Delivered');
+  } catch(err){ console.error(err); alert(err.message || 'Action failed'); }
+  finally { btn.disabled = false; }
+});
 
-    const modelSrc = m.views[v];
-    const pieceSrc = p.images[v];
-    const mode = modelMode(p, m);
-    const f = state.fitMode ? state.fitDraft : getFit(fitKey());
-    const base = modelSrc
-      ? `<img src="${modelSrc}" alt="${m.name}, ${VIEW_LABEL[v].toLowerCase()} view, wearing ${p.name}" decoding="async" fetchpriority="high">`
-      : `<div class="ph ph-stage">Add the ${VIEW_LABEL[v].toLowerCase()} photo of ${m.name} in MODELS</div>`;
-    const overlay = (mode === 'overlay' && modelSrc && pieceSrc)
-      ? `<div class="tryon${state.fitMode ? ' editing' : ''}" style="top:${f.top}%;left:${f.left}%;width:${f.width}%">${productImg(p,v,true)}</div>`
-      : '';
-    let note = '';
-    if(mode === 'overlay' && modelSrc && !pieceSrc) note = `Add the ${VIEW_LABEL[v].toLowerCase()} photo of this piece to show it on the model.`;
-    else if(mode === 'none' && modelSrc && pieceSrc) note = `Not placed on ${m.name}'s photo yet. Set this model to 'overlay' in PRODUCTS, or add a photo of ${m.name} wearing this piece and set it to 'photo'.`;
+function renderIaProducts(){
+  const el = $('#iaProductsList');
+  if(!iaProducts.length){ el.innerHTML = '<p class="model-note">No products in Firestore yet. Click New product or Seed catalogue.</p>'; return; }
+  el.innerHTML = iaProducts.map(p => `<div class="ia-card ia-prod">
+    <img src="${p.images?.front || ''}" alt="">
+    <div>
+      <div style="font-weight:800">${p.name || p.id}</div>
+      <div class="mono" style="opacity:.7">${p.id} · SAR ${p.price}${p.was ? ' · was SAR ' + p.was : ''}</div>
+      <div class="mono" style="opacity:.7">Models: ${Object.entries(p.on || {}).filter(([,v]) => v !== 'none').map(([k,v]) => `${k}:${v}`).join(', ') || 'none'}</div>
+    </div>
+    <button class="ia-btn" data-ia-edit="${p.id}">Edit</button>
+  </div>`).join('');
+}
+$('#iaProductsList').addEventListener('click', e => {
+  const btn = e.target.closest('[data-ia-edit]');
+  if(btn) openIaProductModal(btn.dataset.iaEdit);
+});
+$('#iaNewProductBtn').addEventListener('click', () => openIaProductModal(null));
 
-    const car = WEAR_VIEWS.includes(v) && !state.fitMode;
-    const bar = car ? `<div class="car-bar">
-        <button class="car-nav" data-action="car-prev">‹ Preview</button>
-        <div class="car-dots">${WEAR_VIEWS.map(k => `<button class="car-dot" data-action="car-dot" data-v="${k}" aria-label="${VIEW_LABEL[k]} view" aria-pressed="${k === v}"></button>`).join('')}</div>
-        <button class="car-nav" data-action="car-next">Next ›</button>
-      </div>` : '';
+function buildIaStock(values){
+  $('#iaStockGrid').innerHTML = SIZES.map(s => `<div class="ia-field"><label>${s}</label><input type="number" min="0" step="1" data-size="${s}" value="${values?.[s] ?? 5}"></div>`).join('');
+}
+function buildIaModelRows(container, product){
+  if(!MODELS.length){ container.innerHTML = '<p class="model-note">No models yet. Add one in Models tab.</p>'; return; }
+  container.innerHTML = MODELS.map(m => {
+    const mode = product?.on?.[m.id] || (product ? 'none' : 'overlay');
+    const wear = product?.wears?.[m.id] || m.size || 'M';
+    return `<div class="ia-model-row" data-model-id="${m.id}">
+      <span>${m.name || m.id}</span>
+      <select class="ia-on"><option value="overlay" ${mode==='overlay'?'selected':''}>Overlay on model</option><option value="photo" ${mode==='photo'?'selected':''}>Model photo only</option><option value="none" ${mode==='none'?'selected':''}>None</option></select>
+      <select class="ia-wear">${SIZES.map(s => `<option ${wear===s?'selected':''}>${s}</option>`).join('')}</select>
+    </div>`;
+  }).join('');
+}
 
-    stage.innerHTML = `<div class="car-wrap">
-      <div class="canvas" id="canvas">${base}${overlay}
-        <div class="caption">${m.name} · ${VIEW_LABEL[v]}</div></div>
-      ${bar}
-    </div>${note ? `<p class="model-note">${note}</p>` : ''}`;
-  }
+function openIaProductModal(id){
+  iaEditingId = id;
+  const p = id ? iaProducts.find(x => x.id === id) : null;
+  $('#iaPmTitle').textContent = id ? 'Edit product' : 'New product';
+  $('#iaPmId').value = p?.id || '';
+  $('#iaPmId').disabled = !!id;
+  $('#iaPmName').value = p?.name || '';
+  $('#iaPmPrice').value = p?.price ?? '';
+  $('#iaPmWas').value = p?.was ?? '';
+  $('#iaPmCol').value = p?.col || 'classics';
+  $('#iaPmGender').value = p?.gender || 'women';
+  $('#iaPmColor').value = p?.colorName || '';
+  $('#iaPmBg').value = p?.bg || '#2d4a3e';
+  const defaultModelId = p?.defaultModel || (MODELS[0]?.id || 'm1');
+  $('#iaPmModel').innerHTML = MODELS.map(m =>
+    `<option value="${m.id}" ${m.id === defaultModelId ? 'selected' : ''}>${m.name || m.id}</option>`
+  ).join('') || `<option value="m1">m1</option>`;
+  $('#iaPmNew').checked = !!p?.isNew;
+  $('#iaPmDesc').value = p?.desc || '';
+  $('#iaImgFront').value = ''; $('#iaImgSide').value = ''; $('#iaImgBack').value = '';
+  $('#iaPmNote').textContent = ''; $('#iaPmNote').className = 'inq-note';
+  $('#iaPmDelete').hidden = !id;
+  buildIaModelRows($('#iaModelsContainer'), p);
+  const stock = id ? (iaInventory[id] || {}) : { XS:5, S:5, M:5, L:5, XL:5, XXL:5 };
+  buildIaStock(stock);
+  $('#iaProductModal').hidden = false;
+}
+$('#iaPmClose').addEventListener('click', () => { $('#iaProductModal').hidden = true; });
 
-  /* ---------- Carousel: slow, fading transitions ---------- */
-  function syncViewChips(){
-    document.querySelectorAll('[data-action="view"]').forEach(b =>
-      b.setAttribute('aria-pressed', b.dataset.v === state.view ? 'true' : 'false'));
-  }
+function iaResizeBlob(file, maxSide){
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      c.toBlob(b => b ? resolve(b) : reject(new Error('toBlob failed')), file.type === 'image/png' ? 'image/png' : 'image/jpeg', 0.88);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('bad image')); };
+    img.src = url;
+  });
+}
+async function iaUploadToCloudinary(blob){
+  const formData = new FormData();
+  formData.append('file', blob);
+  formData.append('upload_preset', CLOUDINARY_PRESET);
+  const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD}/image/upload`, { method:'POST', body: formData });
+  const cdata = await res.json();
+  if(!res.ok) throw new Error('Cloudinary upload failed: ' + (cdata.error?.message || 'unknown error'));
+  return cdata.secure_url;
+}
 
-  function nextWear(dir, from){
-    const i = WEAR_VIEWS.indexOf(from);
-    if(i < 0) return dir > 0 ? WEAR_VIEWS[0] : WEAR_VIEWS[WEAR_VIEWS.length - 1];
-    return WEAR_VIEWS[(i + dir + WEAR_VIEWS.length) % WEAR_VIEWS.length];
-  }
-
-  function commitView(){
-    state.view = pendingView;
-    pendingView = null;
-    state.fitMode = false;
-    renderStage();
-    syncViewChips();
-  }
-
-  /* Fade the current view out, then fade the next one in */
-  function goView(v){
-    if(v === state.view && pendingView === null) return;
-    pendingView = v;
-    clearTimeout(swapTimer);
-    const cur = $('#canvas');
-    if(cur && !reduceMotion){
-      cur.classList.add('leaving');
-      swapTimer = setTimeout(commitView, SWAP_MS);
-    } else {
-      commitView();
+$('#iaPmForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const note = $('#iaPmNote');
+  const btn = e.target.querySelector('button[type="submit"]');
+  btn.disabled = true;
+  note.textContent = 'Saving…'; note.className = 'inq-note';
+  try {
+    const id = ($('#iaPmId').value || '').trim();
+    if(!/^[a-z0-9-]+$/i.test(id)) throw new Error('ID must be letters, numbers, hyphens');
+    const on = {}, wears = {};
+    $('#iaModelsContainer').querySelectorAll('.ia-model-row').forEach(row => {
+      const mid = row.dataset.modelId;
+      on[mid] = row.querySelector('.ia-on').value;
+      wears[mid] = row.querySelector('.ia-wear').value;
+    });
+    const data = {
+      name: $('#iaPmName').value.trim(),
+      price: Number($('#iaPmPrice').value),
+      was: $('#iaPmWas').value ? Number($('#iaPmWas').value) : null,
+      col: $('#iaPmCol').value,
+      gender: $('#iaPmGender').value,
+      colorName: $('#iaPmColor').value.trim(),
+      bg: $('#iaPmBg').value.trim() || '#2d4a3e',
+      defaultModel: $('#iaPmModel').value,
+      isNew: $('#iaPmNew').checked,
+      desc: $('#iaPmDesc').value.trim(),
+      on, wears
+    };
+    const existing = iaEditingId ? iaProducts.find(x => x.id === iaEditingId) : null;
+    const images = { front: existing?.images?.front || '', side: existing?.images?.side || '', back: existing?.images?.back || '' };
+    const uploads = [['iaImgFront','front'],['iaImgSide','side'],['iaImgBack','back']];
+    for(const [inputId, key] of uploads){
+      const file = $('#' + inputId).files[0];
+      if(!file) continue;
+      note.textContent = `Uploading ${key} image…`;
+      const blob = await iaResizeBlob(file, 1400);
+      images[key] = await iaUploadToCloudinary(blob);
     }
-  }
+    data.images = images;
+    const stockSizes = {};
+    $('#iaStockGrid').querySelectorAll('input[data-size]').forEach(inp => {
+      stockSizes[inp.dataset.size] = Math.max(0, Math.floor(Number(inp.value) || 0));
+    });
+    note.textContent = 'Saving product…';
+    await fb.saveProduct(id, data);
+    await fb.setStock(id, stockSizes);
+    note.textContent = 'Saved'; note.className = 'inq-note ok';
+    $('#iaProductModal').hidden = true;
+  } catch(err){
+    console.error(err);
+    note.textContent = err.message || 'Save failed'; note.className = 'inq-note err';
+  } finally { btn.disabled = false; }
+});
+$('#iaPmDelete').addEventListener('click', async () => {
+  if(!iaEditingId) return;
+  if(!confirm(`Delete product "${iaEditingId}"?`)) return;
+  try { await fb.deleteProduct(iaEditingId); $('#iaProductModal').hidden = true; }
+  catch(err){ alert(err.message || 'Delete failed'); }
+});
 
-  function startCarousel(){
-    stopCarousel();
-    carTimer = setInterval(() => {
-      if(state.intro || state.fitMode || stageHover || !WEAR_VIEWS.includes(state.view)) return;
-      goView(nextWear(1, pendingView ?? state.view));
-    }, CAROUSEL_MS);
-  }
-  function stopCarousel(){ clearInterval(carTimer); carTimer = null; }
+/* Inline Models tab */
+function renderIaModels(){
+  const el = $('#iaModelsList');
+  if(!iaModels.length){ el.innerHTML = '<p class="model-note">No models yet. Click New model or Seed.</p>'; return; }
+  el.innerHTML = iaModels.map(m => `<div class="ia-card ia-prod">
+    <img src="${m.views?.front || ''}" alt="">
+    <div>
+      <div style="font-weight:800">${m.name || m.id}</div>
+      <div class="mono" style="opacity:.7">${m.id} · ${m.height || ''} · default ${m.size || 'M'}</div>
+    </div>
+    <button class="ia-btn" data-ia-model-edit="${m.id}">Edit</button>
+  </div>`).join('');
+}
+$('#iaModelsList').addEventListener('click', e => {
+  const btn = e.target.closest('[data-ia-model-edit]');
+  if(btn) openIaModelModal(btn.dataset.iaModelEdit);
+});
+$('#iaNewModelBtn').addEventListener('click', () => openIaModelModal(null));
 
-  function sizeText(p){
-    if(!state.size) return 'Choose a size to continue';
-    const last = p.stock[state.size] === 1 ? ' · last one left' : '';
-    return `Size ${state.size} selected${last}`;
-  }
+function openIaModelModal(id){
+  iaEditingModelId = id;
+  const m = id ? iaModels.find(x => x.id === id) : null;
+  $('#iaMmTitle').textContent = id ? 'Edit model' : 'New model';
+  $('#iaMmId').value = m?.id || '';
+  $('#iaMmId').disabled = !!id;
+  $('#iaMmName').value = m?.name || '';
+  $('#iaMmHeight').value = m?.height || '';
+  $('#iaMmSize').value = m?.size || 'M';
+  $('#iaMmFront').value = ''; $('#iaMmSide').value = ''; $('#iaMmBack').value = '';
+  $('#iaMmNote').textContent = ''; $('#iaMmNote').className = 'inq-note';
+  $('#iaMmDelete').hidden = !id;
+  $('#iaModelModal').hidden = false;
+}
+$('#iaMmClose').addEventListener('click', () => { $('#iaModelModal').hidden = true; });
 
-  function renderPanel(){
-    const p = curProduct(), m = curModel();
-    const group = products.filter(x => x.col === p.col);
-    const idx = group.findIndex(x => x.id === p.id) + 1;
-    const wearing = WEAR_VIEWS.includes(state.view);
+$('#iaMmForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const note = $('#iaMmNote');
+  const btn = e.target.querySelector('button[type="submit"]');
+  btn.disabled = true;
+  note.textContent = 'Saving…'; note.className = 'inq-note';
+  try {
+    const id = ($('#iaMmId').value || '').trim();
+    if(!/^[a-z0-9-]+$/i.test(id)) throw new Error('Model ID must be letters, numbers, hyphens');
+    const existing = iaEditingModelId ? iaModels.find(x => x.id === iaEditingModelId) : null;
+    const views = { front: existing?.views?.front || '', side: existing?.views?.side || '', back: existing?.views?.back || '' };
+    const uploads = [['iaMmFront','front'],['iaMmSide','side'],['iaMmBack','back']];
+    for(const [inputId, key] of uploads){
+      const file = $('#' + inputId).files[0];
+      if(!file) continue;
+      note.textContent = `Uploading ${key} photo…`;
+      const blob = await iaResizeBlob(file, 1400);
+      views[key] = await iaUploadToCloudinary(blob);
+    }
+    await fb.saveModel(id, {
+      name: $('#iaMmName').value.trim(),
+      height: $('#iaMmHeight').value.trim(),
+      size: $('#iaMmSize').value,
+      views
+    });
+    note.textContent = 'Saved'; note.className = 'inq-note ok';
+    $('#iaModelModal').hidden = true;
+  } catch(err){
+    console.error(err);
+    note.textContent = err.message || 'Save failed'; note.className = 'inq-note err';
+  } finally { btn.disabled = false; }
+});
+$('#iaMmDelete').addEventListener('click', async () => {
+  if(!iaEditingModelId) return;
+  if(!confirm(`Delete model "${iaEditingModelId}"?`)) return;
+  try { await fb.deleteModel(iaEditingModelId); $('#iaModelModal').hidden = true; }
+  catch(err){ alert(err.message || 'Delete failed'); }
+});
 
-    $('#panel').innerHTML = `
-      <div class="chips" role="group" aria-label="Model">
-        ${MODELS.map((mm,i) => `<button class="chip" data-action="model" data-i="${i}" aria-pressed="${i === state.model}">${mm.name}</button>`).join('')}
+function renderIaStock(){
+  const el = $('#iaStockList');
+  if(!iaProducts.length){ el.innerHTML = '<p class="model-note">No products yet.</p>'; return; }
+  el.innerHTML = iaProducts.map(p => {
+    const sizes = iaInventory[p.id] || {};
+    return `<div class="ia-card">
+      <div style="font-weight:800">${p.name || p.id}</div>
+      <div class="mono" style="opacity:.7">${p.id}</div>
+      <div class="ia-stock-grid" data-ia-stock-id="${p.id}">
+        ${SIZES.map(s => `<div class="ia-field"><label>${s}</label><input type="number" min="0" step="1" data-size="${s}" value="${sizes[s] ?? 0}"></div>`).join('')}
       </div>
-      <div class="chips" role="group" aria-label="View">
-        ${VIEWS.map(([k,label]) => `<button class="chip" data-action="view" data-v="${k}" aria-pressed="${k === state.view}">${label}</button>`).join('')}
-      </div>
-
-      <div class="mono" style="margin-top:20px;opacity:.7">Kim & Kurt · ${COLLECTIONS[p.col]} · ${idx} / ${group.length}</div>
-      <h2>${p.name}</h2>
-      <div class="pprice">${p.was ? `<s>SAR ${p.was}</s>` : ''}SAR ${p.price} <span class="mono" style="opacity:.7;margin-left:8px">${p.colorName}</span></div>
-      <p class="pdesc">${p.desc}</p>
-
-      <div class="row-label"><span>Size</span><button class="link" data-action="measure">Find your size</button></div>
-      <div class="sizes" role="group" aria-label="Sizes">
-        ${SIZES.map(s => `<button class="size" data-action="size" data-size="${s}" aria-pressed="${state.size === s}" ${p.stock[s] ? '' : 'disabled'}>${s}</button>`).join('')}
-      </div>
-      <div class="size-msg" id="sizeMsg">${sizeText(p)}</div>
-
-      <p class="model-note">Model: ${m.name}, ${m.height}, wears size ${wearSize(p,m)}<br>${MODE_TEXT[modelMode(p,m)]}</p>
-      <button class="add-btn" data-action="add">Add to bag · SAR ${p.price}</button>
-
-      <div class="tools">
-        ${WEAR_VIEWS.map(v => `<button class="chip" data-action="upload" data-kind="${v}">${p.images[v] ? 'Change' : 'Upload'} ${VIEW_LABEL[v].toLowerCase()} photo</button>`).join('')}
-        ${wearing ? `<button class="chip" data-action="fit-toggle">${state.fitMode ? 'Close fit tool' : 'Adjust fit'}</button>` : ''}
-        <button class="chip" data-action="ask">Ask about this piece</button>
-      </div>
-      <div id="fitBox">${state.fitMode ? fitBoxHTML() : ''}</div>`;
-    if(state.fitMode) applyFit();
-  }
-
-  /* ---------- Fit tool ---------- */
-  function fitBoxHTML(){
-    const f = state.fitDraft;
-    return `<div class="fit-box">
-      <div><strong>Fit tool</strong> · ${curModel().name} · ${VIEW_LABEL[state.view]} view. Drag the piece on the model or use the sliders.</div>
-      <label>Size <input type="range" data-fit="width" min="10" max="90" step="0.5" value="${f.width}"></label>
-      <label>Up / down <input type="range" data-fit="top" min="0" max="90" step="0.5" value="${f.top}"></label>
-      <label>Left / right <input type="range" data-fit="left" min="0" max="100" step="0.5" value="${f.left}"></label>
-      <code id="fitCode"></code>
-      <div class="row">
-        <button class="chip" data-action="fit-save">Save fit</button>
-        <button class="chip" data-action="fit-reset">Reset</button>
+      <div class="ia-row" style="margin-top:8px">
+        <button class="ia-btn" data-ia-stock-save="${p.id}">Save stock</button>
+        <span class="inq-note" data-ia-stock-note="${p.id}"></span>
       </div>
     </div>`;
-  }
+  }).join('');
+}
+$('#iaStockList').addEventListener('click', async e => {
+  const btn = e.target.closest('[data-ia-stock-save]');
+  if(!btn) return;
+  const pid = btn.dataset.iaStockSave;
+  const grid = document.querySelector(`[data-ia-stock-id="${pid}"]`);
+  const sizes = {};
+  grid.querySelectorAll('input[data-size]').forEach(inp => { sizes[inp.dataset.size] = Math.max(0, Math.floor(Number(inp.value) || 0)); });
+  const note = document.querySelector(`[data-ia-stock-note="${pid}"]`);
+  btn.disabled = true;
+  try { await fb.setStock(pid, sizes); note.textContent = 'Saved'; note.className = 'inq-note ok'; }
+  catch(err){ note.textContent = err.message || 'Save failed'; note.className = 'inq-note err'; }
+  finally { btn.disabled = false; }
+});
 
-  function applyFit(){
-    const f = state.fitDraft;
-    const t = document.querySelector('#stage .tryon');
-    if(t){ t.style.top = f.top + '%'; t.style.left = f.left + '%'; t.style.width = f.width + '%'; }
-    document.querySelectorAll('[data-fit]').forEach(i => { i.value = f[i.dataset.fit]; });
-    const code = document.getElementById('fitCode');
-    if(code) code.textContent = `'${fitKey()}': { top:${round(f.top)}, left:${round(f.left)}, width:${round(f.width)} },`;
-  }
+function renderIaInquiries(){
+  const el = $('#iaInquiriesList');
+  if(!iaInquiries.length){ el.innerHTML = '<p class="model-note">No inquiries yet.</p>'; return; }
+  el.innerHTML = iaInquiries.map(q => `<div class="ia-card">
+    <div class="ia-row" style="justify-content:space-between"><div><strong>${q.name || ''}</strong> <span class="mono" style="opacity:.7">${q.email || ''}</span></div><span class="ia-btn">${q.topic || ''}</span></div>
+    <div style="font-size:13px;margin-top:6px">${(q.message || '').replace(/\n/g, '<br>')}</div>
+  </div>`).join('');
+}
+function renderIaSubscribers(){
+  const el = $('#iaSubscribersList');
+  if(!iaSubscribers.length){ el.innerHTML = '<p class="model-note">No subscribers yet.</p>'; return; }
+  el.innerHTML = iaSubscribers.map(s => `<div class="ia-card">${s.email || ''}</div>`).join('');
+}
 
-  function toggleFit(){
-    if(state.fitMode){ state.fitMode = false; renderAll(); return; }
-    const v = state.view, p = curProduct(), m = curModel();
-    if(!WEAR_VIEWS.includes(v)){ toast('Choose Front, Side or Back first'); return; }
-    if(modelMode(p, m) !== 'overlay'){ toast(`Fit tool works only where the piece is placed on the model. Set ${m.name} to 'overlay' for this piece in PRODUCTS.`); return; }
-    if(!m.views[v] || !p.images[v]){
-      toast(`Add both the model's ${VIEW_LABEL[v].toLowerCase()} photo and this piece's ${VIEW_LABEL[v].toLowerCase()} photo first`);
-      return;
-    }
-    state.fitDraft = getFit(fitKey());
-    state.fitMode = true;
-    renderAll();
-  }
+const SEED_PRODUCTS = [
+  { id:'blazer', col:'studio', gender:'men', name:'Tailored Blazer', price:129, was:null, isNew:true, colorName:'Camel', bg:'#0c0c0d', desc:'Two-button blazer in a smooth camel twill.', defaultModel:'m1', on:{ m1:'photo', m2:'none', m3:'none' }, wears:{ m1:'M' }, images:{ front:'outfit1.png', side:'', back:'' }, stock:{ XS:0, S:1, M:1, L:1, XL:1, XXL:0 } },
+  { id:'essential', col:'classics', gender:'women', name:'Mustard Crop-top', price:59, was:79, isNew:false, colorName:'Mustard', bg:'#8f8a80', desc:'Knitted cable crop-top.', defaultModel:'m2', on:{ m1:'none', m2:'none', m3:'none' }, wears:{}, images:{ front:'outfit2.png', side:'', back:'' }, stock:{ XS:1, S:1, M:1, L:1, XL:1, XXL:0 } },
+  { id:'tee', col:'classics', gender:'unisex', name:'Oversized T-shirt', price:89, was:109, isNew:false, colorName:'Pink', bg:'#2d4a3e', desc:'A roomy, dropped-shoulder cut in soft brushed cotton.', defaultModel:'m3', on:{ m1:'overlay', m2:'overlay', m3:'photo' }, wears:{}, images:{ front:'outfit3.png', side:'', back:'' }, stock:{ XS:0, S:1, M:1, L:1, XL:1, XXL:1 } },
+  { id:'abaya', col:'classics', gender:'women', name:'Black Abaya', price:99, was:null, isNew:true, colorName:'Black', bg:'#2d4a3e', desc:'A flowing, full-length black abaya.', defaultModel:'m4', on:{ m1:'none', m2:'overlay', m3:'none', m4:'photo' }, wears:{}, images:{ front:'outfit4.png', side:'', back:'' }, stock:{ XS:0, S:1, M:1, L:1, XL:1, XXL:1 } },
+  { id:'jeans', col:'classics', gender:'unisex', name:'Denim Jeans', price:79, was:99, isNew:false, colorName:'Charcoal', bg:'#2d4a3e', desc:'High-rise straight-leg jeans.', defaultModel:'m5', on:{ m1:'overlay', m2:'overlay', m3:'photo', m4:'none', m5:'photo' }, wears:{}, images:{ front:'outfit5.png', side:'', back:'' }, stock:{ XS:0, S:1, M:1, L:1, XL:1, XXL:1 } }
+];
 
-  function saveFit(){
-    localFits[fitKey()] = { top:state.fitDraft.top, left:state.fitDraft.left, width:state.fitDraft.width };
-    try { localStorage.setItem(FIT_KEY, JSON.stringify(localFits)); } catch(e){}
-    toast('Fit saved · copy the line shown into FITS to keep it');
-    applyFit();
-  }
+$('#iaSeedBtn').addEventListener('click', async () => {
+  const note = $('#iaSeedNote'), btn = $('#iaSeedBtn');
+  btn.disabled = true; note.textContent = 'Seeding…'; note.className = 'inq-note';
+  try {
+    const inv = {}; for(const p of SEED_PRODUCTS) inv[p.id] = p.stock;
+    let msg = '';
+    try { await fb.seedCatalogue(SEED_PRODUCTS, inv); msg += 'Catalogue seeded. '; } catch(e){ msg += e.message + ' '; }
+    try { await fb.seedModels(MODELS); msg += 'Models seeded.'; } catch(e){ msg += e.message; }
+    note.textContent = msg; note.className = 'inq-note ok';
+  } catch(err){ console.error(err); note.textContent = err.message || 'Seed failed'; note.className = 'inq-note err'; }
+  finally { btn.disabled = false; }
+});
 
-  function resetFit(){
-    state.fitDraft = { ...TEE_FIT, ...(FITS[fitKey()] || {}) };
-    applyFit();
-  }
-
-  const stageEl = $('#stage');
-  stageEl.addEventListener('mouseenter', () => { stageHover = true; });
-  stageEl.addEventListener('mouseleave', () => { stageHover = false; });
-
-  let drag = null;
-  stageEl.addEventListener('pointerdown', e => {
-    if(!state.fitMode) return;
-    const t = e.target.closest('.tryon');
-    const canvas = $('#canvas');
-    if(!t || !canvas) return;
-    const r = canvas.getBoundingClientRect();
-    drag = { x:e.clientX, y:e.clientY, top:state.fitDraft.top, left:state.fitDraft.left, w:r.width, h:r.height };
-    t.setPointerCapture(e.pointerId);
-    e.preventDefault();
-  });
-  stageEl.addEventListener('pointermove', e => {
-    if(!drag) return;
-    state.fitDraft.left = clamp(drag.left + (e.clientX - drag.x) / drag.w * 100, 0, 100);
-    state.fitDraft.top  = clamp(drag.top  + (e.clientY - drag.y) / drag.h * 100, 0, 90);
-    applyFit();
-  });
-  ['pointerup','pointercancel'].forEach(ev => stageEl.addEventListener(ev, () => { drag = null; }));
-
-  document.addEventListener('input', e => {
-    const key = e.target.dataset && e.target.dataset.fit;
-    if(!key || !state.fitMode) return;
-    state.fitDraft[key] = +e.target.value;
-    applyFit();
-  });
-
-  /* ---------- Photo uploads ---------- */
-  const fileInput = $('#fileInput');
-  let pendingKind = null;
-
-  function resizeImage(file, maxSide){
-    return new Promise((resolve, reject) => {
-      const url = URL.createObjectURL(file);
-      const img = new Image();
-      img.onload = () => {
-        const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
-        const c = document.createElement('canvas');
-        c.width = Math.round(img.width * scale);
-        c.height = Math.round(img.height * scale);
-        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-        URL.revokeObjectURL(url);
-        resolve(file.type === 'image/png' ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', 0.88));
-      };
-      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('bad image')); };
-      img.src = url;
-    });
-  }
-
-  function saveImages(){
-    const map = {};
-    products.forEach(p => {
-      const e = {};
-      WEAR_VIEWS.forEach(v => { if(p.images[v]) e[v] = p.images[v]; });
-      if(Object.keys(e).length) map[p.id] = e;
-    });
-    try { localStorage.setItem(IMG_KEY, JSON.stringify(map)); return true; } catch(e){ return false; }
-  }
-
-  fileInput.addEventListener('change', async e => {
-    const file = e.target.files[0];
-    e.target.value = '';
-    if(!file || !pendingKind) return;
-    const p = curProduct();
-    try{
-      const url = await resizeImage(file, 1400);
-      p.images[pendingKind] = url;
-      warm(url);
-      const saved = saveImages();
-      renderShop();
-      renderAll();
-      toast(saved ? 'Photo added' : 'Photo added for now (too large to keep after reload)');
-    }catch(err){
-      toast('Could not read that image. Try a PNG or JPG.');
-    }
-    pendingKind = null;
-  });
-
-  /* ---------- Add-to-bag fly animation ---------- */
-  let flying = false;
-  function flyToBag(p, done){
-    const target = document.querySelector('[data-action="bag-open"]');
-    const src = document.querySelector('#stage .canvas') || document.querySelector('#stage');
-    const pieceSrc = p.images[state.view] || p.images.front;
-    if(reduceMotion || !target || !src || !pieceSrc){ done(); return; }
-
-    const from = src.getBoundingClientRect();
-    const to = target.getBoundingClientRect();
-    const w = Math.min(from.width, 260) * 0.55;
-    const startX = from.left + from.width / 2 - w / 2;
-    const startY = Math.max(80, from.top + from.height * 0.3);
-
-    const img = document.createElement('img');
-    img.className = 'fly-img';
-    img.src = pieceSrc;
-    img.alt = '';
-    img.style.left = startX + 'px';
-    img.style.top = startY + 'px';
-    img.style.width = w + 'px';
-    img.style.height = w + 'px';
-    document.body.appendChild(img);
-
-    const dx = (to.left + to.width / 2) - (startX + w / 2);
-    const dy = (to.top + to.height / 2) - (startY + w / 2);
-
-    flying = true;
-    const anim = img.animate([
-      { transform:'translate(0,0) scale(1) rotate(0deg)', opacity:1 },
-      { transform:`translate(${dx * 0.6}px,${dy * 0.4 - 80}px) scale(.8) rotate(-10deg)`, opacity:1, offset:0.45 },
-      { transform:`translate(${dx}px,${dy}px) scale(.15) rotate(10deg)`, opacity:.4 }
-    ], { duration:850, easing:'cubic-bezier(.45,0,.25,1)' });
-
-    anim.onfinish = () => {
-      img.remove();
-      flying = false;
-      const badge = document.getElementById('bagCount');
-      badge.classList.remove('bump');
-      void badge.offsetWidth;
-      badge.classList.add('bump');
-      done();
-    };
-  }
-
-  /* ---------- Inquiry ---------- */
-  const inqForm = $('#inqForm');
-  const inqNote = $('#inqNote');
-  const iMsg = $('#iMsg');
-  const iProduct = $('#iProduct');
-  products.forEach(p => iProduct.insertAdjacentHTML('beforeend', `<option value="${p.id}">${p.name}</option>`));
-  iMsg.addEventListener('input', () => { $('#iCount').textContent = `${iMsg.value.length} / ${iMsg.maxLength}`; });
-
-  async function sendInquiry(data){
-    const fb = window.KK_FB;
-    if(fb && fb.ready){ await fb.submitInquiry(data); return 'sent'; }
-    const q = JSON.parse(localStorage.getItem(INQ_KEY) || '[]');
-    q.push({ ...data, at: Date.now() });
-    localStorage.setItem(INQ_KEY, JSON.stringify(q));
-    return 'local';
-  }
-
-  inqForm.addEventListener('submit', async e => {
-    e.preventDefault();
-    if(!inqForm.reportValidity()) return;
-    const fd = new FormData(inqForm);
-    const data = {
-      topic:   String(fd.get('topic') || 'Sizing'),
-      name:    String(fd.get('name')).trim().slice(0,120),
-      email:   String(fd.get('email')).trim().slice(0,160),
-      phone:   String(fd.get('phone') || '').trim().slice(0,30),
-      product: String(fd.get('product') || ''),
-      message: String(fd.get('message')).trim().slice(0,800),
-      source:  'web',
-    };
-    const btn = inqForm.querySelector('.inq-send');
-    const label = btn.querySelector('span');
-    btn.disabled = true; label.textContent = 'Sending…';
-    inqNote.className = 'inq-note';
-    inqNote.textContent = '';
-    try{
-      const how = await sendInquiry(data);
-      inqForm.reset();
-      $('#iCount').textContent = `0 / ${iMsg.maxLength}`;
-      inqNote.className = 'inq-note ok';
-      inqNote.textContent = how === 'sent'
-        ? `Thanks ${data.name}. We will reply to ${data.email} within one working day.`
-        : 'Saved on this device for now. It will sync once Firebase is connected.';
-    }catch(err){
-      console.error(err);
-      inqNote.className = 'inq-note err';
-      inqNote.textContent = 'Could not send your inquiry. Please try again.';
-    }finally{
-      btn.disabled = false; label.textContent = 'Send inquiry';
-    }
-  });
-
-  /* ---------- Events ---------- */
-  function centerOf(el){
-    const r = el.getBoundingClientRect();
-    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
-  }
-
-  document.addEventListener('click', e => {
-    const el = e.target.closest('[data-action]');
-    if(!el) return;
-    const a = el.dataset.action;
-    if(el.tagName === 'A') e.preventDefault();
-    if(['model','view','measure','fit-toggle'].includes(a)) endIntro();
-
-    if(a === 'theme') applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
-    if(a === 'open') openProduct(el.dataset.id, centerOf(el));
-    if(a === 'close') closeProduct();
-
-    if(a === 'gender'){
-      setMenu(false);
-      if(!$('#pdp').hidden) closeProduct();
-      state.gender = el.dataset.g;
-      renderShop();
-      $('#shop').scrollIntoView({ behavior:'smooth' });
-    }
-    if(a === 'filter'){
-      state[el.dataset.kind] = el.dataset.val;
-      renderShop();
-    }
-    if(a === 'scroll'){
-      setMenu(false);
-      if(!$('#pdp').hidden) closeProduct();
-      document.getElementById(el.dataset.go).scrollIntoView({ behavior:'smooth' });
-    }
-    if(a === 'size-guide'){
-      openProduct(products[0].id, centerOf(el));
-      state.view = 'measure';
-      renderAll();
-    }
-    if(a === 'ask'){
-      const id = state.id;
-      closeProduct();
-      iProduct.value = id;
-      document.getElementById('inquiry').scrollIntoView({ behavior:'smooth' });
-    }
-
-    if(a === 'next'){
-      const p = curProduct(), group = products.filter(x => x.col === p.col);
-      const nxt = group[(group.findIndex(x => x.id === p.id) + 1) % group.length];
-      openProduct(nxt.id, centerOf(el));
-    }
-    if(a === 'car-next'){ goView(nextWear(1, pendingView ?? state.view)); startCarousel(); }
-    if(a === 'car-prev'){ goView(nextWear(-1, pendingView ?? state.view)); startCarousel(); }
-    if(a === 'car-dot'){ goView(el.dataset.v); startCarousel(); }
-    if(a === 'model'){ state.model = +el.dataset.i; state.fitMode = false; renderAll(); }
-    if(a === 'view'){
-      clearTimeout(swapTimer); pendingView = null;
-      state.view = el.dataset.v; state.fitMode = false; renderAll();
-    }
-    if(a === 'measure'){
-      clearTimeout(swapTimer); pendingView = null;
-      state.view = 'measure'; state.fitMode = false; renderAll();
-    }
-    if(a === 'size'){
-      state.size = el.dataset.size;
-      document.querySelectorAll('[data-action="size"]').forEach(b =>
-        b.setAttribute('aria-pressed', b === el ? 'true' : 'false'));
-      const msg = $('#sizeMsg');
-      msg.textContent = sizeText(curProduct());
-      msg.classList.remove('error');
-    }
-    if(a === 'add'){
-      if(flying) return;
-      const p = curProduct();
-      if(!state.size){
-        const msg = $('#sizeMsg');
-        msg.textContent = 'Please select a size first';
-        msg.classList.add('error');
-        el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake');
-        return;
-      }
-      state.cart.push({ id:p.id, name:p.name, size:state.size, price:p.price });
-      renderBag();
-      flyToBag(p, () => {
-        openBag();
-        toast(`${p.name} · Size ${state.size} added to bag`);
-      });
-    }
-    if(a === 'bag-open') openBag();
-    if(a === 'bag-close') closeBag();
-    if(a === 'bag-remove'){ state.cart.splice(+el.dataset.i, 1); renderBag(); }
-    if(a === 'checkout') toast('Checkout is not connected yet');
-    if(a === 'upload'){ pendingKind = el.dataset.kind; fileInput.click(); }
-    if(a === 'fit-toggle') toggleFit();
-    if(a === 'fit-save') saveFit();
-    if(a === 'fit-reset') resetFit();
-  });
-
-  document.getElementById('newsForm').addEventListener('submit', e => {
-    e.preventDefault();
-    toast('Thanks, you are on the list');
-    e.target.reset();
-  });
-
-  /* ---------- Init ---------- */
-  try{
-    const saved = JSON.parse(localStorage.getItem(IMG_KEY) || '{}');
-    products.forEach(p => {
-      if(saved[p.id]) WEAR_VIEWS.forEach(v => { if(saved[p.id][v]) p.images[v] = saved[p.id][v]; });
-    });
-  }catch(e){}
-  try{ localFits = JSON.parse(localStorage.getItem(FIT_KEY) || '{}'); }catch(e){ localFits = {}; }
-
-  splitLogo();
-  initTheme();
-  renderHeroBg();
-  renderShop();
-  renderBag();
-  startTagline();
-  observeRv();
-  whenIdle(() => products.forEach(p => warm(p.images.front)));
-  setLive(false, 'Stock from catalogue');
-</script>
-
-<!-- Firebase: Firestore for inquiries and live inventory -->
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
-  import { getFirestore, collection, addDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
-
-  /* Paste your Firebase web app config here (Project settings > General > Your apps).
-     Until projectId is set, the site runs in offline/catalogue mode. */
-  const firebaseConfig = {
-  apiKey: "AIzaSyDT3huKGYUYjbJHU3w6JA4cX0nwtLdLyqk",
-  authDomain: "kimkurtclothing.firebaseapp.com",
-  projectId: "kimkurtclothing",
-  storageBucket: "kimkurtclothing.firebasestorage.app",
-  messagingSenderId: "85477968976",
-  appId: "1:85477968976:web:f1dd06ecb3e1b771899555",
-  measurementId: "G-2FJLYL7FB9"
-};
-
-  const configured = !!FIREBASE_CONFIG.projectId && !FIREBASE_CONFIG.projectId.startsWith("YOUR_");
-  let db = null;
-  if(configured){
-    try { db = getFirestore(initializeApp(FIREBASE_CONFIG)); }
-    catch(err){ console.error("Firebase init failed", err); }
-  }
-
-  window.KK_FB = {
-    ready: !!db,
-    async submitInquiry(data){
-      if(!db) throw new Error("Firebase not connected");
-      await addDoc(collection(db, "inquiries"), { ...data, status:"new", createdAt: serverTimestamp() });
-    },
-    /* Calls cb({ [productId]: { XS:0, S:1, ... } }) on every change. Returns an unsubscribe function. */
-    watchInventory(cb){
-      return onSnapshot(collection(db, "inventory"), snap => {
-        const map = {};
-        snap.forEach(d => { map[d.id] = d.data().sizes || {}; });
-        cb(map);
-      }, err => console.error("Inventory listener error", err));
-    }
-  };
-  window.dispatchEvent(new Event("kk-fb-ready"));
+/* Init */
+try { localFits = JSON.parse(localStorage.getItem(FIT_KEY) || '{}'); } catch(e){ localFits = {}; }
+splitLogo();
+initTheme();
+renderHeroBg();
+renderShop();
+renderBag();
+startTagline();
+observeRv();
+whenIdle(() => products.forEach(p => warm(p.images.front)));
+if(fb && fb.ready) initFirebase();
+else setLive(false, 'Stock from catalogue');
 </script>
 </body>
 </html>
